@@ -1,4 +1,3 @@
-
 """
 src/train.py
 ============
@@ -57,7 +56,9 @@ def load_best_params(name: str, cfg: dict) -> dict:
 
 def prepare_data(cfg: dict):
     feat_path = ROOT / cfg["paths"]["features"] / "features.csv"
-    df = pd.read_csv(feat_path).sort_values(["year", "iso3"])  # year-first so TimeSeriesSplit splits on year boundaries
+    df = pd.read_csv(feat_path).sort_values(
+        ["year", "iso3"]
+    )  # year-first so TimeSeriesSplit splits on year boundaries
 
     target_col = "target_score"
     drop_cols = (
@@ -106,7 +107,11 @@ def verify_no_leakage(tscv: TimeSeriesSplit, years_train: np.ndarray) -> None:
         assert max(tr_years) < min(val_years), f"Fold {i}: future year in training set!"
         log.info(
             "  Fold %d: train %d–%d | val %d–%d",
-            i, min(tr_years), max(tr_years), min(val_years), max(val_years),
+            i,
+            min(tr_years),
+            max(tr_years),
+            min(val_years),
+            max(val_years),
         )
 
 
@@ -195,11 +200,13 @@ def main() -> None:
 
         # Metrics
         final_preds = best_model.predict(X_test)
-        mlflow.log_metrics({
-            "test_r2":   float(r2_score(y_test, final_preds)),
-            "test_rmse": float(np.sqrt(mean_squared_error(y_test, final_preds))),
-            "test_mae":  float(mean_absolute_error(y_test, final_preds)),
-        })
+        mlflow.log_metrics(
+            {
+                "test_r2": float(r2_score(y_test, final_preds)),
+                "test_rmse": float(np.sqrt(mean_squared_error(y_test, final_preds))),
+                "test_mae": float(mean_absolute_error(y_test, final_preds)),
+            }
+        )
 
         # Artifacts
         mlflow.log_artifact(str(model_path))
@@ -216,9 +223,9 @@ def main() -> None:
     # Save metrics.json for CI gate (test_data_quality.py::test_r2_acceptable)
     metrics_out = {
         "model": best_name,
-        "test_r2":   float(r2_score(y_test, best_model.predict(X_test))),
+        "test_r2": float(r2_score(y_test, best_model.predict(X_test))),
         "test_rmse": float(np.sqrt(mean_squared_error(y_test, best_model.predict(X_test)))),
-        "test_mae":  float(mean_absolute_error(y_test, best_model.predict(X_test))),
+        "test_mae": float(mean_absolute_error(y_test, best_model.predict(X_test))),
     }
     (models_dir / "metrics.json").write_text(json.dumps(metrics_out, indent=2))
     log.info("Metrics written → %s", models_dir / "metrics.json")

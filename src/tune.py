@@ -1,4 +1,3 @@
-
 """
 src/tune.py
 ===========
@@ -21,8 +20,8 @@ import optuna
 import pandas as pd
 import yaml
 from sklearn.ensemble import RandomForestRegressor
-from sklearn.model_selection import TimeSeriesSplit
 from sklearn.metrics import mean_squared_error
+from sklearn.model_selection import TimeSeriesSplit
 from xgboost import XGBRegressor
 
 warnings.filterwarnings("ignore")
@@ -48,7 +47,9 @@ def load_data(cfg: dict):
     df_train = df[df["year"] <= train_end].copy()
 
     target_col = "target_score"
-    drop_cols = ["iso3", "year", "target_score"] + [c for c in df.columns if c.startswith("pillar_")]
+    drop_cols = ["iso3", "year", "target_score"] + [
+        c for c in df.columns if c.startswith("pillar_")
+    ]
     # Drop any non-numeric columns
     drop_cols += [c for c in df_train.columns if df_train[c].dtype == object]
 
@@ -72,6 +73,7 @@ def cv_rmse(model, X: pd.DataFrame, y: pd.Series, n_splits: int) -> float:
 
 # ── XGBoost tuning ────────────────────────────────────────────────────────────
 
+
 def tune_xgboost(cfg: dict, X: pd.DataFrame, y: pd.Series) -> dict:
     xgb_cfg = cfg["optuna"]["xgboost"]
     n_trials = xgb_cfg["n_trials"]
@@ -79,21 +81,31 @@ def tune_xgboost(cfg: dict, X: pd.DataFrame, y: pd.Series) -> dict:
     early_stop = xgb_cfg["early_stopping_rounds"]
 
     def objective(trial: optuna.Trial) -> float:
-        params = dict(
-            n_estimators=trial.suggest_int("n_estimators", *xgb_cfg["params"]["n_estimators"]),
-            max_depth=trial.suggest_int("max_depth", *xgb_cfg["params"]["max_depth"]),
-            learning_rate=trial.suggest_float("learning_rate", *xgb_cfg["params"]["learning_rate"], log=True),
-            subsample=trial.suggest_float("subsample", *xgb_cfg["params"]["subsample"]),
-            colsample_bytree=trial.suggest_float("colsample_bytree", *xgb_cfg["params"]["colsample_bytree"]),
-            min_child_weight=trial.suggest_int("min_child_weight", *xgb_cfg["params"]["min_child_weight"]),
-            reg_alpha=trial.suggest_float("reg_alpha", *xgb_cfg["params"]["reg_alpha"], log=True),
-            reg_lambda=trial.suggest_float("reg_lambda", *xgb_cfg["params"]["reg_lambda"], log=True),
-            tree_method="hist",
-            random_state=42,
-            n_jobs=-1,
-            early_stopping_rounds=early_stop,
-            eval_metric="rmse",
-        )
+        params = {
+            "n_estimators": trial.suggest_int("n_estimators", *xgb_cfg["params"]["n_estimators"]),
+            "max_depth": trial.suggest_int("max_depth", *xgb_cfg["params"]["max_depth"]),
+            "learning_rate": trial.suggest_float(
+                "learning_rate", *xgb_cfg["params"]["learning_rate"], log=True
+            ),
+            "subsample": trial.suggest_float("subsample", *xgb_cfg["params"]["subsample"]),
+            "colsample_bytree": trial.suggest_float(
+                "colsample_bytree", *xgb_cfg["params"]["colsample_bytree"]
+            ),
+            "min_child_weight": trial.suggest_int(
+                "min_child_weight", *xgb_cfg["params"]["min_child_weight"]
+            ),
+            "reg_alpha": trial.suggest_float(
+                "reg_alpha", *xgb_cfg["params"]["reg_alpha"], log=True
+            ),
+            "reg_lambda": trial.suggest_float(
+                "reg_lambda", *xgb_cfg["params"]["reg_lambda"], log=True
+            ),
+            "tree_method": "hist",
+            "random_state": 42,
+            "n_jobs": -1,
+            "early_stopping_rounds": early_stop,
+            "eval_metric": "rmse",
+        }
         # Use last CV fold for early stopping eval set
         tscv = TimeSeriesSplit(n_splits=n_splits)
         *_, (tr_idx, val_idx) = tscv.split(X)
@@ -125,6 +137,7 @@ def tune_xgboost(cfg: dict, X: pd.DataFrame, y: pd.Series) -> dict:
 
 # ── RandomForest tuning ───────────────────────────────────────────────────────
 
+
 def tune_random_forest(cfg: dict, X: pd.DataFrame, y: pd.Series) -> dict:
     rf_cfg = cfg["optuna"]["random_forest"]
     n_trials = rf_cfg["n_trials"]
@@ -133,15 +146,19 @@ def tune_random_forest(cfg: dict, X: pd.DataFrame, y: pd.Series) -> dict:
     def objective(trial: optuna.Trial) -> float:
         max_features_choices = rf_cfg["params"]["max_features"]
         max_features = trial.suggest_categorical("max_features", max_features_choices)
-        params = dict(
-            n_estimators=trial.suggest_int("n_estimators", *rf_cfg["params"]["n_estimators"]),
-            max_depth=trial.suggest_int("max_depth", *rf_cfg["params"]["max_depth"]),
-            min_samples_split=trial.suggest_int("min_samples_split", *rf_cfg["params"]["min_samples_split"]),
-            min_samples_leaf=trial.suggest_int("min_samples_leaf", *rf_cfg["params"]["min_samples_leaf"]),
-            max_features=max_features,
-            random_state=42,
-            n_jobs=-1,
-        )
+        params = {
+            "n_estimators": trial.suggest_int("n_estimators", *rf_cfg["params"]["n_estimators"]),
+            "max_depth": trial.suggest_int("max_depth", *rf_cfg["params"]["max_depth"]),
+            "min_samples_split": trial.suggest_int(
+                "min_samples_split", *rf_cfg["params"]["min_samples_split"]
+            ),
+            "min_samples_leaf": trial.suggest_int(
+                "min_samples_leaf", *rf_cfg["params"]["min_samples_leaf"]
+            ),
+            "max_features": max_features,
+            "random_state": 42,
+            "n_jobs": -1,
+        }
         model = RandomForestRegressor(**params)
         return cv_rmse(model, X, y, n_splits)
 

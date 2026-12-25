@@ -1,4 +1,3 @@
-
 """
 src/impute.py
 =============
@@ -14,7 +13,6 @@ from __future__ import annotations
 import logging
 from pathlib import Path
 
-import numpy as np
 import pandas as pd
 import yaml
 from sklearn.experimental import enable_iterative_imputer  # noqa: F401
@@ -44,10 +42,7 @@ def impute(cfg: dict) -> pd.DataFrame:
 
     # Stage 1: forward-fill (then backward-fill to catch leading NaNs) within country
     df = df.sort_values(["iso3", "year"])
-    df[feature_cols] = (
-        df.groupby("iso3")[feature_cols]
-        .transform(lambda g: g.ffill().bfill())
-    )
+    df[feature_cols] = df.groupby("iso3")[feature_cols].transform(lambda g: g.ffill().bfill())
     pct_after_ffill = df[feature_cols].isnull().mean().mean() * 100
     log.info("After ffill/bfill: %.1f%% NaN", pct_after_ffill)
 
@@ -67,10 +62,25 @@ def impute(cfg: dict) -> pd.DataFrame:
 
     # Clip imputed negatives for strictly positive indicators
     strictly_positive = [
-        c for c in feature_cols
-        if any(tok in c for tok in ["rate", "pct", "score", "index", "access",
-                                    "spend", "gdp", "gni", "mortality", "expectancy",
-                                    "beds", "incidence"])
+        c
+        for c in feature_cols
+        if any(
+            tok in c
+            for tok in [
+                "rate",
+                "pct",
+                "score",
+                "index",
+                "access",
+                "spend",
+                "gdp",
+                "gni",
+                "mortality",
+                "expectancy",
+                "beds",
+                "incidence",
+            ]
+        )
     ]
     for col in strictly_positive:
         df[col] = df[col].clip(lower=0)

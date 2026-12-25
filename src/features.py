@@ -1,4 +1,3 @@
-
 """
 src/features.py
 ===============
@@ -72,7 +71,9 @@ def engineer_features(cfg: dict) -> pd.DataFrame:
 
     # ── Interaction features ──────────────────────────────────────────────────
     log.info("Computing interaction features …")
-    _safe_mul = lambda a, b: df[a] * df[b] if a in df.columns and b in df.columns else None
+
+    def _safe_mul(a, b):
+        return df[a] * df[b] if a in df.columns and b in df.columns else None
 
     interactions = {
         "interact_health_spend_x_life_exp": ("healthcare_spend_per_capita", "life_expectancy"),

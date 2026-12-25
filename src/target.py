@@ -1,4 +1,3 @@
-
 """
 src/target.py
 =============
@@ -17,7 +16,6 @@ from __future__ import annotations
 import logging
 from pathlib import Path
 
-import numpy as np
 import pandas as pd
 import yaml
 
@@ -75,17 +73,14 @@ def build_target(cfg: dict) -> pd.DataFrame:
                 components.append(norm[ind])
         for ind in pillar_def.get("negative", []):
             if ind in norm:
-                components.append(100 - norm[ind])   # invert
+                components.append(100 - norm[ind])  # invert
         if components:
             pillar_scores[pillar_name] = pd.concat(components, axis=1).mean(axis=1)
         else:
             pillar_scores[pillar_name] = pd.Series(50.0, index=base.index)
 
     # Weighted composite score
-    composite = sum(
-        pillar_scores[p] * weights.get(p, 0.0)
-        for p in pillar_scores
-    )
+    composite = sum(pillar_scores[p] * weights.get(p, 0.0) for p in pillar_scores)
     base["target_score"] = composite
     for p, s in pillar_scores.items():
         base[f"pillar_{p}"] = s
@@ -94,9 +89,29 @@ def build_target(cfg: dict) -> pd.DataFrame:
     avg_by_country = base.groupby("iso3")["target_score"].mean().sort_values(ascending=False)
     log.info("Average target_score by country:\n%s", avg_by_country.to_string())
     top = avg_by_country.idxmax()
-    _HIGH_DEV = {"SGP", "NOR", "CHE", "AUS", "IRL", "DNK", "SWE", "NLD",
-                 "DEU", "FIN", "NZL", "USA", "GBR", "AUT", "BEL", "CAN",
-                 "JPN", "ISL", "KOR", "LUX", "ISR"}
+    _HIGH_DEV = {
+        "SGP",
+        "NOR",
+        "CHE",
+        "AUS",
+        "IRL",
+        "DNK",
+        "SWE",
+        "NLD",
+        "DEU",
+        "FIN",
+        "NZL",
+        "USA",
+        "GBR",
+        "AUT",
+        "BEL",
+        "CAN",
+        "JPN",
+        "ISL",
+        "KOR",
+        "LUX",
+        "ISR",
+    }
     if top in _HIGH_DEV:
         log.info("Sanity check PASSED: %s has highest average score.", top)
     else:
@@ -115,7 +130,9 @@ def build_target(cfg: dict) -> pd.DataFrame:
 
     log.info(
         "target_score stats: min=%.2f  max=%.2f  mean=%.2f",
-        df["target_score"].min(), df["target_score"].max(), df["target_score"].mean(),
+        df["target_score"].min(),
+        df["target_score"].max(),
+        df["target_score"].mean(),
     )
     return df
 

@@ -1,4 +1,3 @@
-
 """
 src/harmonize.py
 ================
@@ -42,7 +41,9 @@ def build_panel(cfg: dict) -> pd.DataFrame:
     # ── World Bank ─────────────────────────────────────────────────────────────
     wb_path = raw_dir / "world_bank.csv"
     wb = pd.read_csv(wb_path)
-    wb_cols = ["iso3", "year"] + [c for c in wb.columns if c not in ("iso3", "year", "country_name")]
+    wb_cols = ["iso3", "year"] + [
+        c for c in wb.columns if c not in ("iso3", "year", "country_name")
+    ]
     wb = wb[wb_cols].copy()
     wb["year"] = wb["year"].astype(int)
     wb = wb.groupby(["iso3", "year"], as_index=False).mean(numeric_only=True)
@@ -82,7 +83,8 @@ def build_panel(cfg: dict) -> pd.DataFrame:
     panel.to_csv(out_path, index=False)
     log.info(
         "panel_raw.csv: %s rows × %s cols | NaN rate: %.1f%%",
-        len(panel), len(panel.columns),
+        len(panel),
+        len(panel.columns),
         panel.isnull().mean().mean() * 100,
     )
     return panel

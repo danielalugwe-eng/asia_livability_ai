@@ -1,4 +1,3 @@
-
 """
 src/forecast.py
 ===============
@@ -30,8 +29,8 @@ log = logging.getLogger(__name__)
 ROOT = Path(__file__).resolve().parents[1]
 CFG_PATH = ROOT / "config.yaml"
 
-FORECAST_HORIZON = 5   # years beyond last observed
-HOLDOUT_START = 2022   # years withheld for validation
+FORECAST_HORIZON = 5  # years beyond last observed
+HOLDOUT_START = 2022  # years withheld for validation
 N_BOOTSTRAP = 200
 RNG_SEED = 42
 
@@ -109,14 +108,16 @@ def forecast_country(
     yhat_upper = np.clip(yhat_upper, 0, 100)
 
     ds = pd.to_datetime([f"{int(y)}-01-01" for y in forecast_years])
-    out_df = pd.DataFrame({
-        "ds": ds,
-        "year": forecast_years.astype(int),
-        "yhat": yhat,
-        "yhat_lower": yhat_lower,
-        "yhat_upper": yhat_upper,
-        "iso3": iso3,
-    })
+    out_df = pd.DataFrame(
+        {
+            "ds": ds,
+            "year": forecast_years.astype(int),
+            "yhat": yhat,
+            "yhat_lower": yhat_lower,
+            "yhat_upper": yhat_upper,
+            "iso3": iso3,
+        }
+    )
 
     out_path = feat_dir / f"forecast_{iso3}.csv"
     out_df.to_csv(out_path, index=False)
@@ -129,7 +130,9 @@ def forecast_country(
     ax.scatter(obs_ds, all_scores, color="black", s=20, zorder=5, label="Observed")
     if len(holdout_df) > 0:
         ho_ds = pd.to_datetime([f"{int(y)}-01-01" for y in holdout_df["year"].values])
-        ax.scatter(ho_ds, holdout_df["target_score"].values, color="red", s=20, zorder=5, label="Holdout")
+        ax.scatter(
+            ho_ds, holdout_df["target_score"].values, color="red", s=20, zorder=5, label="Holdout"
+        )
     ax.axvline(pd.Timestamp(f"{last_year}-01-01"), color="gray", linestyle="--", alpha=0.5)
     ax.set_title(f"{country_name} — Livability Score Forecast")
     ax.set_xlabel("Year")
@@ -154,7 +157,7 @@ def main() -> None:
     names_path = ROOT / cfg["paths"]["raw"] / "country_names.csv"
     if names_path.exists():
         _ndf = pd.read_csv(names_path)
-        name_lookup = dict(zip(_ndf["iso3"], _ndf["country_name"]))
+        name_lookup = dict(zip(_ndf["iso3"], _ndf["country_name"], strict=False))
 
     all_forecasts: list[pd.DataFrame] = []
     for iso3 in sorted(df["iso3"].unique()):
@@ -170,8 +173,11 @@ def main() -> None:
         out_dir = ROOT / "data" / "forecasts"
         out_dir.mkdir(parents=True, exist_ok=True)
         consolidated.to_csv(out_dir / "forecasts.csv", index=False)
-        log.info("Saved consolidated forecasts.csv: %d rows, %d countries",
-                 len(consolidated), consolidated["iso3"].nunique())
+        log.info(
+            "Saved consolidated forecasts.csv: %d rows, %d countries",
+            len(consolidated),
+            consolidated["iso3"].nunique(),
+        )
 
     log.info("Forecasting complete.")
 

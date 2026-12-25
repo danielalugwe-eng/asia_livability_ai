@@ -39,7 +39,6 @@ from __future__ import annotations
 # }
 
 COUNTRY_PROFILES: dict[str, dict] = {
-
     # ── East Asia ─────────────────────────────────────────────────────────────
     "CHN": {
         "name": "China",
@@ -75,7 +74,6 @@ COUNTRY_PROFILES: dict[str, dict] = {
             "China produces and consumes about half of the world's pork each year.",
         ],
     },
-
     "JPN": {
         "name": "Japan",
         "capital": "Tokyo",
@@ -110,7 +108,6 @@ COUNTRY_PROFILES: dict[str, dict] = {
             "Japan experiences around 1,500 earthquakes every year.",
         ],
     },
-
     "KOR": {
         "name": "South Korea",
         "capital": "Seoul",
@@ -122,7 +119,7 @@ COUNTRY_PROFILES: dict[str, dict] = {
             "under the Silla dynasty in 676 CE. After centuries of dynastic rule, Korea was "
             "annexed by Japan (1910–1945). The peninsula was divided after World War II, and "
             "the Korean War (1950–53) cemented the North–South split. South Korea's subsequent "
-            "\"Miracle on the Han River\" turned it from a war-torn nation into a high-tech "
+            '"Miracle on the Han River" turned it from a war-torn nation into a high-tech '
             "global economy in just a few decades."
         ),
         "currency": {
@@ -145,7 +142,6 @@ COUNTRY_PROFILES: dict[str, dict] = {
             "South Korea is the world's largest exporter of ships.",
         ],
     },
-
     "MNG": {
         "name": "Mongolia",
         "capital": "Ulaanbaatar",
@@ -180,7 +176,6 @@ COUNTRY_PROFILES: dict[str, dict] = {
             "The Gobi Desert, covering 1.3 million km², spans southern Mongolia and northern China.",
         ],
     },
-
     "PRK": {
         "name": "North Korea",
         "capital": "Pyongyang",
@@ -214,7 +209,6 @@ COUNTRY_PROFILES: dict[str, dict] = {
             "Pyongyang has a metro system that doubles as one of the world's deepest nuclear shelters.",
         ],
     },
-
     # ── Southeast Asia ────────────────────────────────────────────────────────
     "BRN": {
         "name": "Brunei Darussalam",
@@ -250,7 +244,6 @@ COUNTRY_PROFILES: dict[str, dict] = {
             "Brunei is entirely surrounded by Malaysia except for its coastline on the South China Sea.",
         ],
     },
-
     "IDN": {
         "name": "Indonesia",
         "capital": "Jakarta (moving to Nusantara)",
@@ -285,7 +278,6 @@ COUNTRY_PROFILES: dict[str, dict] = {
             "Indonesia is home to the Komodo dragon, the world's largest living lizard.",
         ],
     },
-
     "KHM": {
         "name": "Cambodia",
         "capital": "Phnom Penh",
@@ -320,7 +312,6 @@ COUNTRY_PROFILES: dict[str, dict] = {
             "Tonlé Sap Lake is Southeast Asia's largest freshwater lake and reverses its flow seasonally.",
         ],
     },
-
     "LAO": {
         "name": "Lao PDR",
         "capital": "Vientiane",
@@ -355,7 +346,6 @@ COUNTRY_PROFILES: dict[str, dict] = {
             "Laos is the only landlocked country in Southeast Asia.",
         ],
     },
-
     "MMR": {
         "name": "Myanmar",
         "capital": "Naypyidaw",
@@ -390,7 +380,6 @@ COUNTRY_PROFILES: dict[str, dict] = {
             "Myanmar produces about 90% of the world's rubies.",
         ],
     },
-
     "MYS": {
         "name": "Malaysia",
         "capital": "Kuala Lumpur",
@@ -424,7 +413,6 @@ COUNTRY_PROFILES: dict[str, dict] = {
             "Malaysia is the world's second-largest producer of palm oil.",
         ],
     },
-
     "PHL": {
         "name": "Philippines",
         "capital": "Manila",
@@ -459,7 +447,6 @@ COUNTRY_PROFILES: dict[str, dict] = {
             "The jeepney, a colourfully decorated bus derived from WWII US jeeps, is a national icon.",
         ],
     },
-
     "SGP": {
         "name": "Singapore",
         "capital": "Singapore (city-state)",
@@ -494,7 +481,6 @@ COUNTRY_PROFILES: dict[str, dict] = {
             "Singapore has no natural freshwater resources and imports water from Malaysia.",
         ],
     },
-
     "THA": {
         "name": "Thailand",
         "capital": "Bangkok",
@@ -529,7 +515,6 @@ COUNTRY_PROFILES: dict[str, dict] = {
             "Over 94% of Thailand's population identifies as Buddhist.",
         ],
     },
-
     "TLS": {
         "name": "Timor-Leste",
         "capital": "Dili",
@@ -564,7 +549,6 @@ COUNTRY_PROFILES: dict[str, dict] = {
             "The country is split between the western Indonesian province of West Timor and the independent east.",
         ],
     },
-
     "VNM": {
         "name": "Viet Nam",
         "capital": "Hanoi",
@@ -600,7 +584,6 @@ COUNTRY_PROFILES: dict[str, dict] = {
             "Ha Long Bay — featuring nearly 2,000 limestone islands — is a UNESCO World Heritage Site.",
         ],
     },
-
     # ── South Asia ────────────────────────────────────────────────────────────
     "AFG": {
         "name": "Afghanistan",
@@ -636,7 +619,6 @@ COUNTRY_PROFILES: dict[str, dict] = {
             "The Minaret of Jam, a 65-metre UNESCO World Heritage site, dates to the 12th century.",
         ],
     },
-
     "BGD": {
         "name": "Bangladesh",
         "capital": "Dhaka",
@@ -672,7 +654,6 @@ COUNTRY_PROFILES: dict[str, dict] = {
             "The Sundarbans mangrove forest, shared with India, is the world's largest mangrove ecosystem.",
         ],
     },
-
     "BTN": {
         "name": "Bhutan",
         "capital": "Thimphu",
@@ -708,7 +689,6 @@ COUNTRY_PROFILES: dict[str, dict] = {
             "Tourism to Bhutan is managed through a high-value, low-impact policy with a daily tourist fee.",
         ],
     },
-
     "IND": {
         "name": "India",
         "capital": "New Delhi",
@@ -744,7 +724,6 @@ COUNTRY_PROFILES: dict[str, dict] = {
             "The game of chess was invented in India around the 6th century CE.",
         ],
     },
-
     "LKA": {
         "name": "Sri Lanka",
         "capital": "Sri Jayawardenepura Kotte (legislative) / Colombo (commercial)",
@@ -779,7 +758,6 @@ COUNTRY_PROFILES: dict[str, dict] = {
             "Sri Lanka was the first country in the world to elect a female head of government (Sirimavo Bandaranaike, 1960).",
         ],
     },
-
     "MDV": {
         "name": "Maldives",
         "capital": "Malé",
@@ -814,7 +792,6 @@ COUNTRY_PROFILES: dict[str, dict] = {
             "Tourism accounts for about 28% of GDP and employs about 60% of the workforce.",
         ],
     },
-
     "NPL": {
         "name": "Nepal",
         "capital": "Kathmandu",
@@ -849,7 +826,6 @@ COUNTRY_PROFILES: dict[str, dict] = {
             "Nepal is the birthplace of Siddhartha Gautama (the Buddha), born in Lumbini c. 563 BCE.",
         ],
     },
-
     "PAK": {
         "name": "Pakistan",
         "capital": "Islamabad",
@@ -885,7 +861,6 @@ COUNTRY_PROFILES: dict[str, dict] = {
             "Pakistan has the world's second-largest salt mine — the Khewra Salt Mine in Punjab.",
         ],
     },
-
     # ── Central Asia ──────────────────────────────────────────────────────────
     "KAZ": {
         "name": "Kazakhstan",
@@ -921,7 +896,6 @@ COUNTRY_PROFILES: dict[str, dict] = {
             "Kazakhstan holds about 40% of the world's uranium reserves.",
         ],
     },
-
     "KGZ": {
         "name": "Kyrgyz Republic",
         "capital": "Bishkek",
@@ -956,7 +930,6 @@ COUNTRY_PROFILES: dict[str, dict] = {
             "About 40% of Kyrgyzstanis still live in traditional yurts or use them seasonally.",
         ],
     },
-
     "TJK": {
         "name": "Tajikistan",
         "capital": "Dushanbe",
@@ -991,7 +964,6 @@ COUNTRY_PROFILES: dict[str, dict] = {
             "Remittances from Tajik migrant workers (mainly in Russia) account for about 30–40% of GDP.",
         ],
     },
-
     "TKM": {
         "name": "Turkmenistan",
         "capital": "Ashgabat",
@@ -1027,7 +999,6 @@ COUNTRY_PROFILES: dict[str, dict] = {
             "Ashgabat holds several Guinness World Records for its concentration of white marble buildings.",
         ],
     },
-
     "UZB": {
         "name": "Uzbekistan",
         "capital": "Tashkent",
@@ -1062,7 +1033,6 @@ COUNTRY_PROFILES: dict[str, dict] = {
             "Uzbekistan is one of the world's largest exporters of cotton and gold.",
         ],
     },
-
     # ── West Asia / Middle East ───────────────────────────────────────────────
     "ARE": {
         "name": "United Arab Emirates",
@@ -1099,7 +1069,6 @@ COUNTRY_PROFILES: dict[str, dict] = {
             "The UAE has one of the world's highest per-capita carbon footprints.",
         ],
     },
-
     "ARM": {
         "name": "Armenia",
         "capital": "Yerevan",
@@ -1134,7 +1103,6 @@ COUNTRY_PROFILES: dict[str, dict] = {
             "Yerevan is one of the world's oldest continuously inhabited cities, founded in 782 BCE.",
         ],
     },
-
     "AZE": {
         "name": "Azerbaijan",
         "capital": "Baku",
@@ -1169,7 +1137,6 @@ COUNTRY_PROFILES: dict[str, dict] = {
             "Baku's Old City (İçərişəhər) is a UNESCO World Heritage Site.",
         ],
     },
-
     "BHR": {
         "name": "Bahrain",
         "capital": "Manama",
@@ -1204,7 +1171,6 @@ COUNTRY_PROFILES: dict[str, dict] = {
             "Bahrain's pearling industry was historically one of the world's finest, long before oil.",
         ],
     },
-
     "GEO": {
         "name": "Georgia",
         "capital": "Tbilisi",
@@ -1239,7 +1205,6 @@ COUNTRY_PROFILES: dict[str, dict] = {
             "Georgia has over 12,000 churches and monasteries — one of the highest concentrations in the world.",
         ],
     },
-
     "IRN": {
         "name": "Iran",
         "capital": "Tehran",
@@ -1275,7 +1240,6 @@ COUNTRY_PROFILES: dict[str, dict] = {
             "Iran produces about 25% of the world's pistachios and is the largest saffron producer.",
         ],
     },
-
     "IRQ": {
         "name": "Iraq",
         "capital": "Baghdad",
@@ -1311,7 +1275,6 @@ COUNTRY_PROFILES: dict[str, dict] = {
             "The Tigris and Euphrates rivers, which flow through Iraq, are central to multiple creation myths.",
         ],
     },
-
     "ISR": {
         "name": "Israel",
         "capital": "Jerusalem (disputed; Tel Aviv is the diplomatic capital for most countries)",
@@ -1347,7 +1310,6 @@ COUNTRY_PROFILES: dict[str, dict] = {
             "Israel is the only country in the world whose population has grown by a factor of ten since independence.",
         ],
     },
-
     "JOR": {
         "name": "Jordan",
         "capital": "Amman",
@@ -1382,7 +1344,6 @@ COUNTRY_PROFILES: dict[str, dict] = {
             "The Dead Sea coastline within Jordan is the lowest dry land point on Earth (−430 m).",
         ],
     },
-
     "KWT": {
         "name": "Kuwait",
         "capital": "Kuwait City",
@@ -1418,7 +1379,6 @@ COUNTRY_PROFILES: dict[str, dict] = {
             "Kuwait's oil reserves account for about 8% of the world's total proven reserves.",
         ],
     },
-
     "LBN": {
         "name": "Lebanon",
         "capital": "Beirut",
@@ -1454,7 +1414,6 @@ COUNTRY_PROFILES: dict[str, dict] = {
             "The Cedars of Lebanon were prized by the ancient Egyptians and Phoenicians for shipbuilding.",
         ],
     },
-
     "OMN": {
         "name": "Oman",
         "capital": "Muscat",
@@ -1489,7 +1448,6 @@ COUNTRY_PROFILES: dict[str, dict] = {
             "Oman's Wahiba Sands dune field has sand dunes that reach over 100 metres.",
         ],
     },
-
     "PSE": {
         "name": "West Bank & Gaza",
         "capital": "Ramallah (de facto West Bank administrative centre)",
@@ -1525,7 +1483,6 @@ COUNTRY_PROFILES: dict[str, dict] = {
             "Gaza has one of the world's highest population densities.",
         ],
     },
-
     "QAT": {
         "name": "Qatar",
         "capital": "Doha",
@@ -1560,7 +1517,6 @@ COUNTRY_PROFILES: dict[str, dict] = {
             "Approximately 88% of Qatar's population are foreign nationals.",
         ],
     },
-
     "SAU": {
         "name": "Saudi Arabia",
         "capital": "Riyadh",
@@ -1595,7 +1551,6 @@ COUNTRY_PROFILES: dict[str, dict] = {
             "Saudi Arabia is building NEOM — a futuristic 170 km linear smart city in the Tabuk region.",
         ],
     },
-
     "SYR": {
         "name": "Syrian Arab Republic",
         "capital": "Damascus",
@@ -1632,7 +1587,6 @@ COUNTRY_PROFILES: dict[str, dict] = {
             "The Syrian civil war created the world's largest refugee crisis of the 21st century.",
         ],
     },
-
     "TUR": {
         "name": "Türkiye",
         "capital": "Ankara",
@@ -1668,7 +1622,6 @@ COUNTRY_PROFILES: dict[str, dict] = {
             "Turkey is the world's largest producer of hazelnuts, supplying about 70% of global output.",
         ],
     },
-
     "YEM": {
         "name": "Yemen",
         "capital": "Sanaa (contested; Aden is temporary seat of internationally recognised government)",

@@ -4,13 +4,14 @@ For "real" location photos, we first query Wikipedia/Wikimedia metadata and
 use the page thumbnail when available. If no match is found, we fall back to
 public photo services.
 """
+
 from __future__ import annotations
 
-import json
 import hashlib
-from functools import lru_cache
+import json
 import urllib.parse
 import urllib.request
+from functools import lru_cache
 
 LOREMFLICKR_BASE = "https://loremflickr.com/{width}/{height}/{query}"
 PICSUM_BASE = "https://picsum.photos/seed/{seed}/{width}/{height}"

@@ -22,8 +22,7 @@ import plotly.express as px
 import plotly.graph_objects as go
 import streamlit as st
 import yaml
-
-from country_profiles import COUNTRY_PROFILES, get_col_labels, get_profile
+from country_profiles import get_col_labels, get_profile
 from image_utils import (
     cost_of_living_url,
     country_hero_url,
@@ -46,6 +45,7 @@ RAW_DIR = ROOT / "data" / "raw"
 # Data loaders (cached)
 # ---------------------------------------------------------------------------
 
+
 @st.cache_data
 def load_config() -> dict:
     with open(CFG_PATH) as f:
@@ -58,7 +58,7 @@ def load_country_names() -> dict[str, str]:
     p = RAW_DIR / "country_names.csv"
     if p.exists():
         df = pd.read_csv(p)
-        return dict(zip(df["iso3"], df["country_name"]))
+        return dict(zip(df["iso3"], df["country_name"], strict=False))
     return {
         "THA": "Thailand",
         "MYS": "Malaysia",
@@ -90,6 +90,7 @@ def load_forecasts() -> pd.DataFrame | None:
 # Helpers
 # ---------------------------------------------------------------------------
 
+
 def pillar_columns(df: pd.DataFrame) -> list[str]:
     """Columns holding the five pillar scores written by src/target.py."""
     return [c for c in df.columns if c.startswith("pillar_")]
@@ -117,17 +118,16 @@ def compute_live_scores(df: pd.DataFrame, weights: dict[str, float]) -> pd.DataF
 def _rank_latest(df: pd.DataFrame, country_names: dict) -> pd.DataFrame:
     latest = df["year"].max()
     sub = (
-        df[df["year"] == latest]
-        .sort_values("target_score", ascending=False)
-        .reset_index(drop=True)
+        df[df["year"] == latest].sort_values("target_score", ascending=False).reset_index(drop=True)
     )
     sub["rank"] = sub.index + 1
     sub["country"] = sub["iso3"].map(country_names).fillna(sub["iso3"])
     return sub
 
 
-def _country_dropdown(label: str, iso_list: list[str], country_names: dict,
-                      default_isos: list[str], key: str) -> str:
+def _country_dropdown(
+    label: str, iso_list: list[str], country_names: dict, default_isos: list[str], key: str
+) -> str:
     """Render a selectbox and return the chosen ISO3 code."""
     options = [f"{country_names.get(i, i)} ({i})" for i in iso_list]
     default_idx = 0
@@ -143,6 +143,7 @@ def _country_dropdown(label: str, iso_list: list[str], country_names: dict,
 # ---------------------------------------------------------------------------
 # Tab renderers
 # ---------------------------------------------------------------------------
+
 
 def render_map(df: pd.DataFrame, country_names: dict) -> None:
     st.subheader("Livability Scores -- Latest Year")
@@ -168,10 +169,10 @@ def render_map(df: pd.DataFrame, country_names: dict) -> None:
         labels={"target_score": "Livability Score"},
     )
     fig_map.update_layout(
-        geo=dict(showframe=False, showcoastlines=True, projection_type="natural earth"),
+        geo={"showframe": False, "showcoastlines": True, "projection_type": "natural earth"},
         height=500,
         margin={"r": 0, "t": 0, "l": 0, "b": 0},
-        coloraxis_colorbar=dict(title="Score (0-100)"),
+        coloraxis_colorbar={"title": "Score (0-100)"},
     )
     st.plotly_chart(fig_map, use_container_width=True)
 
@@ -196,15 +197,23 @@ def render_map(df: pd.DataFrame, country_names: dict) -> None:
     )
 
 
-def render_single(df: pd.DataFrame, fcast: pd.DataFrame | None,
-                  shap_df: pd.DataFrame | None, country_names: dict,
-                  iso_list: list[str], show_images: bool,
-                  traveler_profile: str) -> None:
+def render_single(
+    df: pd.DataFrame,
+    fcast: pd.DataFrame | None,
+    shap_df: pd.DataFrame | None,
+    country_names: dict,
+    iso_list: list[str],
+    show_images: bool,
+    traveler_profile: str,
+) -> None:
     st.markdown("Select a country from the dropdown below to see its full livability profile.")
 
     iso3 = _country_dropdown(
-        "Select a country", iso_list, country_names,
-        default_isos=["SGP", "THA"], key="single_sel",
+        "Select a country",
+        iso_list,
+        country_names,
+        default_isos=["SGP", "THA"],
+        key="single_sel",
     )
 
     cname = country_names.get(iso3, iso3)
@@ -232,7 +241,10 @@ def render_single(df: pd.DataFrame, fcast: pd.DataFrame | None,
     st.markdown("---")
     st.subheader("Livability Score Over Time")
     fig_ts = px.line(
-        country_ts, x="year", y="target_score", markers=True,
+        country_ts,
+        x="year",
+        y="target_score",
+        markers=True,
         labels={"target_score": "Livability Score", "year": "Year"},
     )
     fig_ts.update_layout(height=300)
@@ -244,12 +256,16 @@ def render_single(df: pd.DataFrame, fcast: pd.DataFrame | None,
         st.markdown("Radar chart showing how this country scores across each livability pillar.")
         vals = [float(score_row[c].values[0]) for c in pillar_cols]
         labels = [pillar_label(c) for c in pillar_cols]
-        fig_radar = go.Figure(go.Scatterpolar(
-            r=vals + [vals[0]], theta=labels + [labels[0]],
-            fill="toself", name=cname,
-        ))
+        fig_radar = go.Figure(
+            go.Scatterpolar(
+                r=vals + [vals[0]],
+                theta=labels + [labels[0]],
+                fill="toself",
+                name=cname,
+            )
+        )
         fig_radar.update_layout(
-            polar=dict(radialaxis=dict(range=[0, 100])),
+            polar={"radialaxis": {"range": [0, 100]}},
             title=f"Pillar Scores -- {cname}",
             height=420,
         )
@@ -265,8 +281,11 @@ def render_single(df: pd.DataFrame, fcast: pd.DataFrame | None,
                 "Scores are modelled using a polynomial trend fitted to historical data."
             )
             fig_fc = px.line(
-                future_fc, x="year", y="yhat",
-                error_y_minus="yhat_lower", error_y="yhat_upper",
+                future_fc,
+                x="year",
+                y="yhat",
+                error_y_minus="yhat_lower",
+                error_y="yhat_upper",
                 labels={"yhat": "Predicted Score", "year": "Year"},
             )
             fig_fc.update_layout(height=300)
@@ -282,7 +301,9 @@ def render_single(df: pd.DataFrame, fcast: pd.DataFrame | None,
             feat_cols = [c for c in shap_c.columns if c not in ("iso3", "year")]
             means = shap_c[feat_cols].mean().sort_values(key=abs, ascending=False).head(15)
             fig_shap = px.bar(
-                x=means.values, y=means.index, orientation="h",
+                x=means.values,
+                y=means.index,
+                orientation="h",
                 labels={"x": "Mean SHAP Value", "y": "Feature"},
                 title=f"Top Feature Drivers -- {cname}",
             )
@@ -318,13 +339,18 @@ def render_single(df: pd.DataFrame, fcast: pd.DataFrame | None,
     if suggested:
         st.metric(f"Recommended budget for {traveler_profile}", f"${suggested:,.0f}")
     if budgets:
-        pretty = {k.replace('_', ' ').title(): v for k, v in budgets.items()}
+        pretty = {k.replace("_", " ").title(): v for k, v in budgets.items()}
         st.dataframe(pd.DataFrame([pretty]), use_container_width=True, hide_index=True)
 
 
-def render_compare(df: pd.DataFrame, fcast: pd.DataFrame | None,
-                   country_names: dict, iso_list: list[str], show_images: bool,
-                   traveler_profile: str) -> None:
+def render_compare(
+    df: pd.DataFrame,
+    fcast: pd.DataFrame | None,
+    country_names: dict,
+    iso_list: list[str],
+    show_images: bool,
+    traveler_profile: str,
+) -> None:
     st.markdown(
         "Pick two countries to compare side-by-side — livability scores, cost of living, "
         "currency, history, and everything a potential mover needs to know."
@@ -333,13 +359,19 @@ def render_compare(df: pd.DataFrame, fcast: pd.DataFrame | None,
     col_a, col_b = st.columns(2)
     with col_a:
         iso_a = _country_dropdown(
-            "Country A", iso_list, country_names,
-            default_isos=["SGP", "THA"], key="cmp_a",
+            "Country A",
+            iso_list,
+            country_names,
+            default_isos=["SGP", "THA"],
+            key="cmp_a",
         )
     with col_b:
         iso_b = _country_dropdown(
-            "Country B", iso_list, country_names,
-            default_isos=["MYS", "VNM"], key="cmp_b",
+            "Country B",
+            iso_list,
+            country_names,
+            default_isos=["MYS", "VNM"],
+            key="cmp_b",
         )
 
     if iso_a == iso_b:
@@ -375,7 +407,10 @@ def render_compare(df: pd.DataFrame, fcast: pd.DataFrame | None,
     ts_a = df[df["iso3"] == iso_a][["year", "target_score"]].assign(country=name_a)
     ts_b = df[df["iso3"] == iso_b][["year", "target_score"]].assign(country=name_b)
     fig_ts = px.line(
-        pd.concat([ts_a, ts_b]), x="year", y="target_score", color="country",
+        pd.concat([ts_a, ts_b]),
+        x="year",
+        y="target_score",
+        color="country",
         markers=True,
         labels={"target_score": "Livability Score", "year": "Year", "country": "Country"},
     )
@@ -395,23 +430,29 @@ def render_compare(df: pd.DataFrame, fcast: pd.DataFrame | None,
 
         tab_bar, tab_radar, tab_table = st.tabs(["Bar Chart", "Radar", "Table"])
         with tab_bar:
-            fig_bars = go.Figure([
-                go.Bar(name=name_a, x=pillar_labels, y=vals_a, marker_color="#457b9d"),
-                go.Bar(name=name_b, x=pillar_labels, y=vals_b, marker_color="#e63946"),
-            ])
+            fig_bars = go.Figure(
+                [
+                    go.Bar(name=name_a, x=pillar_labels, y=vals_a, marker_color="#457b9d"),
+                    go.Bar(name=name_b, x=pillar_labels, y=vals_b, marker_color="#e63946"),
+                ]
+            )
             fig_bars.update_layout(barmode="group", height=380, yaxis_title="Score (0-100)")
             st.plotly_chart(fig_bars, use_container_width=True)
         with tab_radar:
             fig_radar = go.Figure()
-            for name, vals, colour in [
-                (name_a, vals_a, "#457b9d"), (name_b, vals_b, "#e63946")
-            ]:
-                fig_radar.add_trace(go.Scatterpolar(
-                    r=vals + [vals[0]], theta=pillar_labels + [pillar_labels[0]],
-                    fill="toself", name=name, line=dict(color=colour),
-                ))
+            for name, vals, colour in [(name_a, vals_a, "#457b9d"), (name_b, vals_b, "#e63946")]:
+                fig_radar.add_trace(
+                    go.Scatterpolar(
+                        r=vals + [vals[0]],
+                        theta=pillar_labels + [pillar_labels[0]],
+                        fill="toself",
+                        name=name,
+                        line={"color": colour},
+                    )
+                )
             fig_radar.update_layout(
-                polar=dict(radialaxis=dict(range=[0, 100])), height=420,
+                polar={"radialaxis": {"range": [0, 100]}},
+                height=420,
             )
             st.plotly_chart(fig_radar, use_container_width=True)
         with tab_table:
@@ -443,10 +484,14 @@ def render_compare(df: pd.DataFrame, fcast: pd.DataFrame | None,
     ha, hb = st.columns(2)
     with ha:
         st.markdown(f"**{name_a}**")
-        st.markdown(prof_a.get("history", "No history available.") if prof_a else "No history available.")
+        st.markdown(
+            prof_a.get("history", "No history available.") if prof_a else "No history available."
+        )
     with hb:
         st.markdown(f"**{name_b}**")
-        st.markdown(prof_b.get("history", "No history available.") if prof_b else "No history available.")
+        st.markdown(
+            prof_b.get("history", "No history available.") if prof_b else "No history available."
+        )
 
     # ── Section 5: Currency comparison ──────────────────────────────────────
     st.markdown("---")
@@ -460,11 +505,15 @@ def render_compare(df: pd.DataFrame, fcast: pd.DataFrame | None,
             if curr:
                 rate = curr.get("approx_usd_rate", None)
                 if rate is not None:
-                    label = f"1 {curr.get('code','?')} = ${1/rate:.2f} USD" if rate < 1 else f"1 USD ≈ {rate:,.2f} {curr.get('code','?')}"
+                    label = (
+                        f"1 {curr.get('code', '?')} = ${1 / rate:.2f} USD"
+                        if rate < 1
+                        else f"1 USD ≈ {rate:,.2f} {curr.get('code', '?')}"
+                    )
                 else:
                     label = "—"
                 st.markdown(
-                    f"**{curr.get('name','—')}** &nbsp; `{curr.get('code','—')}` &nbsp; {curr.get('symbol','—')}"
+                    f"**{curr.get('name', '—')}** &nbsp; `{curr.get('code', '—')}` &nbsp; {curr.get('symbol', '—')}"
                 )
                 st.markdown(f"📈 Exchange Rate: **{label}**")
             else:
@@ -484,18 +533,27 @@ def render_compare(df: pd.DataFrame, fcast: pd.DataFrame | None,
         expense_keys = [k for k in col_labels if k != "avg_monthly_salary_net"]
         chart_rows = []
         for k in expense_keys:
-            chart_rows.append({"Category": col_labels[k], "Country": name_a, "Cost (USD)": col_a_data.get(k, 0)})
-            chart_rows.append({"Category": col_labels[k], "Country": name_b, "Cost (USD)": col_b_data.get(k, 0)})
+            chart_rows.append(
+                {"Category": col_labels[k], "Country": name_a, "Cost (USD)": col_a_data.get(k, 0)}
+            )
+            chart_rows.append(
+                {"Category": col_labels[k], "Country": name_b, "Cost (USD)": col_b_data.get(k, 0)}
+            )
         fig_col = px.bar(
             pd.DataFrame(chart_rows),
-            x="Cost (USD)", y="Category", color="Country", orientation="h",
+            x="Cost (USD)",
+            y="Category",
+            color="Country",
+            orientation="h",
             barmode="group",
             color_discrete_map={name_a: "#457b9d", name_b: "#e63946"},
             text="Cost (USD)",
         )
         fig_col.update_traces(texttemplate="$%{x:,.0f}", textposition="outside")
         fig_col.update_layout(
-            height=340, margin=dict(l=0, r=60, t=10, b=10), coloraxis_showscale=False,
+            height=340,
+            margin={"l": 0, "r": 60, "t": 10, "b": 10},
+            coloraxis_showscale=False,
         )
         st.plotly_chart(fig_col, use_container_width=True)
 
@@ -517,13 +575,15 @@ def render_compare(df: pd.DataFrame, fcast: pd.DataFrame | None,
                     )
                 else:
                     st.info("No cost-of-living data.")
-        st.caption("Expenses = rent + groceries + transport + utilities. All figures are approximate 2024 averages.")
+        st.caption(
+            "Expenses = rent + groceries + transport + utilities. All figures are approximate 2024 averages."
+        )
 
     # ── Section 7: Mover's Verdict ───────────────────────────────────────────
     st.markdown("---")
     st.subheader("✈️ Mover's Verdict")
     mv_a, mv_b = st.columns(2)
-    for col, name, prof, iso, score, rank in [
+    for col, name, prof, _iso, score, rank in [
         (mv_a, name_a, prof_a, iso_a, score_a, rank_a),
         (mv_b, name_b, prof_b, iso_b, score_b, rank_b),
     ]:
@@ -536,18 +596,23 @@ def render_compare(df: pd.DataFrame, fcast: pd.DataFrame | None,
                 total = sum(col_data.get(k, 0) for k in expense_keys) if col_data else 0
                 salary = col_data.get("avg_monthly_salary_net", 0) if col_data else 0
                 rate = curr.get("approx_usd_rate", None)
-                rate_str = (f"1 USD ≈ {rate:,.1f} {curr.get('code','?')}" if rate and rate >= 1
-                            else f"1 {curr.get('code','?')} = ${1/rate:.2f} USD" if rate else "—")
+                rate_str = (
+                    f"1 USD ≈ {rate:,.1f} {curr.get('code', '?')}"
+                    if rate and rate >= 1
+                    else f"1 {curr.get('code', '?')} = ${1 / rate:.2f} USD"
+                    if rate
+                    else "—"
+                )
                 st.markdown(
                     f"| | |\n|---|---|\n"
                     f"| 🏆 Livability Score | **{score:.1f}/100** |\n"
                     f"| 📍 Regional Rank | **#{rank} of {n_countries}** |\n"
-                    f"| 💱 Currency | **{curr.get('name','—')} ({curr.get('code','—')})** |\n"
+                    f"| 💱 Currency | **{curr.get('name', '—')} ({curr.get('code', '—')})** |\n"
                     f"| 📈 Exchange Rate | **{rate_str}** |\n"
                     f"| 🏠 Est. Monthly Expenses | **${total:,.0f} USD** |\n"
                     f"| 💰 Avg Net Salary | **${salary:,.0f} USD** |\n"
                     f"| 🗣️ Language | **{', '.join(prof.get('languages', ['—'])[:2])}** |\n"
-                    f"| 👥 Population | **{prof.get('population','—')}** |"
+                    f"| 👥 Population | **{prof.get('population', '—')}** |"
                 )
                 facts = prof.get("fun_facts", [])
                 if facts:
@@ -571,8 +636,11 @@ def render_compare(df: pd.DataFrame, fcast: pd.DataFrame | None,
             for col, fc_sub, name in [(fc1, future_a, name_a), (fc2, future_b, name_b)]:
                 if len(fc_sub):
                     fig = px.line(
-                        fc_sub, x="year", y="yhat",
-                        error_y_minus="yhat_lower", error_y="yhat_upper",
+                        fc_sub,
+                        x="year",
+                        y="yhat",
+                        error_y_minus="yhat_lower",
+                        error_y="yhat_upper",
                         title=name,
                         labels={"yhat": "Predicted Score", "year": "Year"},
                     )
@@ -580,8 +648,9 @@ def render_compare(df: pd.DataFrame, fcast: pd.DataFrame | None,
                     col.plotly_chart(fig, use_container_width=True)
 
 
-def render_forecast(df: pd.DataFrame, fcast: pd.DataFrame | None,
-                    country_names: dict, iso_list: list[str]) -> None:
+def render_forecast(
+    df: pd.DataFrame, fcast: pd.DataFrame | None, country_names: dict, iso_list: list[str]
+) -> None:
     st.markdown(
         "Select one or more countries from the dropdown below to compare their "
         "projected livability scores through to 2029."
@@ -602,9 +671,7 @@ def render_forecast(df: pd.DataFrame, fcast: pd.DataFrame | None,
     # Section 1: Historical scores
     st.markdown("---")
     st.subheader("Section 1 -- Historical Scores (Observed Data)")
-    st.markdown(
-        "This chart shows the actual recorded livability scores from 2000 onwards."
-    )
+    st.markdown("This chart shows the actual recorded livability scores from 2000 onwards.")
     hist_frames = []
     for iso in chosen_isos:
         sub = df[df["iso3"] == iso][["year", "target_score"]].copy()
@@ -612,7 +679,10 @@ def render_forecast(df: pd.DataFrame, fcast: pd.DataFrame | None,
         hist_frames.append(sub)
     if hist_frames:
         fig_hist = px.line(
-            pd.concat(hist_frames), x="year", y="target_score", color="Country",
+            pd.concat(hist_frames),
+            x="year",
+            y="target_score",
+            color="Country",
             markers=True,
             labels={"target_score": "Livability Score", "year": "Year"},
         )
@@ -628,10 +698,7 @@ def render_forecast(df: pd.DataFrame, fcast: pd.DataFrame | None,
     )
 
     if fcast is None:
-        st.warning(
-            "Forecast data not found. "
-            "Run the command: python src/forecast.py"
-        )
+        st.warning("Forecast data not found. Run the command: python src/forecast.py")
         return
 
     latest_year = df["year"].max()
@@ -659,24 +726,33 @@ def render_forecast(df: pd.DataFrame, fcast: pd.DataFrame | None,
             continue
         cname = country_names.get(iso, iso)
         colour = palette[idx % len(palette)]
-        fig_fc.add_trace(go.Scatter(
-            x=future_iso["year"], y=future_iso["yhat"],
-            mode="lines+markers", name=cname,
-            line=dict(color=colour, width=2),
-        ))
-        fig_fc.add_trace(go.Scatter(
-            x=pd.concat([future_iso["year"], future_iso["year"].iloc[::-1]]),
-            y=pd.concat([future_iso["yhat_upper"], future_iso["yhat_lower"].iloc[::-1]]),
-            fill="toself", fillcolor=colour,
-            opacity=0.15, line=dict(color="rgba(0,0,0,0)"),
-            showlegend=False, name=f"{cname} confidence band",
-        ))
+        fig_fc.add_trace(
+            go.Scatter(
+                x=future_iso["year"],
+                y=future_iso["yhat"],
+                mode="lines+markers",
+                name=cname,
+                line={"color": colour, "width": 2},
+            )
+        )
+        fig_fc.add_trace(
+            go.Scatter(
+                x=pd.concat([future_iso["year"], future_iso["year"].iloc[::-1]]),
+                y=pd.concat([future_iso["yhat_upper"], future_iso["yhat_lower"].iloc[::-1]]),
+                fill="toself",
+                fillcolor=colour,
+                opacity=0.15,
+                line={"color": "rgba(0,0,0,0)"},
+                showlegend=False,
+                name=f"{cname} confidence band",
+            )
+        )
     fig_fc.update_layout(
         height=420,
         xaxis_title="Year",
         yaxis_title="Predicted Livability Score (0 - 100)",
         legend_title_text="Country",
-        yaxis=dict(range=[0, 100]),
+        yaxis={"range": [0, 100]},
     )
     st.plotly_chart(fig_fc, use_container_width=True)
 
@@ -723,10 +799,9 @@ def render_forecast(df: pd.DataFrame, fcast: pd.DataFrame | None,
         "Red bars mean the score is expected to fall."
     )
 
-    today_scores = (
-        df[df["year"] == latest_year][["iso3", "target_score"]]
-        .set_index("iso3")["target_score"]
-    )
+    today_scores = df[df["year"] == latest_year][["iso3", "target_score"]].set_index("iso3")[
+        "target_score"
+    ]
     iso_lookup = {
         fc_all[fc_all["iso3"] == iso]["Country"].iloc[0]: iso
         for iso in chosen_isos
@@ -736,16 +811,21 @@ def render_forecast(df: pd.DataFrame, fcast: pd.DataFrame | None,
     for _, row in yr_fc.iterrows():
         iso = iso_lookup.get(row["Country"], "")
         today = today_scores.get(iso, float("nan"))
-        delta_rows.append({
-            "Country": row["Country"],
-            "Score Today": round(today, 1),
-            f"Score in {sel_year}": row["Predicted Score"],
-            "Change": round(row["Predicted Score"] - today, 1),
-        })
+        delta_rows.append(
+            {
+                "Country": row["Country"],
+                "Score Today": round(today, 1),
+                f"Score in {sel_year}": row["Predicted Score"],
+                "Change": round(row["Predicted Score"] - today, 1),
+            }
+        )
     delta_df = pd.DataFrame(delta_rows).sort_values("Change", ascending=False)
 
     fig_delta = px.bar(
-        delta_df, x="Country", y="Change", color="Change",
+        delta_df,
+        x="Country",
+        y="Change",
+        color="Change",
         color_continuous_scale=["#d73027", "#fee08b", "#1a9850"],
         range_color=[-20, 20],
         labels={"Change": "Score Change"},
@@ -759,8 +839,7 @@ def render_forecast(df: pd.DataFrame, fcast: pd.DataFrame | None,
     st.dataframe(delta_df, use_container_width=True, hide_index=True)
 
 
-def render_data_explorer(df: pd.DataFrame, country_names: dict,
-                         iso_list: list[str]) -> None:
+def render_data_explorer(df: pd.DataFrame, country_names: dict, iso_list: list[str]) -> None:
     st.markdown("Browse and download the full feature matrix used to train the model.")
 
     filter_country = st.selectbox(
@@ -791,6 +870,7 @@ def render_data_explorer(df: pd.DataFrame, country_names: dict,
 # Country Insights tab
 # ---------------------------------------------------------------------------
 
+
 def render_insights(df: pd.DataFrame, country_names: dict, iso_list: list[str]) -> None:
     """Render the Country Insights tab: history, currency, and cost-of-living."""
 
@@ -799,8 +879,11 @@ def render_insights(df: pd.DataFrame, country_names: dict, iso_list: list[str]) 
     )
 
     iso3 = _country_dropdown(
-        "Select a country", iso_list, country_names,
-        default_isos=["SGP", "JPN", "THA"], key="ins_sel",
+        "Select a country",
+        iso_list,
+        country_names,
+        default_isos=["SGP", "JPN", "THA"],
+        key="ins_sel",
     )
 
     profile = get_profile(iso3)
@@ -843,9 +926,9 @@ def render_insights(df: pd.DataFrame, country_names: dict, iso_list: list[str]) 
         rate = curr.get("approx_usd_rate", None)
         if rate is not None:
             if rate < 1:
-                label = f"1 {curr.get('code','?')} = ${1/rate:.2f} USD"
+                label = f"1 {curr.get('code', '?')} = ${1 / rate:.2f} USD"
             else:
-                label = f"1 USD ≈ {rate:,.2f} {curr.get('code','?')}"
+                label = f"1 USD ≈ {rate:,.2f} {curr.get('code', '?')}"
             cc4.metric("Exchange Rate (≈ 2024)", label)
         st.caption(
             "Exchange rates are approximate 2024 averages. Actual rates vary; "
@@ -870,27 +953,21 @@ def render_insights(df: pd.DataFrame, country_names: dict, iso_list: list[str]) 
             m6.metric("🍜 Cheap Meal", f"${col_data.get('meal_cheap_restaurant', 0):.1f}")
 
             st.markdown("##### Monthly Expense Breakdown")
-            expense_keys = [k for k in col_labels if k != "avg_monthly_salary_net" and k in col_data]
-            bar_df = pd.DataFrame({
-                "Category": [col_labels[k] for k in expense_keys],
-                "Cost (USD)": [col_data[k] for k in expense_keys],
-            })
-
-            # Regional benchmark comparison
-            latest_year = df["year"].max()
-            peers_isos = [
-                i for i in iso_list
-                if get_profile(i) and i != iso3
+            expense_keys = [
+                k for k in col_labels if k != "avg_monthly_salary_net" and k in col_data
             ]
-            peer_rents = [
-                get_profile(i)["cost_of_living"].get("monthly_rent_city_1br", 0)
-                for i in peers_isos
-                if get_profile(i).get("cost_of_living")
-            ]
-            regional_avg_rent = sum(peer_rents) / len(peer_rents) if peer_rents else 0
+            bar_df = pd.DataFrame(
+                {
+                    "Category": [col_labels[k] for k in expense_keys],
+                    "Cost (USD)": [col_data[k] for k in expense_keys],
+                }
+            )
 
             fig_bar = px.bar(
-                bar_df, x="Cost (USD)", y="Category", orientation="h",
+                bar_df,
+                x="Cost (USD)",
+                y="Category",
+                orientation="h",
                 text="Cost (USD)",
                 color="Cost (USD)",
                 color_continuous_scale="Blues",
@@ -900,14 +977,13 @@ def render_insights(df: pd.DataFrame, country_names: dict, iso_list: list[str]) 
             fig_bar.update_layout(
                 height=320,
                 coloraxis_showscale=False,
-                margin=dict(l=0, r=60, t=10, b=10),
+                margin={"l": 0, "r": 60, "t": 10, "b": 10},
             )
             st.plotly_chart(fig_bar, use_container_width=True)
 
             # Salary vs total expenses gauge
             total_expenses = sum(col_data.get(k, 0) for k in expense_keys)
             salary = col_data.get("avg_monthly_salary_net", 1)
-            afford_pct = min(total_expenses / salary * 100, 200) if salary else 0
             surplus = salary - total_expenses
 
             ae1, ae2, ae3 = st.columns(3)
@@ -933,19 +1009,24 @@ def render_insights(df: pd.DataFrame, country_names: dict, iso_list: list[str]) 
             }
             if len(all_profiles_col) > 1:
                 st.markdown("##### How does it compare? (Regional Rent Comparison)")
-                rent_compare = pd.DataFrame([
-                    {
-                        "Country": country_names.get(i, i),
-                        "Monthly Rent 1BR (USD)": all_profiles_col[i].get("monthly_rent_city_1br", 0),
-                        "Selected": (i == iso3),
-                    }
-                    for i in iso_list
-                    if i in all_profiles_col
-                ]).sort_values("Monthly Rent 1BR (USD)", ascending=True)
+                rent_compare = pd.DataFrame(
+                    [
+                        {
+                            "Country": country_names.get(i, i),
+                            "Monthly Rent 1BR (USD)": all_profiles_col[i].get(
+                                "monthly_rent_city_1br", 0
+                            ),
+                            "Selected": (i == iso3),
+                        }
+                        for i in iso_list
+                        if i in all_profiles_col
+                    ]
+                ).sort_values("Monthly Rent 1BR (USD)", ascending=True)
 
                 fig_cmp = px.bar(
                     rent_compare,
-                    x="Monthly Rent 1BR (USD)", y="Country",
+                    x="Monthly Rent 1BR (USD)",
+                    y="Country",
                     orientation="h",
                     color="Selected",
                     color_discrete_map={True: "#e63946", False: "#457b9d"},
@@ -954,11 +1035,13 @@ def render_insights(df: pd.DataFrame, country_names: dict, iso_list: list[str]) 
                 fig_cmp.update_layout(
                     height=max(300, 18 * len(rent_compare)),
                     showlegend=False,
-                    margin=dict(l=0, r=20, t=10, b=10),
+                    margin={"l": 0, "r": 20, "t": 10, "b": 10},
                 )
                 st.plotly_chart(fig_cmp, use_container_width=True)
 
-        st.caption("Cost-of-living estimates are sourced from Numbeo-style 2024 averages and may vary by city.")
+        st.caption(
+            "Cost-of-living estimates are sourced from Numbeo-style 2024 averages and may vary by city."
+        )
 
         # ── Fun Facts ────────────────────────────────────────────────────────
         facts = profile.get("fun_facts", [])
@@ -972,6 +1055,7 @@ def render_insights(df: pd.DataFrame, country_names: dict, iso_list: list[str]) 
 # ---------------------------------------------------------------------------
 # Main
 # ---------------------------------------------------------------------------
+
 
 def main() -> None:
     st.set_page_config(
@@ -1004,9 +1088,7 @@ def main() -> None:
     st.sidebar.header("Settings")
 
     all_iso = sorted(df_raw["iso3"].unique())
-    all_opts = sorted(
-        [(iso, country_names.get(iso, iso)) for iso in all_iso], key=lambda x: x[1]
-    )
+    all_opts = sorted([(iso, country_names.get(iso, iso)) for iso in all_iso], key=lambda x: x[1])
     iso_list = [iso for iso, _ in all_opts]
 
     years = sorted(df_raw["year"].unique())
@@ -1070,14 +1152,16 @@ def main() -> None:
     fcast = load_forecasts()
 
     # ---- Tabs --------------------------------------------------------------
-    tab_map, tab_single, tab_compare, tab_forecast, tab_data, tab_insights = st.tabs([
-        "\U0001f5fa  World Map",
-        "\U0001f50d  Country Analysis",
-        "\U0001f4ca  Compare Countries",
-        "\U0001f52e  Forecast",
-        "\U0001f5c3  Data Explorer",
-        "\U0001f4d6  Country Insights",
-    ])
+    tab_map, tab_single, tab_compare, tab_forecast, tab_data, tab_insights = st.tabs(
+        [
+            "\U0001f5fa  World Map",
+            "\U0001f50d  Country Analysis",
+            "\U0001f4ca  Compare Countries",
+            "\U0001f52e  Forecast",
+            "\U0001f5c3  Data Explorer",
+            "\U0001f4d6  Country Insights",
+        ]
+    )
 
     with tab_map:
         render_map(df, country_names)

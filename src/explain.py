@@ -1,4 +1,3 @@
-
 """
 src/explain.py
 ==============
@@ -64,7 +63,7 @@ def main() -> None:
 
     log.info("Computing SHAP values …")
     explainer = shap.TreeExplainer(underlying)
-    shap_values = explainer(X)   # returns Explanation object
+    shap_values = explainer(X)  # returns Explanation object
 
     sv_matrix = shap_values.values  # (n_samples, n_features)
 
@@ -96,20 +95,22 @@ def main() -> None:
     names_path = ROOT / cfg["paths"]["raw"] / "country_names.csv"
     if names_path.exists():
         _ndf = pd.read_csv(names_path)
-        name_lookup = dict(zip(_ndf["iso3"], _ndf["country_name"]))
+        name_lookup = dict(zip(_ndf["iso3"], _ndf["country_name"], strict=False))
 
     latest_year_shap = df["year"].max()
     if "target_score" in df.columns:
         top_iso = (
             df[df["year"] == latest_year_shap]
-            .groupby("iso3")["target_score"].mean()
-            .nlargest(30).index.tolist()
+            .groupby("iso3")["target_score"]
+            .mean()
+            .nlargest(30)
+            .index.tolist()
         )
     else:
         top_iso = df["iso3"].unique().tolist()[:30]
 
     for iso3 in top_iso:
-        mask = (df["iso3"] == iso3)
+        mask = df["iso3"] == iso3
         if not mask.any():
             continue
         latest_idx = df[mask]["year"].idxmax()
@@ -117,7 +118,9 @@ def main() -> None:
 
         exp = shap.Explanation(
             values=sv_matrix[row_pos],
-            base_values=float(base_val[row_pos]) if hasattr(base_val, "__len__") else float(base_val),
+            base_values=float(base_val[row_pos])
+            if hasattr(base_val, "__len__")
+            else float(base_val),
             data=X.iloc[row_pos].values,
             feature_names=feature_cols,
         )
