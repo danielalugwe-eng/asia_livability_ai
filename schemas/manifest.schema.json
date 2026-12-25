@@ -1,0 +1,57 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "manifest",
+  "type": "object",
+  "properties": {
+    "build_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "latest_year": {
+      "type": "integer",
+      "minimum": 2000,
+      "maximum": 2100
+    },
+    "goalpost_version": {
+      "type": "string",
+      "minLength": 1
+    },
+    "sample": {
+      "type": "boolean"
+    },
+    "sources": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 1
+          },
+          "url": {
+            "type": "string",
+            "pattern": "^https?://"
+          },
+          "licence": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "name",
+          "url",
+          "licence"
+        ]
+      }
+    }
+  },
+  "additionalProperties": false,
+  "required": [
+    "build_date",
+    "latest_year",
+    "goalpost_version",
+    "sample",
+    "sources"
+  ]
+}

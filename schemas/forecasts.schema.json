@@ -1,0 +1,66 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "forecasts",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "properties": {
+      "iso3": {
+        "type": "string",
+        "pattern": "^[A-Z]{3}$"
+      },
+      "year": {
+        "type": "integer",
+        "minimum": 2000,
+        "maximum": 2100
+      },
+      "middle": {
+        "type": [
+          "number",
+          "null"
+        ],
+        "minimum": 0,
+        "maximum": 100
+      },
+      "low": {
+        "type": [
+          "number",
+          "null"
+        ],
+        "minimum": 0,
+        "maximum": 100
+      },
+      "high": {
+        "type": [
+          "number",
+          "null"
+        ],
+        "minimum": 0,
+        "maximum": 100
+      },
+      "method": {
+        "enum": [
+          "no_change",
+          "damped_trend",
+          "ridge"
+        ]
+      },
+      "past_error": {
+        "type": [
+          "number",
+          "null"
+        ]
+      }
+    },
+    "additionalProperties": false,
+    "required": [
+      "iso3",
+      "year",
+      "middle",
+      "low",
+      "high",
+      "method",
+      "past_error"
+    ]
+  }
+}

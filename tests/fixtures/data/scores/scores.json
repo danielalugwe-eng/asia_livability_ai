@@ -1,0 +1,132 @@
+[
+  {
+    "iso3": "XAA",
+    "year": 2022,
+    "pillars": {
+      "health": 80.0,
+      "economy": 81.0,
+      "education": 82.0,
+      "environment": 83.0,
+      "safety_infra": 84.0
+    },
+    "overall": 81.55,
+    "rank": 1
+  },
+  {
+    "iso3": "XAB",
+    "year": 2022,
+    "pillars": {
+      "health": 68.0,
+      "economy": 69.0,
+      "education": 70.0,
+      "environment": 71.0,
+      "safety_infra": 72.0
+    },
+    "overall": 69.54999999999998,
+    "rank": 2
+  },
+  {
+    "iso3": "XAC",
+    "year": 2022,
+    "pillars": {
+      "health": 56.0,
+      "economy": 57.0,
+      "education": 58.0,
+      "environment": 59.0,
+      "safety_infra": 60.0
+    },
+    "overall": 57.54999999999998,
+    "rank": 3
+  },
+  {
+    "iso3": "XAD",
+    "year": 2022,
+    "pillars": {
+      "health": 44.0,
+      "economy": 45.0,
+      "education": null,
+      "environment": 47.0,
+      "safety_infra": 48.0
+    },
+    "overall": 45.47058823529412,
+    "rank": 4
+  },
+  {
+    "iso3": "XAE",
+    "year": 2022,
+    "pillars": {
+      "health": 32.0,
+      "economy": 33.0,
+      "education": null,
+      "environment": null,
+      "safety_infra": 36.0
+    },
+    "overall": null,
+    "rank": null
+  },
+  {
+    "iso3": "XAA",
+    "year": 2023,
+    "pillars": {
+      "health": 81.0,
+      "economy": 82.0,
+      "education": 83.0,
+      "environment": 84.0,
+      "safety_infra": 85.0
+    },
+    "overall": 82.54999999999998,
+    "rank": 1
+  },
+  {
+    "iso3": "XAB",
+    "year": 2023,
+    "pillars": {
+      "health": 69.0,
+      "economy": 70.0,
+      "education": 71.0,
+      "environment": 72.0,
+      "safety_infra": 73.0
+    },
+    "overall": 70.54999999999998,
+    "rank": 2
+  },
+  {
+    "iso3": "XAC",
+    "year": 2023,
+    "pillars": {
+      "health": 57.0,
+      "economy": 58.0,
+      "education": 59.0,
+      "environment": 60.0,
+      "safety_infra": 61.0
+    },
+    "overall": 58.54999999999998,
+    "rank": 3
+  },
+  {
+    "iso3": "XAD",
+    "year": 2023,
+    "pillars": {
+      "health": 45.0,
+      "economy": 46.0,
+      "education": null,
+      "environment": 48.0,
+      "safety_infra": 49.0
+    },
+    "overall": 46.470588235294116,
+    "rank": 4
+  },
+  {
+    "iso3": "XAE",
+    "year": 2023,
+    "pillars": {
+      "health": 33.0,
+      "economy": 34.0,
+      "education": null,
+      "environment": null,
+      "safety_infra": 37.0
+    },
+    "overall": null,
+    "rank": null
+  }
+]

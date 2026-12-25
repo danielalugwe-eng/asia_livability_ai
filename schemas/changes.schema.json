@@ -1,0 +1,42 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "changes",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "properties": {
+      "date": {
+        "type": "string",
+        "format": "date"
+      },
+      "iso3": {
+        "type": "string",
+        "pattern": "^[A-Z]{3}$"
+      },
+      "section": {
+        "type": "string",
+        "minLength": 1
+      },
+      "before": {},
+      "after": {},
+      "reason": {
+        "type": "string",
+        "minLength": 1
+      },
+      "source_url": {
+        "type": "string",
+        "pattern": "^https?://"
+      }
+    },
+    "additionalProperties": false,
+    "required": [
+      "date",
+      "iso3",
+      "section",
+      "before",
+      "after",
+      "reason",
+      "source_url"
+    ]
+  }
+}

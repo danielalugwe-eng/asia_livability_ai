@@ -1,0 +1,11 @@
+[
+  {
+    "date": "2026-12-25",
+    "iso3": "XAA",
+    "section": "currency",
+    "before": "OLD",
+    "after": "NEW",
+    "reason": "Sample change",
+    "source_url": "https://example.org/sample"
+  }
+]

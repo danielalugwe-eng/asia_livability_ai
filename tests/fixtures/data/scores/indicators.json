@@ -1,0 +1,92 @@
+[
+  {
+    "iso3": "XAA",
+    "year": 2022,
+    "indicator": "SP.DYN.LE00.IN",
+    "value": 70.0,
+    "unit": "years",
+    "status": "real",
+    "source": "Sample"
+  },
+  {
+    "iso3": "XAB",
+    "year": 2022,
+    "indicator": "SP.DYN.LE00.IN",
+    "value": 69.0,
+    "unit": "years",
+    "status": "real",
+    "source": "Sample"
+  },
+  {
+    "iso3": "XAC",
+    "year": 2022,
+    "indicator": "SP.DYN.LE00.IN",
+    "value": 68.0,
+    "unit": "years",
+    "status": "real",
+    "source": "Sample"
+  },
+  {
+    "iso3": "XAD",
+    "year": 2022,
+    "indicator": "SP.DYN.LE00.IN",
+    "value": 67.0,
+    "unit": "years",
+    "status": "real",
+    "source": "Sample"
+  },
+  {
+    "iso3": "XAE",
+    "year": 2022,
+    "indicator": "SP.DYN.LE00.IN",
+    "value": 66.0,
+    "unit": "years",
+    "status": "real",
+    "source": "Sample"
+  },
+  {
+    "iso3": "XAA",
+    "year": 2023,
+    "indicator": "SP.DYN.LE00.IN",
+    "value": 70.0,
+    "unit": "years",
+    "status": "carried",
+    "source": "Sample"
+  },
+  {
+    "iso3": "XAB",
+    "year": 2023,
+    "indicator": "SP.DYN.LE00.IN",
+    "value": 69.0,
+    "unit": "years",
+    "status": "carried",
+    "source": "Sample"
+  },
+  {
+    "iso3": "XAC",
+    "year": 2023,
+    "indicator": "SP.DYN.LE00.IN",
+    "value": 68.0,
+    "unit": "years",
+    "status": "carried",
+    "source": "Sample"
+  },
+  {
+    "iso3": "XAD",
+    "year": 2023,
+    "indicator": "SP.DYN.LE00.IN",
+    "value": 67.0,
+    "unit": "years",
+    "status": "carried",
+    "source": "Sample"
+  },
+  {
+    "iso3": "XAE",
+    "year": 2023,
+    "indicator": "SP.DYN.LE00.IN",
+    "value": 66.0,
+    "unit": "years",
+    "status": "carried",
+    "source": "Sample"
+  }
+]

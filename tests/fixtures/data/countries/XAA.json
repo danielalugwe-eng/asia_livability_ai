@@ -1,0 +1,77 @@
+{
+  "iso3": "XAA",
+  "name": "Sample Country A",
+  "analysis_date": "2026-12-25",
+  "facts": {
+    "capital": {
+      "value": "Sample City A",
+      "status": "approved",
+      "source_url": "https://example.org/sample",
+      "checked": "2026-12-25",
+      "next_check": "2027-12-25"
+    },
+    "population": {
+      "value": 1000000,
+      "status": "approved",
+      "source_url": "https://example.org/sample",
+      "checked": "2026-12-25",
+      "next_check": "2027-12-25"
+    },
+    "languages": {
+      "value": [
+        "Sample"
+      ],
+      "status": "approved",
+      "source_url": "https://example.org/sample",
+      "checked": "2026-12-25",
+      "next_check": "2027-12-25"
+    },
+    "hdi": {
+      "value": null,
+      "status": "approved",
+      "source_url": null,
+      "checked": "2026-12-25",
+      "next_check": "2027-12-25"
+    }
+  },
+  "history": {
+    "text": "Invented history for testing.",
+    "status": "draft",
+    "sources": [
+      "https://example.org/sample"
+    ],
+    "checked": "2026-12-25",
+    "next_check": "2027-01-25"
+  },
+  "analysis": {
+    "summary": "Invented analysis for testing.",
+    "strengths": [],
+    "weaknesses": [],
+    "what_changed": [],
+    "uncertain": [],
+    "status": "draft",
+    "sources": [
+      "https://example.org/sample"
+    ]
+  },
+  "fun_facts": [
+    {
+      "text": "Invented fact.",
+      "source_url": "https://example.org/sample",
+      "checked": "2026-12-25",
+      "status": "draft"
+    }
+  ],
+  "places": [
+    {
+      "name": "Sample Place",
+      "description": "Invented.",
+      "source_url": "https://example.org/sample",
+      "checked": "2026-12-25",
+      "status": "draft",
+      "fee": null,
+      "season": null,
+      "photo": null
+    }
+  ]
+}

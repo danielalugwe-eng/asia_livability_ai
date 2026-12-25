@@ -1,0 +1,95 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "scores",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "properties": {
+      "iso3": {
+        "type": "string",
+        "pattern": "^[A-Z]{3}$"
+      },
+      "year": {
+        "type": "integer",
+        "minimum": 2000,
+        "maximum": 2100
+      },
+      "pillars": {
+        "type": "object",
+        "properties": {
+          "health": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "minimum": 0,
+            "maximum": 100
+          },
+          "economy": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "minimum": 0,
+            "maximum": 100
+          },
+          "education": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "minimum": 0,
+            "maximum": 100
+          },
+          "environment": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "minimum": 0,
+            "maximum": 100
+          },
+          "safety_infra": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "minimum": 0,
+            "maximum": 100
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "health",
+          "economy",
+          "education",
+          "environment",
+          "safety_infra"
+        ]
+      },
+      "overall": {
+        "type": [
+          "number",
+          "null"
+        ],
+        "minimum": 0,
+        "maximum": 100
+      },
+      "rank": {
+        "type": [
+          "integer",
+          "null"
+        ],
+        "minimum": 1
+      }
+    },
+    "additionalProperties": false,
+    "required": [
+      "iso3",
+      "year",
+      "pillars",
+      "overall",
+      "rank"
+    ]
+  }
+}

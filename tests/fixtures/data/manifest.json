@@ -1,0 +1,13 @@
+{
+  "build_date": "2026-12-25",
+  "latest_year": 2023,
+  "goalpost_version": "sample",
+  "sample": true,
+  "sources": [
+    {
+      "name": "Sample",
+      "url": "https://example.org/sample",
+      "licence": "Invented data"
+    }
+  ]
+}

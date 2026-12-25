@@ -1,0 +1,720 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "country",
+  "type": "object",
+  "properties": {
+    "iso3": {
+      "type": "string",
+      "pattern": "^[A-Z]{3}$"
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "analysis_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "facts": {
+      "type": "object",
+      "properties": {
+        "capital": {
+          "type": "object",
+          "properties": {
+            "value": {
+              "type": [
+                "string",
+                "number",
+                "array",
+                "null"
+              ]
+            },
+            "status": {
+              "enum": [
+                "approved",
+                "draft"
+              ]
+            },
+            "source_url": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "pattern": "^https?://"
+            },
+            "checked": {
+              "type": "string",
+              "format": "date"
+            },
+            "next_check": {
+              "type": "string",
+              "format": "date"
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "value",
+            "status",
+            "source_url",
+            "checked",
+            "next_check"
+          ],
+          "if": {
+            "properties": {
+              "value": {
+                "not": {
+                  "type": "null"
+                }
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "source_url": {
+                "type": "string",
+                "pattern": "^https?://"
+              }
+            }
+          }
+        },
+        "population": {
+          "type": "object",
+          "properties": {
+            "value": {
+              "type": [
+                "string",
+                "number",
+                "array",
+                "null"
+              ]
+            },
+            "status": {
+              "enum": [
+                "approved",
+                "draft"
+              ]
+            },
+            "source_url": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "pattern": "^https?://"
+            },
+            "checked": {
+              "type": "string",
+              "format": "date"
+            },
+            "next_check": {
+              "type": "string",
+              "format": "date"
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "value",
+            "status",
+            "source_url",
+            "checked",
+            "next_check"
+          ],
+          "if": {
+            "properties": {
+              "value": {
+                "not": {
+                  "type": "null"
+                }
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "source_url": {
+                "type": "string",
+                "pattern": "^https?://"
+              }
+            }
+          }
+        },
+        "area_km2": {
+          "type": "object",
+          "properties": {
+            "value": {
+              "type": [
+                "string",
+                "number",
+                "array",
+                "null"
+              ]
+            },
+            "status": {
+              "enum": [
+                "approved",
+                "draft"
+              ]
+            },
+            "source_url": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "pattern": "^https?://"
+            },
+            "checked": {
+              "type": "string",
+              "format": "date"
+            },
+            "next_check": {
+              "type": "string",
+              "format": "date"
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "value",
+            "status",
+            "source_url",
+            "checked",
+            "next_check"
+          ],
+          "if": {
+            "properties": {
+              "value": {
+                "not": {
+                  "type": "null"
+                }
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "source_url": {
+                "type": "string",
+                "pattern": "^https?://"
+              }
+            }
+          }
+        },
+        "languages": {
+          "type": "object",
+          "properties": {
+            "value": {
+              "type": [
+                "string",
+                "number",
+                "array",
+                "null"
+              ]
+            },
+            "status": {
+              "enum": [
+                "approved",
+                "draft"
+              ]
+            },
+            "source_url": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "pattern": "^https?://"
+            },
+            "checked": {
+              "type": "string",
+              "format": "date"
+            },
+            "next_check": {
+              "type": "string",
+              "format": "date"
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "value",
+            "status",
+            "source_url",
+            "checked",
+            "next_check"
+          ],
+          "if": {
+            "properties": {
+              "value": {
+                "not": {
+                  "type": "null"
+                }
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "source_url": {
+                "type": "string",
+                "pattern": "^https?://"
+              }
+            }
+          }
+        },
+        "currency": {
+          "type": "object",
+          "properties": {
+            "value": {
+              "type": [
+                "string",
+                "number",
+                "array",
+                "null"
+              ]
+            },
+            "status": {
+              "enum": [
+                "approved",
+                "draft"
+              ]
+            },
+            "source_url": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "pattern": "^https?://"
+            },
+            "checked": {
+              "type": "string",
+              "format": "date"
+            },
+            "next_check": {
+              "type": "string",
+              "format": "date"
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "value",
+            "status",
+            "source_url",
+            "checked",
+            "next_check"
+          ],
+          "if": {
+            "properties": {
+              "value": {
+                "not": {
+                  "type": "null"
+                }
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "source_url": {
+                "type": "string",
+                "pattern": "^https?://"
+              }
+            }
+          }
+        },
+        "exchange_rate": {
+          "type": "object",
+          "properties": {
+            "value": {
+              "type": [
+                "string",
+                "number",
+                "array",
+                "null"
+              ]
+            },
+            "status": {
+              "enum": [
+                "approved",
+                "draft"
+              ]
+            },
+            "source_url": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "pattern": "^https?://"
+            },
+            "checked": {
+              "type": "string",
+              "format": "date"
+            },
+            "next_check": {
+              "type": "string",
+              "format": "date"
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "value",
+            "status",
+            "source_url",
+            "checked",
+            "next_check"
+          ],
+          "if": {
+            "properties": {
+              "value": {
+                "not": {
+                  "type": "null"
+                }
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "source_url": {
+                "type": "string",
+                "pattern": "^https?://"
+              }
+            }
+          }
+        },
+        "price_level": {
+          "type": "object",
+          "properties": {
+            "value": {
+              "type": [
+                "string",
+                "number",
+                "array",
+                "null"
+              ]
+            },
+            "status": {
+              "enum": [
+                "approved",
+                "draft"
+              ]
+            },
+            "source_url": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "pattern": "^https?://"
+            },
+            "checked": {
+              "type": "string",
+              "format": "date"
+            },
+            "next_check": {
+              "type": "string",
+              "format": "date"
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "value",
+            "status",
+            "source_url",
+            "checked",
+            "next_check"
+          ],
+          "if": {
+            "properties": {
+              "value": {
+                "not": {
+                  "type": "null"
+                }
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "source_url": {
+                "type": "string",
+                "pattern": "^https?://"
+              }
+            }
+          }
+        },
+        "hdi": {
+          "type": "object",
+          "properties": {
+            "value": {
+              "type": [
+                "string",
+                "number",
+                "array",
+                "null"
+              ]
+            },
+            "status": {
+              "enum": [
+                "approved",
+                "draft"
+              ]
+            },
+            "source_url": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "pattern": "^https?://"
+            },
+            "checked": {
+              "type": "string",
+              "format": "date"
+            },
+            "next_check": {
+              "type": "string",
+              "format": "date"
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "value",
+            "status",
+            "source_url",
+            "checked",
+            "next_check"
+          ],
+          "if": {
+            "properties": {
+              "value": {
+                "not": {
+                  "type": "null"
+                }
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "source_url": {
+                "type": "string",
+                "pattern": "^https?://"
+              }
+            }
+          }
+        }
+      },
+      "additionalProperties": false,
+      "required": []
+    },
+    "history": {
+      "type": "object",
+      "properties": {
+        "text": {
+          "type": "string"
+        },
+        "status": {
+          "enum": [
+            "approved",
+            "draft"
+          ]
+        },
+        "sources": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^https?://"
+          }
+        },
+        "checked": {
+          "type": "string",
+          "format": "date"
+        },
+        "next_check": {
+          "type": "string",
+          "format": "date"
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "text",
+        "status",
+        "sources",
+        "checked",
+        "next_check"
+      ]
+    },
+    "analysis": {
+      "type": "object",
+      "properties": {
+        "summary": {
+          "type": "string"
+        },
+        "strengths": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "weaknesses": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "what_changed": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "uncertain": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "status": {
+          "enum": [
+            "approved",
+            "draft"
+          ]
+        },
+        "sources": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^https?://"
+          }
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "summary",
+        "strengths",
+        "weaknesses",
+        "what_changed",
+        "uncertain",
+        "status",
+        "sources"
+      ]
+    },
+    "fun_facts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "text": {
+            "type": "string",
+            "minLength": 1
+          },
+          "source_url": {
+            "type": "string",
+            "pattern": "^https?://"
+          },
+          "checked": {
+            "type": "string",
+            "format": "date"
+          },
+          "status": {
+            "const": "draft"
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "text",
+          "source_url",
+          "checked",
+          "status"
+        ]
+      }
+    },
+    "places": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 1
+          },
+          "description": {
+            "type": "string",
+            "minLength": 1
+          },
+          "source_url": {
+            "type": "string",
+            "pattern": "^https?://"
+          },
+          "checked": {
+            "type": "string",
+            "format": "date"
+          },
+          "status": {
+            "const": "draft"
+          },
+          "fee": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "season": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "photo": {
+            "anyOf": [
+              {
+                "type": "null"
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "file": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "author": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "licence": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "source_url": {
+                    "type": "string",
+                    "pattern": "^https?://"
+                  }
+                },
+                "additionalProperties": false,
+                "required": [
+                  "file",
+                  "author",
+                  "licence",
+                  "source_url"
+                ]
+              }
+            ]
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "name",
+          "description",
+          "source_url",
+          "checked",
+          "status",
+          "fee",
+          "season",
+          "photo"
+        ]
+      }
+    }
+  },
+  "additionalProperties": false,
+  "required": [
+    "iso3",
+    "name",
+    "analysis_date",
+    "facts",
+    "history",
+    "analysis",
+    "fun_facts",
+    "places"
+  ]
+}

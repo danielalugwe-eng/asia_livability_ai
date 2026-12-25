@@ -13,8 +13,9 @@ Tabs:
 
 from __future__ import annotations
 
-from pathlib import Path
 import random
+import sys
+from pathlib import Path
 
 import pandas as pd
 import plotly.express as px
@@ -26,9 +27,11 @@ from country_profiles import COUNTRY_PROFILES, get_col_labels, get_profile
 from image_utils import (
     cost_of_living_url,
     country_hero_url,
-    tourist_spot_url,
-    transport_url,
 )
+
+# The shared package lives in src/, which Streamlit does not put on the import path.
+sys.path.append(str(Path(__file__).resolve().parents[1] / "src"))
+from livability.scoring import overall_score  # noqa: E402
 
 # ---------------------------------------------------------------------------
 # Paths
@@ -87,16 +90,27 @@ def load_forecasts() -> pd.DataFrame | None:
 # Helpers
 # ---------------------------------------------------------------------------
 
+def pillar_columns(df: pd.DataFrame) -> list[str]:
+    """Columns holding the five pillar scores written by src/target.py."""
+    return [c for c in df.columns if c.startswith("pillar_")]
+
+
+def pillar_label(col: str) -> str:
+    return col.removeprefix("pillar_").replace("_", " ").title()
+
+
 def compute_live_scores(df: pd.DataFrame, weights: dict[str, float]) -> pd.DataFrame:
-    """Re-score every (iso3, year) row using the custom pillar weights."""
-    pillar_cols = [c for c in df.columns if c.endswith("_score") and c != "target_score"]
-    total_w = sum(weights.get(c, 0.0) for c in pillar_cols) or 1.0
-    score = sum(
-        df[c].fillna(df[c].median()).clip(0, 100) * weights.get(c, 0.0) / total_w
-        for c in pillar_cols
-    )
+    """Re-score every (iso3, year) row. Weights are keyed by pillar name, as in config.yaml."""
+    cols = pillar_columns(df)
+
+    def score_row(row: pd.Series) -> float | None:
+        return overall_score(
+            {c.removeprefix("pillar_"): None if pd.isna(row[c]) else float(row[c]) for c in cols},
+            weights,
+        )
+
     df2 = df.copy()
-    df2["target_score"] = score
+    df2["target_score"] = df[cols].apply(score_row, axis=1).astype(float)
     return df2
 
 
@@ -124,79 +138,6 @@ def _country_dropdown(label: str, iso_list: list[str], country_names: dict,
     chosen_label = st.selectbox(label, options, index=default_idx, key=key)
     # Extract ISO from the "Name (ISO)" format
     return chosen_label.split("(")[-1].rstrip(")")
-
-
-def _mode_with_emoji(mode: str) -> str:
-    icon_map = {
-        "Flight": "✈️",
-        "Train": "🚂",
-        "Bus": "🚌",
-        "Ferry": "⛴️",
-        "Road": "🚗",
-    }
-    return f"{icon_map.get(mode, '🧭')} {mode}"
-
-
-def _render_tourist_cards(cname: str, tourist_spots: list[dict], show_images: bool,
-                          cards_per_row: int = 3, max_items: int | None = None) -> None:
-    if not tourist_spots:
-        st.info("Tourist spot data coming soon.")
-        return
-
-    spots = tourist_spots[:max_items] if max_items else tourist_spots
-    if show_images:
-        with st.spinner("Loading..."):
-            for i in range(0, len(spots), cards_per_row):
-                row = spots[i:i + cards_per_row]
-                cols = st.columns(cards_per_row)
-                for idx, spot in enumerate(row):
-                    with cols[idx]:
-                        st.image(
-                            tourist_spot_url(spot.get("name", "Travel Spot"), cname),
-                            use_column_width=True,
-                        )
-                        st.markdown(f"**{spot.get('name', 'Spot')}**")
-                        st.markdown(spot.get("description", ""))
-                        fee = spot.get("entry_fee_usd")
-                        fee_label = "Free" if fee is None else f"${float(fee):.0f}"
-                        st.caption(
-                            f"Type: {spot.get('type', 'N/A')} | Best Season: {spot.get('best_season', 'N/A')} | Entry: {fee_label}"
-                        )
-    else:
-        for i in range(0, len(spots), cards_per_row):
-            row = spots[i:i + cards_per_row]
-            cols = st.columns(cards_per_row)
-            for idx, spot in enumerate(row):
-                with cols[idx]:
-                    st.markdown(f"**{spot.get('name', 'Spot')}**")
-                    st.markdown(spot.get("description", ""))
-                    fee = spot.get("entry_fee_usd")
-                    fee_label = "Free" if fee is None else f"${float(fee):.0f}"
-                    st.caption(
-                        f"Type: {spot.get('type', 'N/A')} | Best Season: {spot.get('best_season', 'N/A')} | Entry: {fee_label}"
-                    )
-
-
-def _render_routes_table(routes: list[dict], country_names: dict) -> None:
-    if not routes:
-        st.info("Route data coming soon.")
-        return
-    rows = []
-    for route in routes:
-        from_iso = route.get("from_iso3", "")
-        rows.append(
-            {
-                "From": country_names.get(from_iso, from_iso),
-                "Mode": _mode_with_emoji(route.get("mode", "Road")),
-                "Duration": f"{float(route.get('duration_hrs', 0.0)):.1f} hrs",
-                "Cost": f"${float(route.get('estimated_cost_usd', 0.0)):.0f}",
-                "Reliability": f"{float(route.get('reliability_score', 0.0)):.0f}/100",
-                "Carbon": f"{float(route.get('carbon_kg', 0.0)):.0f} kg",
-                "Visa Friction": route.get("visa_friction", "N/A"),
-                "Notes": route.get("notes", ""),
-            }
-        )
-    st.dataframe(pd.DataFrame(rows), use_container_width=True, hide_index=True)
 
 
 # ---------------------------------------------------------------------------
@@ -297,12 +238,12 @@ def render_single(df: pd.DataFrame, fcast: pd.DataFrame | None,
     fig_ts.update_layout(height=300)
     st.plotly_chart(fig_ts, use_container_width=True)
 
-    pillar_cols = [c for c in df.columns if c.endswith("_score") and c != "target_score"]
+    pillar_cols = pillar_columns(df)
     if pillar_cols and len(score_row):
         st.subheader("Pillar Breakdown")
         st.markdown("Radar chart showing how this country scores across each livability pillar.")
         vals = [float(score_row[c].values[0]) for c in pillar_cols]
-        labels = [c.replace("_score", "").replace("_", " ").title() for c in pillar_cols]
+        labels = [pillar_label(c) for c in pillar_cols]
         fig_radar = go.Figure(go.Scatterpolar(
             r=vals + [vals[0]], theta=labels + [labels[0]],
             fill="toself", name=cname,
@@ -349,25 +290,6 @@ def render_single(df: pd.DataFrame, fcast: pd.DataFrame | None,
             st.plotly_chart(fig_shap, use_container_width=True)
 
     st.markdown("---")
-    st.subheader(f"Getting Around {cname}")
-    transport = profile.get("transport_internal", {})
-    if show_images:
-        st.image(transport_url(cname, "public transport"), use_column_width=True)
-    if transport:
-        st.markdown(f"**Metro cities:** {', '.join(transport.get('metro_cities', [])) or 'N/A'}")
-        st.markdown("**Intercity options:**")
-        for opt in transport.get("intercity_options", []):
-            st.markdown(f"- {opt}")
-        st.markdown(f"**Ride-hailing apps:** {', '.join(transport.get('ride_hailing_apps', [])) or 'N/A'}")
-        st.markdown(f"**Notes:** {transport.get('notes', 'N/A')}")
-    else:
-        st.info("Transport data coming soon.")
-
-    st.markdown("---")
-    st.subheader(f"How to Reach {cname}")
-    _render_routes_table(profile.get("fastest_routes", []), country_names)
-
-    st.markdown("---")
     st.subheader(f"Cost of Living in {cname}")
     if show_images:
         st.image(cost_of_living_url(cname), use_column_width=True)
@@ -381,27 +303,6 @@ def render_single(df: pd.DataFrame, fcast: pd.DataFrame | None,
             }
         )
         st.dataframe(cdf, use_container_width=True, hide_index=True)
-
-    st.markdown("---")
-    st.subheader("Tourist Spots")
-    _render_tourist_cards(cname, profile.get("tourist_spots", []), show_images, cards_per_row=3)
-
-    st.markdown("---")
-    st.subheader("2026 Decision Readiness")
-    readiness = profile.get("move_readiness", {})
-    quality = profile.get("data_quality", {})
-    if readiness:
-        r1, r2, r3, r4, r5 = st.columns(5)
-        r1.metric("Visa Ease", f"{readiness.get('visa_friction', 0):.0f}/100")
-        r2.metric("Healthcare", f"{readiness.get('healthcare_access', 0):.0f}/100")
-        r3.metric("Internet", f"{readiness.get('internet_reliability', 0):.0f}/100")
-        r4.metric("Climate Risk", f"{readiness.get('climate_risk', 0):.0f}/100")
-        r5.metric("Safety Risk", f"{readiness.get('safety_risk', 0):.0f}/100")
-    if quality:
-        st.caption(
-            f"Source: {quality.get('source', 'N/A')} | Updated: {quality.get('updated_at', 'N/A')} | Confidence: {float(quality.get('confidence_score', 0.0)):.2f}"
-        )
-        st.caption(quality.get("quality_notes", ""))
 
     st.markdown("---")
     st.subheader("Personalized Monthly Budget (USD)")
@@ -482,13 +383,13 @@ def render_compare(df: pd.DataFrame, fcast: pd.DataFrame | None,
     st.plotly_chart(fig_ts, use_container_width=True)
 
     # ── Section 2: Pillar breakdown ──────────────────────────────────────────
-    pillar_cols = [c for c in df.columns if c.endswith("_score") and c != "target_score"]
+    pillar_cols = pillar_columns(df)
     if pillar_cols:
         st.markdown("---")
         st.subheader("🧩 Pillar-by-Pillar Comparison")
         row_a = df[(df["iso3"] == iso_a) & (df["year"] == latest_year)]
         row_b = df[(df["iso3"] == iso_b) & (df["year"] == latest_year)]
-        pillar_labels = [c.replace("_score", "").replace("_", " ").title() for c in pillar_cols]
+        pillar_labels = [pillar_label(c) for c in pillar_cols]
         vals_a = [float(row_a[c].values[0]) if len(row_a) else 0.0 for c in pillar_cols]
         vals_b = [float(row_b[c].values[0]) if len(row_b) else 0.0 for c in pillar_cols]
 
@@ -618,63 +519,6 @@ def render_compare(df: pd.DataFrame, fcast: pd.DataFrame | None,
                     st.info("No cost-of-living data.")
         st.caption("Expenses = rent + groceries + transport + utilities. All figures are approximate 2024 averages.")
 
-    # ── Section 6B: Tourist highlights ─────────────────────────────────────
-    st.markdown("---")
-    st.subheader("🗺️ Tourist Highlights")
-    th_a, th_b = st.columns(2)
-    with th_a:
-        st.markdown(f"**{name_a}**")
-        _render_tourist_cards(name_a, prof_a.get("tourist_spots", []), show_images, cards_per_row=1, max_items=3)
-    with th_b:
-        st.markdown(f"**{name_b}**")
-        _render_tourist_cards(name_b, prof_b.get("tourist_spots", []), show_images, cards_per_row=1, max_items=3)
-
-    # ── Section 6C: Fastest direct routes between the two countries ────────
-    st.markdown("---")
-    st.subheader("🚀 Fastest Route Between Countries")
-    route_a_to_b = next((r for r in prof_a.get("fastest_routes", []) if r.get("from_iso3") == iso_b), None)
-    route_b_to_a = next((r for r in prof_b.get("fastest_routes", []) if r.get("from_iso3") == iso_a), None)
-    if not route_a_to_b and not route_b_to_a:
-        st.info("No direct route data available between these countries.")
-    else:
-        ra, rb = st.columns(2)
-        with ra:
-            st.markdown(f"**{name_b} → {name_a}**")
-            if route_a_to_b:
-                st.markdown(f"Mode: {_mode_with_emoji(route_a_to_b.get('mode', 'Road'))}")
-                st.markdown(f"Duration: {float(route_a_to_b.get('duration_hrs', 0.0)):.1f} hrs")
-                st.markdown(f"Notes: {route_a_to_b.get('notes', 'N/A')}")
-            else:
-                st.info("No route found.")
-
-        route_candidates = [r for r in [route_a_to_b, route_b_to_a] if r]
-        if route_candidates:
-            def _value_score(r: dict) -> float:
-                # Higher is better: reliability rewarded, cost/time/carbon penalized.
-                return (
-                    float(r.get("reliability_score", 0.0))
-                    - float(r.get("estimated_cost_usd", 0.0)) * 0.08
-                    - float(r.get("duration_hrs", 0.0)) * 3.0
-                    - float(r.get("carbon_kg", 0.0)) * 0.02
-                )
-
-            best_route = max(route_candidates, key=_value_score)
-            st.success(
-                "Best value route now: "
-                f"{_mode_with_emoji(best_route.get('mode', 'Road'))}, "
-                f"{float(best_route.get('duration_hrs', 0.0)):.1f} hrs, "
-                f"${float(best_route.get('estimated_cost_usd', 0.0)):.0f}, "
-                f"reliability {float(best_route.get('reliability_score', 0.0)):.0f}/100."
-            )
-        with rb:
-            st.markdown(f"**{name_a} → {name_b}**")
-            if route_b_to_a:
-                st.markdown(f"Mode: {_mode_with_emoji(route_b_to_a.get('mode', 'Road'))}")
-                st.markdown(f"Duration: {float(route_b_to_a.get('duration_hrs', 0.0)):.1f} hrs")
-                st.markdown(f"Notes: {route_b_to_a.get('notes', 'N/A')}")
-            else:
-                st.info("No route found.")
-
     # ── Section 7: Mover's Verdict ───────────────────────────────────────────
     st.markdown("---")
     st.subheader("✈️ Mover's Verdict")
@@ -734,39 +578,6 @@ def render_compare(df: pd.DataFrame, fcast: pd.DataFrame | None,
                     )
                     fig.update_layout(height=280)
                     col.plotly_chart(fig, use_container_width=True)
-
-    st.markdown("---")
-    st.subheader("Profile Recommendation")
-    budget_key = {
-        "Budget Backpacker": "budget_backpacker",
-        "Digital Nomad": "digital_nomad",
-        "Family (1 Child)": "family_one_child",
-        "Retiree Comfort": "retiree_comfort",
-    }.get(traveler_profile, "digital_nomad")
-
-    def _country_fit(name: str, prof: dict, score: float) -> float:
-        readiness = prof.get("move_readiness", {})
-        budgets = prof.get("budget_profiles", {})
-        budget = float(budgets.get(budget_key, 0.0))
-        readiness_avg = 0.0
-        if readiness:
-            readiness_avg = (
-                float(readiness.get("visa_friction", 0.0))
-                + float(readiness.get("healthcare_access", 0.0))
-                + float(readiness.get("internet_reliability", 0.0))
-                - float(readiness.get("climate_risk", 0.0)) * 0.6
-                - float(readiness.get("safety_risk", 0.0)) * 0.6
-            ) / 3.0
-        affordability_boost = max(0.0, 1800.0 - budget) / 18.0 if budget else 0.0
-        return float(score if isinstance(score, float) else 0.0) * 0.55 + readiness_avg * 0.35 + affordability_boost * 0.10
-
-    fit_a = _country_fit(name_a, prof_a, score_a)
-    fit_b = _country_fit(name_b, prof_b, score_b)
-    if fit_a == fit_b:
-        st.info(f"For {traveler_profile}, both countries are currently a near tie based on livability, readiness, and affordability.")
-    else:
-        winner = name_a if fit_a > fit_b else name_b
-        st.success(f"For {traveler_profile}, **{winner}** is currently the stronger fit.")
 
 
 def render_forecast(df: pd.DataFrame, fcast: pd.DataFrame | None,
@@ -946,81 +757,6 @@ def render_forecast(df: pd.DataFrame, fcast: pd.DataFrame | None,
     st.plotly_chart(fig_delta, use_container_width=True)
 
     st.dataframe(delta_df, use_container_width=True, hide_index=True)
-
-
-def render_tourist_explorer(country_names: dict, iso_list: list[str],
-                            show_images: bool) -> None:
-    st.markdown("Explore travel highlights, fastest routes, and transport options by country.")
-
-    iso3 = _country_dropdown(
-        "Select country for tourism insights", iso_list, country_names,
-        default_isos=["THA", "JPN", "ARE"], key="tour_sel",
-    )
-    profile = get_profile(iso3) or {}
-    cname = country_names.get(iso3, iso3)
-    quality = profile.get("data_quality", {})
-
-    if quality:
-        st.caption(
-            f"Data source: {quality.get('source', 'N/A')} | Updated: {quality.get('updated_at', 'N/A')} | Confidence: {float(quality.get('confidence_score', 0.0)):.2f}"
-        )
-
-    if show_images:
-        st.image(country_hero_url(cname), use_column_width=True, caption=f"{cname} - Travel")
-
-    spot_filter = st.radio(
-        "Filter spots",
-        options=["All", "Heritage", "Nature", "City", "Beach", "Adventure", "Religious", "Museum"],
-        horizontal=True,
-    )
-
-    spots = profile.get("tourist_spots", [])
-    if spot_filter != "All":
-        spots = [s for s in spots if s.get("type") == spot_filter]
-
-    st.subheader("Tourist Spots")
-    _render_tourist_cards(cname, spots, show_images, cards_per_row=3)
-
-    st.markdown("---")
-    st.subheader(f"Top 5 Fastest Ways to Reach {cname}")
-    route_strategy = st.selectbox(
-        "Route strategy",
-        options=["Fastest", "Cheapest", "Best Value", "Low Carbon"],
-        index=0,
-        key="tour_route_strategy",
-    )
-    all_routes = profile.get("fastest_routes", [])
-    if route_strategy == "Cheapest":
-        routes = sorted(all_routes, key=lambda r: r.get("estimated_cost_usd", 0.0))[:5]
-    elif route_strategy == "Best Value":
-        routes = sorted(
-            all_routes,
-            key=lambda r: (
-                -float(r.get("reliability_score", 0.0))
-                + float(r.get("estimated_cost_usd", 0.0)) * 0.08
-                + float(r.get("duration_hrs", 0.0)) * 2.5
-            ),
-        )[:5]
-    elif route_strategy == "Low Carbon":
-        routes = sorted(all_routes, key=lambda r: r.get("carbon_kg", 0.0))[:5]
-    else:
-        routes = sorted(all_routes, key=lambda r: r.get("duration_hrs", 0.0))[:5]
-    _render_routes_table(routes, country_names)
-
-    st.markdown("---")
-    st.subheader("Internal Transport")
-    transport = profile.get("transport_internal", {})
-    if show_images:
-        st.image(transport_url(cname, "public transport"), use_column_width=True)
-    if transport:
-        st.markdown(f"**Metro cities:** {', '.join(transport.get('metro_cities', [])) or 'N/A'}")
-        st.markdown("**Intercity options:**")
-        for opt in transport.get("intercity_options", []):
-            st.markdown(f"- {opt}")
-        st.markdown(f"**Ride-hailing apps:** {', '.join(transport.get('ride_hailing_apps', [])) or 'N/A'}")
-        st.markdown(f"**Notes:** {transport.get('notes', 'N/A')}")
-    else:
-        st.info("Transport data coming soon.")
 
 
 def render_data_explorer(df: pd.DataFrame, country_names: dict,
@@ -1287,12 +1023,12 @@ def main() -> None:
             "Move the sliders to change how much each pillar contributes to the "
             "overall livability score. Charts update instantly."
         )
-        pillar_cols = [c for c in df_raw.columns if c.endswith("_score") and c != "target_score"]
         weights: dict[str, float] = {}
-        for col in pillar_cols:
-            label = col.replace("_score", "").replace("_", " ").title()
-            default = float(pillar_w_cfg.get(col, 1.0 / max(len(pillar_cols), 1)))
-            weights[col] = st.slider(label, 0.0, 1.0, default, 0.05, key=f"w_{col}")
+        for col in pillar_columns(df_raw):
+            name = col.removeprefix("pillar_")
+            weights[name] = st.slider(
+                pillar_label(col), 0.0, 1.0, float(pillar_w_cfg[name]), 0.05, key=f"w_{col}"
+            )
 
     st.sidebar.markdown("---")
     show_images = st.sidebar.toggle("Show online images", value=True)
@@ -1305,7 +1041,7 @@ def main() -> None:
     st.sidebar.markdown("### Quick Travel Tip")
     tip_isos = [i for i in all_iso if get_profile(i)]
     selected_iso = None
-    for key in ("single_sel", "tour_sel", "ins_sel", "cmp_a", "cmp_b"):
+    for key in ("single_sel", "ins_sel", "cmp_a", "cmp_b"):
         raw_val = st.session_state.get(key)
         if isinstance(raw_val, str) and "(" in raw_val and ")" in raw_val:
             parsed = raw_val.split("(")[-1].rstrip(")")
@@ -1323,6 +1059,10 @@ def main() -> None:
         else:
             st.sidebar.info("Plan major routes in advance and compare weekday vs weekend prices.")
 
+    if sum(weights.values()) <= 0:
+        st.error("Set at least one pillar weight above zero to calculate scores.")
+        return
+
     df = compute_live_scores(df_raw, weights)
     df = df[(df["year"] >= year_range[0]) & (df["year"] <= year_range[1])]
 
@@ -1330,14 +1070,13 @@ def main() -> None:
     fcast = load_forecasts()
 
     # ---- Tabs --------------------------------------------------------------
-    tab_map, tab_single, tab_compare, tab_forecast, tab_data, tab_insights, tab_tourist = st.tabs([
+    tab_map, tab_single, tab_compare, tab_forecast, tab_data, tab_insights = st.tabs([
         "\U0001f5fa  World Map",
         "\U0001f50d  Country Analysis",
         "\U0001f4ca  Compare Countries",
         "\U0001f52e  Forecast",
         "\U0001f5c3  Data Explorer",
         "\U0001f4d6  Country Insights",
-        "🗺️  Tourist Explorer",
     ])
 
     with tab_map:
@@ -1362,10 +1101,6 @@ def main() -> None:
     with tab_insights:
         st.subheader("Country Insights")
         render_insights(df, country_names, iso_list)
-
-    with tab_tourist:
-        st.subheader("Tourist Explorer")
-        render_tourist_explorer(country_names, iso_list, show_images)
 
 
 if __name__ == "__main__":
