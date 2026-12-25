@@ -1,8 +1,5 @@
 
-.PHONY: all data features train forecast app clean \
-        docker-build docker-up docker-down \
-        dvc-push dvc-pull \
-        tf-init tf-plan tf-apply \
+.PHONY: all data features train explain forecast app install clean mlflow-ui \
         lint test ci
 
 # ── Full local pipeline ────────────────────────────────────────────────────────
@@ -49,44 +46,6 @@ test:
 	pytest tests/ -v --ignore=tests/test_data_quality.py
 
 ci: lint test
-
-# ── Docker ────────────────────────────────────────────────────────────────────
-docker-build:
-	docker build -t global-livability-ai:latest .
-
-docker-up:
-	docker compose up --build
-
-docker-down:
-	docker compose down
-
-docker-pipeline:
-	docker compose run --rm pipeline
-
-# ── DVC data versioning ───────────────────────────────────────────────────────
-dvc-init:
-	dvc init
-	dvc remote add -d s3_datalake s3://gla-data-lake-dev
-
-dvc-push:
-	dvc add data/raw data/processed data/features models
-	dvc push
-
-dvc-pull:
-	dvc pull
-
-# ── Terraform ─────────────────────────────────────────────────────────────────
-tf-init:
-	cd terraform && terraform init
-
-tf-plan:
-	cd terraform && terraform plan -out=plan.tfplan
-
-tf-apply:
-	cd terraform && terraform apply plan.tfplan
-
-tf-destroy:
-	cd terraform && terraform destroy
 
 # ── MLflow UI ─────────────────────────────────────────────────────────────────
 mlflow-ui:
