@@ -1,13 +1,26 @@
 # State
 
+## Now (2026-12-29)
+
+Local commits only, on `living-profiles`. Nothing has been pushed since `b1da668`.
+
+- **Numbers:** headline year 2024, 46 of 47 countries ranked (not PRK). No country moves over 1 point
+  between 2024 and 2025. 52 expired series are left out and named on the country pages.
+- **Forecast:** ridge, average error 1.30 on 2019 to 2023, against 1.73 for "no change". The 80% range held 77% of the time.
+- **Site:** 3D map on Explore, and no draft text in the public build. Results: `finalization/TEST_RESULTS.md`.
+- **Next:** independent review, Daniel tries the 3D map (T19), then 3D on the other screens (T20) and
+  new numbers in the 5 pilot analyses (T11), which still quote the old scores.
+
+The sections below record earlier work. Where they differ, this section is right.
+
 ## Waves
 
 - [x] Wave 0: set up
 - [x] Wave 1: make the score true
-- [x] Wave 2: data, forecasts and site (not committed)
-- [ ] Wave 3: a fresh analysis for each country
+- [x] Wave 2: data, forecasts and site
+- [ ] Wave 3: a fresh analysis for each country (5 of 47 drafted)
 - [ ] Wave 4: join it together
-- [ ] Wave 5: finish
+- [ ] Wave 5: finish (old app archived, README and CI rewritten)
 
 ## Data sources, tested 2026-12-25
 

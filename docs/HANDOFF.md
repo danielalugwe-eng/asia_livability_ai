@@ -1,5 +1,8 @@
 # Handoff: Asia Livability AI
 
+> **Out of date since 2026-12-29.** Start with `docs/STATE.md` and `docs/finalization/TASK_REGISTRY.md`.
+> The scoring decision it waits for is made: option 2, not the option 1 it recommends.
+
 Written for: the next coding agent (VS Code or Claude Code) taking over this project, and the owner.
 Written on 2026-12-26. Read this file first, then `docs/STATE.md`, `docs/DECISIONS.md`,
 `docs/ANALYST_NOTES.md` and `CLAUDE_AGENT_PLAN.md`.

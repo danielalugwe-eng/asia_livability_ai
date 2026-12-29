@@ -1,0 +1,49 @@
+
+> asia-livability-web@1.0.0 e2e
+> playwright test
+
+[WebServer] (!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+[WebServer]   - import "./src/lib/publish" without a file extension (vite.config.ts:5:31). Add the file extension
+[WebServer] Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+[WebServer] (!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+[WebServer]   - import "./src/lib/publish" without a file extension (vite.config.ts:5:31). Add the file extension
+[WebServer] Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+
+Running 34 tests using 1 worker
+
+  ok  1 e2e\site.spec.ts:27:5 › / at 390px: no errors, overflow or serious accessibility faults (2.1s)
+  ok  2 e2e\site.spec.ts:27:5 › /?map=3d at 390px: no errors, overflow or serious accessibility faults (2.4s)
+  ok  3 e2e\site.spec.ts:27:5 › /country/JPN at 390px: no errors, overflow or serious accessibility faults (1.9s)
+  ok  4 e2e\site.spec.ts:27:5 › /compare?c=JPN,IND at 390px: no errors, overflow or serious accessibility faults (1.4s)
+  ok  5 e2e\site.spec.ts:27:5 › /forecast?c=JPN at 390px: no errors, overflow or serious accessibility faults (1.8s)
+  ok  6 e2e\site.spec.ts:27:5 › /travel at 390px: no errors, overflow or serious accessibility faults (942ms)
+  ok  7 e2e\site.spec.ts:27:5 › /changes at 390px: no errors, overflow or serious accessibility faults (1.0s)
+  ok  8 e2e\site.spec.ts:27:5 › /method at 390px: no errors, overflow or serious accessibility faults (1.1s)
+  ok  9 e2e\site.spec.ts:27:5 › / at 1280px: no errors, overflow or serious accessibility faults (1.5s)
+  ok 10 e2e\site.spec.ts:27:5 › /?map=3d at 1280px: no errors, overflow or serious accessibility faults (2.1s)
+  ok 11 e2e\site.spec.ts:27:5 › /country/JPN at 1280px: no errors, overflow or serious accessibility faults (1.5s)
+  ok 12 e2e\site.spec.ts:27:5 › /compare?c=JPN,IND at 1280px: no errors, overflow or serious accessibility faults (1.2s)
+  ok 13 e2e\site.spec.ts:27:5 › /forecast?c=JPN at 1280px: no errors, overflow or serious accessibility faults (1.9s)
+  ok 14 e2e\site.spec.ts:27:5 › /travel at 1280px: no errors, overflow or serious accessibility faults (813ms)
+  ok 15 e2e\site.spec.ts:27:5 › /changes at 1280px: no errors, overflow or serious accessibility faults (882ms)
+  ok 16 e2e\site.spec.ts:27:5 › /method at 1280px: no errors, overflow or serious accessibility faults (996ms)
+  ok 17 e2e\site.spec.ts:41:1 › a slider works by keyboard, is kept in the address, and resets (830ms)
+  ok 18 e2e\site.spec.ts:53:1 › the ranking follows the weights (467ms)
+  ok 19 e2e\site.spec.ts:63:1 › all weights zero is explained (589ms)
+  ok 20 e2e\site.spec.ts:68:1 › the preview build shows drafts with a label (1.2s)
+  ok 21 e2e\site.spec.ts:75:1 › sample data is announced and unranked countries say why (337ms)
+  ok 22 e2e\site.spec.ts:82:1 › draft text is hidden in the public build (1.3s)
+  ok 23 e2e\site.spec.ts:90:3 › an invalid scores/scores.json shows a message, never a blank page (359ms)
+  ok 24 e2e\site.spec.ts:90:3 › an invalid countries/XAA.json shows a message, never a blank page (1.4s)
+  ok 25 e2e\site.spec.ts:99:3 › SYR: the written country file renders with its drafts (2.6s)
+  ok 26 e2e\site.spec.ts:99:3 › BGD: the written country file renders with its drafts (2.0s)
+  ok 27 e2e\site.spec.ts:99:3 › JPN: the written country file renders with its drafts (2.4s)
+  ok 28 e2e\site.spec.ts:99:3 › IND: the written country file renders with its drafts (2.2s)
+  ok 29 e2e\site.spec.ts:99:3 › SGP: the written country file renders with its drafts (2.3s)
+  ok 30 e2e\site.spec.ts:115:1 › the 3D map opens, shows the same score as the list, and follows the weights (2.4s)
+  ok 31 e2e\site.spec.ts:140:1 › a country can be picked on the 3D map itself, and the buttons move the view (5.6s)
+  ok 32 e2e\site.spec.ts:163:1 › a device without 3D graphics gets the flat map and a reason (972ms)
+  ok 33 e2e\site.spec.ts:172:1 › the public files hold no draft words, and the page says they are under review (1.3s)
+  ok 34 e2e\site.spec.ts:184:3 › on a phone › a finger tap on the 3D map picks a country, and the whole map fits (2.6s)
+
+  34 passed (1.0m)

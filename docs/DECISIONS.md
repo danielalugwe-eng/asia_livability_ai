@@ -9,8 +9,8 @@ Settled on 2026-12-25. Change one only with the owner's agreement.
 | Purpose | Non-commercial portfolio project |
 | Template tourist, route, visa, safety and readiness data | Deleted. Never moved to the new site. |
 | Text such as history | Saved as `draft`. The public site hides drafts until the owner approves. |
-| AWS, Kestra, Terraform, Docker, DVC | Moved to `archive/`. MLflow stays until the old pipeline is archived. |
-| Old Streamlit app | Score fixed. Kept until Wave 5, then moved to `archive/streamlit/`. |
+| AWS, Kestra, Terraform, Docker, DVC | Moved to `archive/`. MLflow went with the old pipeline. |
+| Old Streamlit app | Moved to `archive/streamlit/` on 2026-12-29. |
 | Yale EPI | Not used in the score. |
 | Chat feature | Not part of the plan |
 | Price level | World Bank `PA.NUS.GDP.PLI` (United States = 100). It replaces `PA.NUS.PPPC.RF`, which the API no longer serves. |
@@ -18,3 +18,7 @@ Settled on 2026-12-25. Change one only with the owner's agreement.
 | UNDP edition | HDR 2026 time series |
 | Forecast range | 10th to 90th percentile of past errors (a nominal 80% range) |
 | Running the pipeline | `PYTHONPATH=src python -m livability refresh`, `... approve SYR` |
+| Expired indicators | Left out of that country's score in every year once the last figure is over 3 years old (2026-12-29) |
+| Money | Constant prices: World Bank `NY.GDP.PCAP.PP.KD` and UNDP income (2026-12-29) |
+| Headline year | Latest year with 40 ranked countries and at least half of the scored values real (2026-12-29) |
+| 3D | `three`, `@react-three/fiber`, `@react-three/drei`. Loads only when opened. A flat view and the numbers are always available (2026-12-29) |

@@ -1,5 +1,7 @@
 # Audit: where the project stands
 
+> This describes the project **before** the fixes of 2026-12-29. For now, see `docs/STATE.md`.
+
 Date: 2026-12-29. Branch `living-profiles`, last commit `b1da668`, plus uncommitted work.
 No application code, data or configuration was changed. This audit was written by the lead and
 has not yet been checked by an independent reviewer (task T00).

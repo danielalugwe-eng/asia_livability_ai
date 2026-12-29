@@ -1,6 +1,6 @@
 # Continuation plan, for Daniel's approval
 
-Status: **PROPOSED**, 2026-12-29. Building starts only after Daniel approves.
+Status: **APPROVED** by Daniel on 2026-12-29 (`DECISION_LOG.md`, L06).
 
 **Goal:** finish the existing plan (`CLAUDE_AGENT_PLAN.md`) with correct numbers and evidence for each
 claim. The product, data sources, pillars and weights stay the same.

@@ -1,0 +1,12 @@
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - import "./src/lib/publish" without a file extension (vite.config.ts:5:31). Add the file extension
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+
+ RUN  v5.1.2 a local folder
+
+
+ Test Files  3 passed (3)
+      Tests  12 passed (12)
+   Start at  08:19:22
+   Duration  1.60s (transform 53%, import 31%, tests 12%, worker 4%)
+

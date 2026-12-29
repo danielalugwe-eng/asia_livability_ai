@@ -9,9 +9,9 @@ Only Daniel decides. Decisions made before 2026-12-29 stay in `docs/DECISIONS.md
 | L03 | 2026-12-29 | At most two builders at once, and a builder never approves its own work | Master prompt, section 7 |
 | L04 | 2026-12-29 | Pushing, merging into `main`, publishing, spending and new dependencies each need explicit approval | Master prompt, section 12 |
 | L05 | 2026-12-29 | Add an interactive 3D map of the Asian countries, and 3D features on the dashboard and other analysis screens. It must be simple and easy to use | Daniel's message |
+| L06 | 2026-12-29 | Start the plan: save locally (D4), leave expired indicators out of every year (D1, option 2), constant prices (D2), headline year with mostly real values (D3), archive the old app (D8), install the 3D packages (D11), build the 3D map | "yes, start and build the 3D map" |
 
-Older rule still in force: "no commit yet" (2026-12-25). The master prompt lets agents commit locally
-within an approved plan, so this ends only when Daniel approves the plan or says so.
+L06 ended the older "no commit yet" rule for local commits. Pushing still needs its own approval.
 
 ## Advice changed by the lead
 

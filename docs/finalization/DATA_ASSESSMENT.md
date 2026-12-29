@@ -1,5 +1,7 @@
 # Data assessment
 
+> This describes the data **before** the fixes of 2026-12-29. For now, see `docs/STATE.md`.
+
 Checked 2026-12-29 against `web/public/data/` and the downloads saved on 2026-12-25.
 
 ## Datasets
