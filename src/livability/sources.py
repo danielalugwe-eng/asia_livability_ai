@@ -6,6 +6,7 @@ import csv
 import http.client
 import io
 import json
+import math
 import re
 import time
 import urllib.request
@@ -94,6 +95,9 @@ class SourceError(RuntimeError):
     """A source failed, changed shape or lost rows. Nothing may be overwritten."""
 
 
+MAX_BYTES = 100_000_000  # no source comes close; a larger file is a mistake or an attack
+
+
 def check_rows(name: str, count: int, previous: dict[str, int]) -> None:
     if count == 0:
         raise SourceError(f"{name}: no rows returned")
@@ -110,6 +114,9 @@ def check_values(obs: pd.DataFrame, countries: list[str]) -> tuple[pd.DataFrame,
     twice = obs[obs.duplicated(["iso3", "indicator", "year"])]
     if len(twice):
         raise SourceError(f"the same value appears twice: {twice.iloc[0].to_dict()}")
+    strange = obs[~obs["value"].map(math.isfinite)]
+    if len(strange):
+        raise SourceError(f"not a number: {strange.iloc[0].to_dict()}")
     below = obs[obs["value"] < 0]
     if len(below):
         raise SourceError(f"value below zero: {below.iloc[0].to_dict()}")
@@ -143,7 +150,10 @@ def unpack(raw: bytes) -> bytes:
         return raw
     try:
         with zipfile.ZipFile(io.BytesIO(raw)) as packed:
-            return packed.read(packed.namelist()[0])
+            first = packed.infolist()[0]
+            if first.file_size > MAX_BYTES:
+                raise SourceError(f"{first.filename}: too large when unpacked")
+            return packed.read(first)
     except (zipfile.BadZipFile, IndexError) as exc:
         raise SourceError(f"broken zip file: {exc}") from exc
 
@@ -156,13 +166,15 @@ def download(url: str, target: Path) -> str:
     for attempt in range(1, ATTEMPTS + 1):
         try:
             with urllib.request.urlopen(request, timeout=90) as response:
-                raw = response.read()
+                raw = response.read(MAX_BYTES + 1)
             break
         except (OSError, http.client.HTTPException) as exc:
             if attempt == ATTEMPTS:
                 raise SourceError(f"{url}: {exc}") from exc
         finally:
             time.sleep(attempt)
+    if len(raw) > MAX_BYTES:
+        raise SourceError(f"{url}: too large")
     raw = unpack(raw)
     try:
         text = raw.decode("utf-8-sig")

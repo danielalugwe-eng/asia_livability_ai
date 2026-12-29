@@ -21,7 +21,7 @@ fresh written analysis per country. It is a non-commercial portfolio project.
 
 | Item | State |
 |---|---|
-| Repository | `the project folder`, GitHub `danielalugwe-eng/asia_livability_ai` (renamed; the old `global_livability_ai` address redirects) |
+| Repository | GitHub `danielalugwe-eng/asia_livability_ai` (renamed; the old `global_livability_ai` address redirects) |
 | Branch | `living-profiles`. `main` must not be changed. |
 | Last pushed commit | `b1da668` (chore: archive cloud setup, record decisions and state) |
 | Commits on branch | `f2a02a5` scoring from five pillars; `7f3af30` ruff fixes and format; `b1da668` archive and docs |
@@ -42,9 +42,7 @@ These come from the owner's instructions and `CLAUDE_AGENT_PLAN.md`.
    migrate a database, open the draft pull request, or spend money. Ask in full sentences.
    Once the owner says yes to one thing, do not assume yes to the next.
 3. Never read, print or save `.env` files or secrets.
-4. Never open the backup folders that auto mode denies: `a backup folder`,
-   `a backup folder`, `a backup folder` and similar paths listed in the
-   auto-mode rules. Do not reach a denied path through another tool or a script.
+4. Never open backup folders outside this repository.
 5. Never invent a number, fact, source, quote or test result. Missing data is `null`, shown as
    "Not available".
 6. Every fact needs a source link opened in this run, plus the date checked.
@@ -72,7 +70,7 @@ These come from the owner's instructions and `CLAUDE_AGENT_PLAN.md`.
   Vitest, Playwright with headless Chromium, axe-core. `npm audit` showed 0 vulnerabilities.
 - Windows quirks:
   - Vitest fails when the path starts with a lowercase `e:`. Run it from PowerShell with
-    `Set-Location the project folder\web`.
+    `Set-Location web`.
   - Run the full pytest suite in one process. Parallel runs caused a MemoryError.
 - Test status at the last run:
   - pytest: 58 passed, 2 skipped (no trained model).

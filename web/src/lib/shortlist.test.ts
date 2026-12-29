@@ -1,7 +1,7 @@
 import { expect, test } from "vitest";
 import type { Core } from "./data";
 import { DEFAULT_WEIGHTS, type Pillars } from "./score";
-import { asText, choices, shortlist } from "./shortlist";
+import { asText, choices, reasons, shortlist } from "./shortlist";
 
 const row = (iso3: string, values: (number | null)[]) => {
   const [health, economy, education, environment, safety_infra] = values;
@@ -66,4 +66,27 @@ test("missing figures are named", () => {
 test("the text to copy carries the warning, the reasons and the date", () => {
   const text = asText(core, shortlist(core, DEFAULT_WEIGHTS, {}).picks, choices(DEFAULT_WEIGHTS, 50), "https://example.org/#/find");
   for (const part of ["Aland", "Against", "Health 30", "$50", "not advice", "2025", "https://example.org/#/find"]) expect(text).toContain(part);
+});
+
+test("any country can be explained from its figures, also one without a score", () => {
+  expect(reasons(core, DEFAULT_WEIGHTS, "AAA")).toEqual(shortlist(core, DEFAULT_WEIGHTS, {}).picks[0]);
+  const f = reasons(core, DEFAULT_WEIGHTS, "FFF");
+  expect(f.overall).toBeNull();
+  expect(f.good.join()).toContain("Health: 99.0 out of 100, rank 1 of 6");
+  expect(f.gaps).toContain("No score for economy");
+});
+
+test("a country with no topic at all gets no invented reasons", () => {
+  const bare = { ...core, scores: [...core.scores, row("GGG", [null, null, null, null, null])] } as Core;
+  const g = reasons(bare, DEFAULT_WEIGHTS, "GGG");
+  expect([g.good, g.bad]).toEqual([[], []]);
+  expect(g.gaps).toContain("No score for health");
+});
+
+test("a topic is never called both the best and the weakest", () => {
+  for (const { iso3 } of core.scores) {
+    const { good, bad } = reasons(core, DEFAULT_WEIGHTS, iso3);
+    const topics = (list: string[]) => list.map((t) => t.replace(/^(Best|Weakest) topic: /, ""));
+    expect(topics(good).filter((t) => topics(bad).includes(t))).toEqual([]);
+  }
 });

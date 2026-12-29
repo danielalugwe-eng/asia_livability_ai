@@ -6,7 +6,8 @@ import Icon from "../Icon";
 import { AXIS, GRID, LINE, TIP } from "../lib/chart";
 import { loadCountry, useLoaded, type Core, type Country } from "../lib/data";
 import { newestFigures } from "../lib/indicators";
-import { PILLARS, PILLAR_LABELS, rankRows } from "../lib/score";
+import { PILLARS, PILLAR_LABELS, rankRows, type Weights } from "../lib/score";
+import { reasons } from "../lib/shortlist";
 import { SCORE_SOURCE, factLabel, nameOf, scoreLabel, show, showDrafts, useChoices } from "../lib/view";
 import { MoneyPanel } from "../MoneyPanel";
 import { SmallGlobe } from "../Stage";
@@ -45,12 +46,29 @@ function Portrait({ country }: { country: Country }) {
   );
 }
 
-function Written({ country }: { country: Country }) {
+/** For countries without a written analysis: the same questions, answered from the figures alone. */
+function Calculated({ core, iso3, weights }: { core: Core; iso3: string; weights: Weights }) {
+  const { good, bad, gaps } = reasons(core, weights, iso3);
+  return (
+    <>
+      <p>Calculated from the figures on this page. No person wrote this part. Ranks compare the countries that have a score for the topic.</p>
+      {([["Strengths", good], ["Weaknesses", bad], ["Missing", gaps]] as const).map(([title, items]) => items.length > 0 && (
+        <div key={title}>
+          <h3>{title}</h3>
+          <ul>{items.map((t) => <li key={t}>{t}</li>)}</ul>
+        </div>
+      ))}
+      <Source source={SCORE_SOURCE} year={core.manifest.latest_year} label={scoreLabel(core, iso3, core.manifest.latest_year)} />
+    </>
+  );
+}
+
+function Written({ core, weights, country }: { core: Core; weights: Weights; country: Country }) {
   const { analysis } = country;
   return (
     <>
-      <Panel icon="layers" title="Analysis" className="wide">
-        {!analysis.summary ? <p>Not published yet for this country.</p> : <Draft status={analysis.status}>
+      <Panel icon="layers" title={analysis.summary ? "Analysis" : "In short"} className="wide">
+        {!analysis.summary ? <Calculated core={core} iso3={country.iso3} weights={weights} /> : <Draft status={analysis.status}>
           <p>{analysis.summary}</p>
           {([["Strengths", analysis.strengths], ["Weaknesses", analysis.weaknesses], ["What changed", analysis.what_changed], ["Uncertain", analysis.uncertain]] as const).map(
             ([title, items]) => items.length > 0 && (
@@ -203,7 +221,7 @@ export default function CountryScreen({ core }: { core: Core }) {
           </dl>
         </Panel>
 
-        {written.error ? <Problem message={written.error} /> : written.data ? <Written country={written.data} /> : written.data === null ? (
+        {written.error ? <Problem message={written.error} /> : written.data ? <Written core={core} weights={weights} country={written.data} /> : written.data === null ? (
           <Panel icon="book-open" title="History and landmarks" className="wide"><p>Not written yet for this country.</p></Panel>
         ) : <p>Loading…</p>}
       </div>

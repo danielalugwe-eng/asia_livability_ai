@@ -71,7 +71,7 @@ export default function Method({ core }: { core: Core }) {
       <ul>{manifest.sources.map((s) => <li key={s.name}><a href={s.url}>{s.name}</a>: {s.licence}</li>)}</ul>
       <p><Link to={{ pathname: "/changes", search }}>What changed in the data</Link></p>
       <p>Data built on {manifest.build_date}. Scoring limits version {manifest.goalpost_version}.</p>
-      <p>Icons: <a href="./licences/lucide.txt">Lucide</a> (ISC licence). Map shapes: Natural Earth (public domain).</p>
+      <p>Icons: <a href="./licences/lucide.txt">Lucide</a> (ISC licence). <a href="./licences/third-party.md">Licences of the code libraries</a>. Map shapes: Natural Earth (public domain).</p>
       </Panel>
       <Panel icon="layers" title="Downloads" className="wide">
       <ul>{Object.values(FILES).map(([file]) => <li key={file}><a href={`./data/${file}`} download>{file}</a></li>)}</ul>

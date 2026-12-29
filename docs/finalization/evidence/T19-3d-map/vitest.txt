@@ -2,7 +2,7 @@
   - import "./src/lib/publish" without a file extension (vite.config.ts:5:31). Add the file extension
 Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
 
- RUN  v5.1.2 a local folder
+ RUN  v5.1.2 web
 
 
  Test Files  3 passed (3)

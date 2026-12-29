@@ -27,9 +27,10 @@ def validate(name: str, data) -> None:
 
 
 def write_json(path: Path, data) -> None:
+    text = json.dumps(data, separators=(",", ":"), allow_nan=False)
     path.parent.mkdir(parents=True, exist_ok=True)
     temp = path.with_suffix(".tmp")
-    temp.write_text(json.dumps(data, separators=(",", ":")) + "\n", encoding="utf-8", newline="\n")
+    temp.write_text(text + "\n", encoding="utf-8", newline="\n")
     temp.replace(path)
 
 

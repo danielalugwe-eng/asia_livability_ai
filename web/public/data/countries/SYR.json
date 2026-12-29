@@ -1,7 +1,7 @@
 {
   "iso3": "SYR",
   "name": "Syria",
-  "analysis_date": "2026-12-25",
+  "analysis_date": "2026-12-29",
   "facts": {
     "capital": {
       "value": "Damascus",
@@ -83,34 +83,32 @@
     "next_check": "2027-01-25"
   },
   "analysis": {
-    "summary": "Syria scored 50.81 in 2025, ranked 41 of 45. The rise from 47.85 in 2024 comes mainly from the hospital beds figure dropping out of the health pillar, not from a proven improvement.",
+    "summary": "Syria scored 48.3 in 2025, rank 42 of 46. The score fell by about ten points between 2010 and 2015, during the war, and has hardly moved since 2020. Low income and few years of schooling hold it back.",
     "strengths": [
-      "Environment pillar 80.42 in 2025, helped by low CO2 emissions of 1.28 tonnes per person (2024 data).",
-      "Life expectancy was 72.56 years in 2024, up from 63.27 in 2015.",
-      "Access to electricity reached 89.3% of the population in 2024."
+      "Environment is the strongest pillar, at 80.4, helped by low carbon dioxide emissions of 1.28 tonnes per person (2024).",
+      "Life expectancy was 72.6 years in 2024, up from 63.3 in 2015.",
+      "Electricity reached 89.3% of people in 2024. The figure does not say for how many hours a day."
     ],
     "weaknesses": [
-      "Economy pillar 22.68 in 2025; GDP per person (PPP) was 4,905 international dollars (2022 value, carried forward).",
-      "Expected schooling was 7.42 years in 2025, down from 11.60 in 2010.",
-      "Health spending was 33.34 US dollars per person in 2023, down from 91.55 in 2010."
+      "Economy is the weakest pillar, at 13.5. Output per person was 4,579 international dollars in 2022, less than half of the 9,750 in 2010.",
+      "Children can expect 7.4 years of schooling, down from 11.6 in 2010.",
+      "Health spending was 33 US dollars per person in 2023, down from 92 in 2010."
     ],
     "what_changed": [
-      "Past year: overall up from 47.85 to 50.81. Health rose from 50.49 to 59.72 because hospital beds (last real value 2021) is no longer carried forward in 2025.",
-      "Past five years: overall up from 47.17 in 2020 to 50.81. Health rose 9.42 points (largely the same data gap) and economy 7.51 points, from 15.17 to 22.68.",
-      "The safety and infrastructure pillar (61.38 in 2020) has had too little data since 2022 and is left out, which changes how the other pillars are weighted.",
-      "Education (40.46 to 40.39) and environment (80.40 to 80.42) barely moved between 2020 and 2025."
+      "2024 to 2025: the score stayed almost the same, 48.4 to 48.3.",
+      "2020 to 2025: from 48.0 to 48.3. Economy rose from 12.6 to 13.5, and the other pillars barely moved.",
+      "2010 to 2015: from 57.9 to 47.2. Economy fell from 39.1 to 16.2."
     ],
     "uncertain": [
-      "Several 2025 inputs are carried forward from earlier years, including GDP and income per person (2022), price level (2022), health spending (2023) and life expectancy (2024).",
-      "Comparisons across years are weak because the set of available indicators changes.",
-      "The forecast of 55.30 for 2030 (range 52.16 to 59.53) builds on this incomplete data.",
-      "Exchange rates differ: in late 2026 the official rate was about 134.5 new pounds per US dollar, while the parallel market reached about 157 to 158 on 17 December."
+      "There is no score for safety and infrastructure. The last homicide figure is from 2010 and the last internet figure from 2018, too old to count.",
+      "Hospital beds (2021) and education spending (2009) are also too old and left out.",
+      "Output per person is carried forward from 2022, so it does not show later events.",
+      "The forecast for 2030 is 50.9, with a range of 47.6 to 52.9. In past tests across all countries, such ranges held the real score 77% of the time."
     ],
     "status": "draft",
     "sources": [
-      "https://hdr.undp.org/sites/default/files/2026_HDR/HDR26_Composite_indices_complete_time_series.csv",
-      "https://api.worldbank.org/v2/country/SYR/indicator/SP.POP.TOTL?format=json&date=2025",
-      "https://www.euronews.com/2026/12/24/year-after-syria-cuts-two-zeros-new-pound-weakens-as-inflation-hits-38"
+      "https://data.worldbank.org/country/SYR",
+      "https://hdr.undp.org/data-center/specific-country-data"
     ]
   },
   "fun_facts": [

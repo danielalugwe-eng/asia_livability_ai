@@ -1,7 +1,7 @@
 {
   "iso3": "SGP",
   "name": "Singapore",
-  "analysis_date": "2026-12-25",
+  "analysis_date": "2026-12-29",
   "facts": {
     "capital": {
       "value": "Singapore (city-state)",
@@ -78,33 +78,30 @@
     "next_check": "2027-01-25"
   },
   "analysis": {
-    "summary": "Singapore ranked 4th of 45 scored countries in 2025, with an overall score of 84.47. Infrastructure, safety and the economy are strongest. Education and environment sit mid-table. The score slipped slightly over one and five years, mainly because of lower education and, over five years, environment scores.",
+    "summary": "Singapore scored 84.5 in 2025, rank 4 of 46, one place lower than in 2024. Economy, safety and infrastructure are close to the top of the scale. Education and environment are its lowest pillars.",
     "strengths": [
-      "Safety and infrastructure scored 99.12 in 2025 (5th of 42): 97.4% of people used the internet. Electricity access of 100% and a homicide rate of 0.07 per 100,000 are carried forward from earlier years.",
-      "Economy scored 95.57 (3rd of 45): GDP per person at purchasing power parity was about 163,354 international dollars and unemployment 2.82% in 2025.",
-      "Health scored 86.06 (7th of 47): life expectancy was 83.35 years and infant deaths 2.2 per 1,000 births (both 2025 values carried forward)."
+      "Safety and infrastructure scored 99.1. In 2025, 97.4% of people used the internet, and the homicide rate was 0.07 for 100,000 people in 2023.",
+      "Economy scored 95.6. Output per person was 139,593 international dollars and unemployment 2.8% in 2025.",
+      "Life expectancy was 83.3 years in 2024."
     ],
     "weaknesses": [
-      "Education scored 60.36 (24th of 46). Public education spending was 2.00% of GDP in 2025, although expected schooling was 16.75 years and mean schooling 12.12 years.",
-      "Environment scored 78.99 (24th of 47): fine-particle pollution was 15.14 micrograms per cubic metre and emissions 9.75 tonnes CO2e per person (both carried forward to 2025).",
-      "Hospital beds were 2.81 per 1,000 people in 2025 (carried forward from 2023)."
+      "Education scored 60.4. Public spending on it was 2.00% of output in 2025, down from 3.08% in 2010. This is a share of a very large economy, so it does not mean poor schools.",
+      "Carbon dioxide emissions were 9.75 tonnes per person in 2024.",
+      "Fine particles in the air averaged 15.1 micrograms per cubic metre in 2023, up from 12.2 in 2020."
     ],
     "what_changed": [
-      "One year (2024 to 2025): overall score fell from 84.75 to 84.47. The largest effect was education, down from 62.60 to 60.36 as public education spending fell from 2.32% to 2.00% of GDP.",
-      "Over the same year, safety and infrastructure rose from 98.13 to 99.12 as internet use went from 94.4% to 97.4%; economy eased from 95.74 to 95.57.",
-      "Five years (2020 to 2025): overall score moved from 84.73 to 84.47 and rank from 3rd to 4th. Economy rose 92.88 to 95.57, adding the most.",
-      "Over five years education fell from 64.38 to 60.36 (spending 2.69% to 2.00% of GDP) and environment from 81.59 to 78.99 (fine particles 12.24 to 15.14 micrograms per cubic metre)."
+      "2024 to 2025: from 84.8 to 84.5. Education fell from 62.6 to 60.4, and safety and infrastructure rose from 98.1 to 99.1.",
+      "2020 to 2025: from 84.7 to 84.5, and from rank 3 to rank 4. Economy rose from 92.9 to 95.6. Education fell from 64.4 to 60.4 and environment from 81.6 to 79.0."
     ],
     "uncertain": [
-      "Several 2025 values are carried forward from earlier years, including life expectancy, health spending, hospital beds, pollution, emissions and homicide, so the latest health and environment scores are partly estimates.",
-      "The forecast (ridge method) puts the overall score at 85.69 in 2030, with a range of 82.55 to 89.92. It is a statistical estimate, and in past tests across all countries these ranges held the actual value about 65% of the time.",
-      "Land area depends on the date and method: the Ministry of Health table shows 744.3 km2 for 2025, while Wikidata lists 719.1 km2."
+      "Output per person is far above what people earn, because many foreign companies book their income in Singapore.",
+      "Several 2025 figures are carried forward from 2023 or 2024, such as life expectancy, air pollution and homicides.",
+      "The forecast for 2030 is 85.6, with a range of 82.3 to 87.6. In past tests across all countries, such ranges held the real score 77% of the time."
     ],
     "status": "draft",
     "sources": [
-      "https://hdr.undp.org/sites/default/files/2026_HDR/HDR26_Composite_indices_complete_time_series.csv",
-      "https://www.moh.gov.sg/others/resources-and-statistics/population-and-vital-statistics/",
-      "https://www.wikidata.org/wiki/Q334"
+      "https://data.worldbank.org/country/SGP",
+      "https://hdr.undp.org/data-center/specific-country-data"
     ]
   },
   "fun_facts": [

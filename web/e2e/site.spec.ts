@@ -474,3 +474,21 @@ test("all three names show on the globe of Find my three", async ({ page }) => {
   await page.goto("/#/find");
   await expect(page.locator(".names [data-on]")).toHaveCount(3, { timeout: 20_000 });
 });
+
+test("a country without a written analysis is explained from its figures", async ({ page }) => {
+  await page.goto("/#/country/MNG");
+  await expect(page.getByRole("heading", { name: "In short" })).toBeVisible();
+  await expect(page.getByText("No person wrote this part.")).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Weaknesses" })).toBeVisible();
+  await page.goto("/#/country/PRK");
+  await expect(page.getByText("No score for economy")).toBeVisible();
+});
+
+test("the site ships its library licences and lets the browser refuse outside files", async ({ page, request }) => {
+  const licences = await (await request.get("/licences/third-party.md")).text();
+  for (const name of ["react", "three", "recharts", "zod"]) expect(licences).toContain(name);
+  await page.goto("/#/method");
+  await expect(page.locator("meta[http-equiv=Content-Security-Policy]")).toHaveAttribute("content", /default-src 'self'/);
+  const reached = await page.evaluate(() => fetch("https://example.org/").then(() => true, () => false));
+  expect(reached).toBe(false);
+});

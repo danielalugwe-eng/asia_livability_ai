@@ -1,7 +1,7 @@
 {
   "iso3": "JPN",
   "name": "Japan",
-  "analysis_date": "2026-12-25",
+  "analysis_date": "2026-12-29",
   "facts": {
     "capital": {
       "value": "Tokyo",
@@ -76,34 +76,31 @@
     "next_check": "2027-01-25"
   },
   "analysis": {
-    "summary": "Japan ranks first of 45 ranked countries in 2025, scoring 88.8. Its strongest pillars are health, at 99.7, and safety and infrastructure, at 95.2. Education is lowest, at 66.8.",
+    "summary": "Japan scored 87.6 in 2025, rank 1 of 46. It also led in 2000, 2010 and 2020. Health is almost at the top of the scale, and education is its lowest pillar.",
     "strengths": [
-      "Health pillar 99.7, first of 47 in 2025. Life expectancy was 84.0 years and infant deaths 1.8 per 1,000 live births in 2024.",
-      "Economy pillar 89.4. GDP per person (purchasing power parity) was 55,422 international dollars and unemployment 2.45% in 2025.",
-      "Low homicide rate of 0.23 per 100,000 people (2023, carried into 2025), with electricity access for 100% of people."
+      "Health scored 99.7. Life expectancy was 84.0 years, and 1.8 of 1,000 babies died in their first year (2024).",
+      "The homicide rate was 0.23 for 100,000 people in 2023, one of the lowest measured.",
+      "Unemployment was 2.5% in 2025, and output per person was 48,283 international dollars."
     ],
     "weaknesses": [
-      "Education pillar 66.8, 17th of 46 in 2025, although expected schooling is 15.4 years and mean schooling 13.0 years.",
-      "Public spending on education was 3.02% of GDP in 2023 (carried into 2025), down from 3.23% in 2020.",
-      "Carbon dioxide emissions were 7.84 tonnes CO2e per person in 2024, despite falling from 8.40 in 2020."
+      "Education scored 66.8, although adults had 13.0 years of schooling on average. Public spending on it was 3.02% of output in 2023, down from 3.57% in 2010.",
+      "Carbon dioxide emissions were 7.84 tonnes per person in 2024. They are falling, from 9.50 in 2010.",
+      "Measured internet use was 85.5% of people in 2024, down from 90.2% in 2020. We did not check why."
     ],
     "what_changed": [
-      "One year (2024 to 2025): the score rose from 88.64 to 88.77. Only the economy pillar moved, from 88.84 to 89.39.",
-      "Five years (2020 to 2025): the score rose from 87.59 to 88.77. The economy pillar moved it most, from 84.13 to 89.39.",
-      "Over the same five years, environment rose from 83.74 to 84.85. Safety and infrastructure fell from 96.74 to 95.18, and education from 67.81 to 66.85.",
-      "Internet use was 90.2% of the population in 2020 and 85.5% in 2024.",
-      "The price level (United States = 100) fell from 94.35 in 2020 to 64.87 in 2025."
+      "2024 to 2025: from 87.5 to 87.6. Only economy moved, from 84.1 to 84.5.",
+      "2020 to 2025: from 87.1 to 87.6. Economy rose from 82.1 to 84.5, and safety and infrastructure fell from 96.7 to 95.2.",
+      "Prices fell from 94% of the United States level in 2020 to 65% in 2025, for the whole economy.",
+      "The population fell from 126.3 million in 2020 to 123.4 million in 2025."
     ],
     "uncertain": [
-      "Many 2025 inputs are carried forward from earlier years, including all health, environment and safety values and public education spending, so the one-year change reflects only economy data.",
-      "The forecast (ridge regression) puts the 2030 score at 89.8, with a range of 86.6 to 94.0. In tests across all countries, such ranges held the real value about 65% of the time.",
-      "The cause of the fall in measured internet use was not checked."
+      "All 2025 health, environment and safety figures are carried forward from 2022 to 2024. So the last year's change shows only the economy.",
+      "The forecast for 2030 is 88.2, with a range of 84.9 to 90.3. In past tests across all countries, such ranges held the real score 77% of the time."
     ],
     "status": "draft",
     "sources": [
-      "https://api.worldbank.org/v2/country/JPN/indicator/SP.DYN.LE00.IN",
-      "https://api.worldbank.org/v2/country/JPN/indicator/NY.GDP.PCAP.PP.CD",
-      "https://hdr.undp.org/sites/default/files/2026_HDR/HDR26_Composite_indices_complete_time_series.csv"
+      "https://data.worldbank.org/country/JPN",
+      "https://hdr.undp.org/data-center/specific-country-data"
     ]
   },
   "fun_facts": [

@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import http.client
+import io
 import pathlib
 import sys
 
@@ -11,6 +12,7 @@ import pytest
 
 sys.path.append(str(pathlib.Path(__file__).parent.parent / "src"))
 
+from livability import __main__ as main  # noqa: E402
 from livability import build, sources  # noqa: E402
 
 
@@ -257,6 +259,27 @@ def test_values_no_country_could_have_stop_the_run(code, value):
         sources.check_values(obs([("AAA", code, 2024, value)]), ["AAA"])
 
 
+@pytest.mark.parametrize("value", [float("nan"), float("inf")])
+def test_a_value_that_is_not_a_number_stops_the_run(value):
+    with pytest.raises(sources.SourceError, match="not a number"):
+        sources.check_values(obs([("AAA", "UNDP.HDI", 2024, value)]), ["AAA"])
+
+
+def test_a_file_browsers_cannot_read_is_never_written(tmp_path):
+    with pytest.raises(ValueError):
+        main.write_json(tmp_path / "a.json", {"a": float("nan")})
+    assert list(tmp_path.iterdir()) == []
+
+
+def test_a_reply_that_is_too_large_stops_the_run(tmp_path, monkeypatch):
+    monkeypatch.setattr(sources, "MAX_BYTES", 10)
+    monkeypatch.setattr(sources.time, "sleep", lambda _: None)
+    monkeypatch.setattr(sources.urllib.request, "urlopen", lambda *_, **__: io.BytesIO(b"0" * 11))
+    with pytest.raises(sources.SourceError, match="too large"):
+        sources.download("https://example.org", tmp_path / "a.json")
+    assert not (tmp_path / "a.json").exists()
+
+
 def test_every_indicator_has_possible_limits():
     assert sources.POSSIBLE.keys() == build.INDICATORS.keys()
 
@@ -271,7 +294,7 @@ def test_a_cut_off_download_is_tried_again(tmp_path, monkeypatch):
         def __exit__(self, *_):
             return None
 
-        def read(self):
+        def read(self, _size):
             calls.append(1)
             if len(calls) == 1:
                 raise http.client.IncompleteRead(b"{")

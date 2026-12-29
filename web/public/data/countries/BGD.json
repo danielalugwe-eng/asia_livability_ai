@@ -1,7 +1,7 @@
 {
   "iso3": "BGD",
   "name": "Bangladesh",
-  "analysis_date": "2026-12-25",
+  "analysis_date": "2026-12-29",
   "facts": {
     "capital": {
       "value": "Dhaka",
@@ -75,31 +75,33 @@
     "next_check": "2027-01-25"
   },
   "analysis": {
-    "summary": "Bangladesh scored 50.13 in 2025, ranked 42nd of 45 countries. Since 2020 the score rose 3.91 points, mostly from the economy and wider electricity and internet access. Air pollution and low education and health spending hold it back.",
+    "summary": "Bangladesh scored 48.3 in 2025, rank 41 of 46. It has risen from 28.5 in 2000, one of the lowest scores in the list then. Dirty air and little spending on schools and health hold it back.",
     "strengths": [
-      "Electricity reaches 99.5% of the population (2024 value, carried into 2025); safety and infrastructure is the strongest pillar at 76.46.",
-      "GDP per person at purchasing power parity rose from US$6,641 in 2020 to US$10,154 in 2025; unemployment was 3.78% in 2025.",
-      "Life expectancy was 74.93 years in 2024 (carried into 2025), up from 62.05 in 2000."
+      "Electricity reached 99.5% of people in 2024, up from 55.3% in 2010. Safety and infrastructure is the strongest pillar, at 76.5.",
+      "Output per person rose from 7,015 international dollars in 2020 to 8,677 in 2025, with inflation taken out.",
+      "Life expectancy was 74.9 years in 2024, up from 68.0 in 2010."
     ],
     "weaknesses": [
-      "Fine-particle air pollution was 69.25 micrograms per cubic metre in 2023 (carried forward), worse than the scoring limit of 67.5, so this measure scores zero.",
-      "Education is the weakest pillar at 38.01: public education spending was 1.89% of GDP in 2025 and adults averaged 7.09 years of schooling.",
-      "Health spending was US$53.46 per person and there were 0.92 hospital beds per 1,000 people (2023 values, carried forward)."
+      "Air pollution was 69.3 micrograms of fine particles per cubic metre in 2023, among the highest measured, so this figure scores zero.",
+      "Education is the weakest pillar, at 38.0. Public spending on it was 1.89% of output in 2025, and adults had 7.1 years of schooling on average.",
+      "Health spending was 53 US dollars per person, and there were 0.92 hospital beds for 1,000 people (2023)."
     ],
     "what_changed": [
-      "2024 to 2025: the overall score barely moved (50.11 to 50.13). Economy rose from 55.84 to 56.52, while education fell from 38.99 to 38.01 as spending went from 2.03% to 1.89% of GDP.",
-      "2020 to 2025: the score rose from 46.22 to 50.13. The largest move was the economy (45.21 to 56.52), then safety and infrastructure (68.90 to 76.46) and health (40.50 to 42.79). Education fell from 40.15 to 38.01.",
-      "Internet use rose from 36.11% of people in 2020 to 53.42% in 2024.",
+      "2024 to 2025: the score barely moved, 48.4 to 48.3. Education fell from 39.0 to 38.0 as public spending on it went down.",
+      "2020 to 2025: from 44.9 to 48.3. Safety and infrastructure rose from 66.2 to 76.5 and economy from 41.2 to 49.0. Education fell from 40.1 to 38.0.",
+      "Internet use rose from 36.1% of people in 2020 to 53.4% in 2024.",
       "2024 to 2026: an uprising ended Sheikh Hasina's government, an interim government followed, and an elected government took office in February 2026.",
-      "In 2026 the UN General Assembly moved Bangladesh's exit from the least developed country group from November 2026 to November 2029."
+      "In 2026 the UN General Assembly moved Bangladesh's exit from the group of least developed countries from November 2026 to November 2029."
     ],
     "uncertain": [
-      "Several 2025 inputs are carried forward from 2023 or 2024, including life expectancy, electricity, internet use, air pollution and health spending.",
-      "No homicide data is used after 2021, and the 2019 to 2021 values are carried forward, so the safety and infrastructure pillar from 2022 rests only on electricity and internet access.",
-      "The forecast for 2030 is 54.01, with a range of 50.87 to 58.24 (ridge method). In past tests the ranges contained the actual score only about 65% of the time."
+      "The last homicide figure is from 2018, too old to count. So safety and infrastructure rests only on electricity and internet access.",
+      "Many 2025 figures are carried forward from 2023 or 2024.",
+      "The forecast for 2030 is 52.0, with a range of 48.7 to 54.1. In past tests across all countries, such ranges held the real score 77% of the time."
     ],
     "status": "draft",
     "sources": [
+      "https://data.worldbank.org/country/BGD",
+      "https://hdr.undp.org/data-center/specific-country-data",
       "https://www.aljazeera.com/news/2026/2/17/incoming-bangladesh-pm-tarique-rahman-lawmakers-sworn-into-parliament",
       "https://www.pbs.org/newshour/world/new-bangladesh-prime-minister-sworn-in-after-partys-landslide-win",
       "https://en.prothomalo.com/bangladesh/addcsizr3s",

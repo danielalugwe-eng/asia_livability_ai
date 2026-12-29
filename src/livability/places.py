@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import csv
 import io
+import math
 from collections import defaultdict
 from datetime import date
 from pathlib import Path
@@ -35,7 +36,7 @@ def position(name: str, lat: str, lon: str) -> list[float]:
         spot = [round(float(lat), 3), round(float(lon), 3)]
     except ValueError as exc:
         raise SourceError(f"{name}: no position") from exc
-    if abs(spot[0]) > 90 or abs(spot[1]) > 180:
+    if not all(map(math.isfinite, spot)) or abs(spot[0]) > 90 or abs(spot[1]) > 180:
         raise SourceError(f"{name}: impossible position {spot}")
     return spot
 

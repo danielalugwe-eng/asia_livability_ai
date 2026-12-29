@@ -32,9 +32,18 @@ function hideDrafts(): Plugin {
   };
 }
 
+// The site needs only its own files, so the browser may refuse everything else.
+const POLICY = "default-src 'self'; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'none'; form-action 'none'";
+const policy: Plugin = {
+  name: "content-policy",
+  apply: "build",
+  transformIndexHtml: () => [{ tag: "meta", attrs: { "http-equiv": "Content-Security-Policy", content: POLICY }, injectTo: "head-prepend" }],
+};
+
 // Relative paths and hash routing let the static build run from any folder.
 export default defineConfig({
   base: "./",
-  plugins: [react(), hideDrafts()],
+  build: { license: { fileName: "licences/third-party.md" } },
+  plugins: [react(), hideDrafts(), policy],
   test: { include: ["src/**/*.test.ts"] },
 } as Parameters<typeof defineConfig>[0]);

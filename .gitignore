@@ -57,3 +57,12 @@ web/dist/
 web/dist-preview/
 web/test-results/
 web/playwright-report/
+
+# ── Private or local files that must never be published ──────────────────────
+/*.zip
+/new_masterprompt*.md
+/models/
+/uv.lock
+*.pem
+*.key
+.claude/

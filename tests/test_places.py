@@ -58,7 +58,9 @@ def test_airports_elsewhere_are_kept_only_when_large():
     assert places.parse_airports(text)[1] == [["LHR", "Test", "Town", 1.235, 2.0, "GB"]]
 
 
-@pytest.mark.parametrize("row", [{"latitude_deg": 95}, {"longitude_deg": "x"}])
+@pytest.mark.parametrize(
+    "row", [{"latitude_deg": 95}, {"longitude_deg": "x"}, {"latitude_deg": "nan"}]
+)
 def test_an_impossible_position_stops_the_run(row):
     with pytest.raises(SourceError, match="AAA"):
         places.parse_airports(airports(row))
@@ -93,6 +95,16 @@ def test_a_zip_is_unpacked_and_a_broken_one_is_refused():
     assert sources.unpack(b"plain") == b"plain"
     with pytest.raises(SourceError):
         sources.unpack(b"PK\x03\x04broken")
+
+
+def test_a_zip_that_grows_too_large_is_refused(monkeypatch):
+    monkeypatch.setattr(sources, "MAX_BYTES", 1000)
+    packed = io.BytesIO()
+    with zipfile.ZipFile(packed, "w", zipfile.ZIP_DEFLATED) as z:
+        z.writestr("a.txt", "0" * 1001)
+    assert len(packed.getvalue()) < 1000
+    with pytest.raises(SourceError, match="too large"):
+        sources.unpack(packed.getvalue())
 
 
 def test_the_real_file_covers_every_country():

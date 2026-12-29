@@ -1,7 +1,7 @@
 {
   "iso3": "IND",
   "name": "India",
-  "analysis_date": "2026-12-25",
+  "analysis_date": "2026-12-29",
   "facts": {
     "capital": {
       "value": "New Delhi",
@@ -78,31 +78,31 @@
     ]
   },
   "analysis": {
-    "summary": "India scored 61.26 in 2025, ranking 36th of 45 scored countries, up from 51.80 in 2020. Economy and health added most over five years. The one-year rise from 58.04 mostly reflects a missing hospital-bed figure, not a measured health improvement.",
+    "summary": "India scored 59.5 in 2025, rank 35 of 46, up from 33.0 in 2000 and 53.3 in 2020. Income, electricity and internet access grew fast. Air pollution has become worse.",
     "strengths": [
-      "Infrastructure and safety is the strongest pillar at 79.47 in 2025; 99.9% of people had electricity in 2024, and 70.0% used the internet in 2025.",
-      "Output per person (GDP, purchasing power parity) rose from 6,766 international dollars in 2020 to 11,825 in 2025, while unemployment fell from 7.86% to 4.22%.",
-      "Expected years of schooling rose from 8.71 in 2000 to 13.02 in 2025."
+      "Electricity reached 99.9% of people in 2024, up from 76.3% in 2010.",
+      "Internet use rose from 43.4% of people in 2020 to 70.0% in 2025.",
+      "Output per person rose from 7,187 international dollars in 2020 to 10,105 in 2025, with inflation taken out. Unemployment fell from 7.9% to 4.2%."
     ],
     "weaknesses": [
-      "Health spending was US$84.69 per person in 2023, and the last hospital-bed figure was 1.59 per 1,000 people in 2021.",
-      "Fine-particle air pollution averaged 54.05 micrograms per cubic metre in 2023, higher than 50.76 in 2000.",
-      "Adults averaged 7.33 years of schooling in 2025, far fewer than the 13.02 years expected for children."
+      "Fine particles in the air averaged 54.1 micrograms per cubic metre in 2023, up from 51.7 in 2010.",
+      "Adults had 7.3 years of schooling on average in 2025. Children can expect 13.0 years.",
+      "Health spending was 85 US dollars per person in 2023."
     ],
     "what_changed": [
-      "2020 to 2025: overall score rose 9.46 points. With pillar weights, economy added about 4.4 points, health 4.2, infrastructure and safety 1.1 and education 0.4; environment took away 0.5.",
-      "2024 to 2025: overall score rose 3.22 points and rank moved from 37th to 36th. Health rose from 52.50 to 61.67 because hospital beds dropped out of the average; without that effect the overall rise is about 0.5 points.",
-      "Forecast: the middle estimate for 2030 is 65.73, with a range of 62.59 to 69.96."
+      "2024 to 2025: from 59.2 to 59.5. Economy rose from 49.6 to 50.8, and education fell from 58.5 to 57.9.",
+      "2020 to 2025: from 53.3 to 59.5. Economy rose most, from 36.6 to 50.8, then safety and infrastructure, from 69.0 to 79.5. Environment fell from 61.2 to 58.5."
     ],
     "uncertain": [
-      "Several 2025 values are estimated by carrying earlier figures forward, including life expectancy, infant mortality, health spending, air pollution, emissions, electricity, education spending and the homicide rate (last measured in 2022).",
-      "The health score for 2025 leaves out hospital beds, so it is not directly comparable with earlier years.",
-      "The forecast is a statistical estimate; its past average error for one year ahead was 1.24 points and for five years ahead 2.53 points."
+      "The last figure for hospital beds is from 2021, too old to count, so the health score leaves it out in every year.",
+      "Many 2025 figures are carried forward, such as life expectancy, air pollution and the homicide rate (2022).",
+      "One number for 1.46 billion people hides very large differences between states and cities.",
+      "The forecast for 2030 is 62.8, with a range of 59.5 to 64.9. In past tests across all countries, such ranges held the real score 77% of the time."
     ],
     "status": "draft",
     "sources": [
-      "https://api.worldbank.org/v2/country/IND/indicator/SP.POP.TOTL;PA.NUS.GDP.PLI;AG.SRF.TOTL.K2?format=json&source=2&date=2024:2025",
-      "https://hdr.undp.org/sites/default/files/2026_HDR/HDR26_Composite_indices_complete_time_series.csv"
+      "https://data.worldbank.org/country/IND",
+      "https://hdr.undp.org/data-center/specific-country-data"
     ]
   },
   "fun_facts": [
