@@ -19,6 +19,7 @@ FILES = {
     "forecasts/forecasts.json": "forecasts",
     "changes.json": "changes",
     "quality.json": "quality",
+    "money.json": "money",
     **{f"countries/XA{letter}.json": "country" for letter in "ABCDE"},
 }
 

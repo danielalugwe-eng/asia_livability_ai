@@ -1,0 +1,39 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "money",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["checked", "rates_date", "countries"],
+  "properties": {
+    "checked": { "type": "string", "format": "date" },
+    "rates_date": { "type": "string", "format": "date" },
+    "countries": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["iso3", "code", "currency", "also", "note", "rate", "prices", "inflation", "food"],
+        "properties": {
+          "iso3": { "type": "string", "pattern": "^[A-Z]{3}$" },
+          "code": { "type": "string", "pattern": "^[A-Z]{3}$" },
+          "currency": { "type": "string", "minLength": 1 },
+          "also": { "type": "array", "items": { "type": "string", "minLength": 1 } },
+          "note": { "type": ["string", "null"], "minLength": 1 },
+          "rate": { "type": ["number", "null"], "exclusiveMinimum": 0 },
+          "prices": { "$ref": "#/$defs/figure" },
+          "inflation": { "$ref": "#/$defs/figure" },
+          "food": { "$ref": "#/$defs/figure" }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "figure": {
+      "type": ["object", "null"],
+      "additionalProperties": false,
+      "required": ["value", "year"],
+      "properties": { "value": { "type": "number" }, "year": { "type": "integer" } }
+    }
+  }
+}

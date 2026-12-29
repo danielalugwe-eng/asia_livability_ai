@@ -165,7 +165,12 @@
       "status": "draft",
       "fee": null,
       "season": null,
-      "photo": null
+      "photo": {
+        "file": "kiyomizu-dera-kyoto.webp",
+        "author": "Jordy Meow",
+        "licence": "CC BY-SA 3.0",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Kiyomizu.jpg"
+      }
     },
     {
       "name": "Yakushima",
@@ -175,7 +180,12 @@
       "status": "draft",
       "fee": null,
       "season": null,
-      "photo": null
+      "photo": {
+        "file": "yakushima.webp",
+        "author": "Σ64",
+        "licence": "CC BY 3.0",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Jomon_Sugi_07.jpg"
+      }
     }
   ]
 }

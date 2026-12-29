@@ -1,0 +1,97 @@
+{
+  "checked": "2026-12-25",
+  "rates_date": "2026-12-25",
+  "countries": [
+    {
+      "iso3": "XAA",
+      "code": "XXA",
+      "currency": "Sample coin A",
+      "also": [],
+      "note": null,
+      "rate": 10.0,
+      "prices": {
+        "value": 40.0,
+        "year": 2025
+      },
+      "inflation": {
+        "value": 2.5,
+        "year": 2025
+      },
+      "food": {
+        "value": 2.0,
+        "year": 2025
+      }
+    },
+    {
+      "iso3": "XAB",
+      "code": "XXB",
+      "currency": "Sample coin B",
+      "also": [],
+      "note": null,
+      "rate": 20.0,
+      "prices": {
+        "value": 50.0,
+        "year": 2025
+      },
+      "inflation": {
+        "value": 2.5,
+        "year": 2025
+      },
+      "food": {
+        "value": 2.0,
+        "year": 2025
+      }
+    },
+    {
+      "iso3": "XAC",
+      "code": "XXC",
+      "currency": "Sample coin C",
+      "also": [],
+      "note": null,
+      "rate": 30.0,
+      "prices": {
+        "value": 60.0,
+        "year": 2025
+      },
+      "inflation": {
+        "value": 2.5,
+        "year": 2025
+      },
+      "food": {
+        "value": 2.0,
+        "year": 2025
+      }
+    },
+    {
+      "iso3": "XAD",
+      "code": "XXD",
+      "currency": "Sample coin D",
+      "also": [],
+      "note": null,
+      "rate": 40.0,
+      "prices": {
+        "value": 70.0,
+        "year": 2025
+      },
+      "inflation": {
+        "value": 2.5,
+        "year": 2025
+      },
+      "food": {
+        "value": 2.0,
+        "year": 2025
+      }
+    },
+    {
+      "iso3": "XAE",
+      "code": "XXE",
+      "currency": "Sample coin E",
+      "also": [],
+      "note": "There is no reliable public exchange rate.",
+      "rate": null,
+      "prices": null,
+      "inflation": null,
+      "food": null
+    }
+  ]
+}

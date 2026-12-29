@@ -1,0 +1,99 @@
+{
+  "iso3": "AFG",
+  "name": "Afghanistan",
+  "analysis_date": "2026-12-29",
+  "facts": {
+    "capital": {
+      "value": "Kabul",
+      "status": "draft",
+      "source_url": "https://www.wikidata.org/wiki/Q889",
+      "checked": "2026-12-29",
+      "next_check": "2027-12-29"
+    },
+    "languages": {
+      "value": [
+        "Arabic",
+        "Balochi",
+        "Dari",
+        "Nuristani",
+        "Pamir",
+        "Pashayi",
+        "Pashto",
+        "Turkmen",
+        "Uzbek"
+      ],
+      "status": "draft",
+      "source_url": "https://www.wikidata.org/wiki/Q889",
+      "checked": "2026-12-29",
+      "next_check": "2027-12-29"
+    }
+  },
+  "history": {
+    "text": "Many empires crossed this land, from the Achaemenids and Alexander the Great to the Mongols. The modern state began with the Durrani Empire of Ahmad Shah Durrani in the 18th century. After the Third Anglo-Afghan War in 1919, Afghanistan was free of foreign control. The monarchy ended in 1973, and the Soviet Union invaded in 1979 and left in 1989. Decades of war followed, including a United States-led invasion in 2001. The Taliban returned to power in 2021.",
+    "status": "draft",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Afghanistan",
+      "https://www.aljazeera.com/news/2023/8/15/taliban-marks-two-years-since-return-to-power-in-afghanistan",
+      "https://www.pbs.org/newshour/world/how-the-taliban-has-changed-afghanistan-a-year-after-taking-power"
+    ],
+    "checked": "2026-12-29",
+    "next_check": "2027-01-29"
+  },
+  "analysis": {
+    "summary": "",
+    "strengths": [],
+    "weaknesses": [],
+    "what_changed": [],
+    "uncertain": [],
+    "status": "draft",
+    "sources": []
+  },
+  "fun_facts": [],
+  "places": [
+    {
+      "name": "Band-e Amir National Park",
+      "description": "Deep blue lakes held by natural dams in Bamyan Province. It became the first national park of the country in 2009.",
+      "source_url": "https://en.wikipedia.org/wiki/Band-e_Amir_National_Park",
+      "checked": "2026-12-29",
+      "status": "draft",
+      "fee": null,
+      "season": null,
+      "photo": {
+        "file": "band-e-amir-national-park.webp",
+        "author": "USAID",
+        "licence": "Public domain",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Afghanistan's_Grand_Canyon.jpg"
+      }
+    },
+    {
+      "name": "Minaret of Jam",
+      "description": "A tall brick tower, over 60 metres high, in a remote valley in Ghor Province. It is a UNESCO World Heritage Site.",
+      "source_url": "https://en.wikipedia.org/wiki/Minaret_of_Jam",
+      "checked": "2026-12-29",
+      "status": "draft",
+      "fee": null,
+      "season": null,
+      "photo": {
+        "file": "minaret-of-jam.webp",
+        "author": "david adamec",
+        "licence": "Public domain",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Jam_afghan_architecture_harirud_brick.jpg"
+      }
+    },
+    {
+      "name": "Blue Mosque, Mazar-i-Sharif",
+      "description": "A shrine and mosque in the centre of Mazar-i-Sharif, covered with blue tiles.",
+      "source_url": "https://en.wikipedia.org/wiki/Blue_Mosque,_Mazar-i-Sharif",
+      "checked": "2026-12-29",
+      "status": "draft",
+      "fee": null,
+      "season": null,
+      "photo": {
+        "file": "blue-mosque-mazar-i-sharif.webp",
+        "author": "Sgt. Kimberly Lamb (U.S. Armed Forces)",
+        "licence": "Public domain",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Blue_Mosque_in_the_northern_Afghan_city_in_2012.jpg"
+      }
+    }
+  ]
+}

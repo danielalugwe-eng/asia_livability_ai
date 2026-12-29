@@ -1,0 +1,89 @@
+{
+  "iso3": "THA",
+  "name": "Thailand",
+  "analysis_date": "2026-12-29",
+  "facts": {
+    "capital": {
+      "value": "Bangkok",
+      "status": "draft",
+      "source_url": "https://www.wikidata.org/wiki/Q869",
+      "checked": "2026-12-29",
+      "next_check": "2027-12-29"
+    },
+    "languages": {
+      "value": [
+        "Thai"
+      ],
+      "status": "draft",
+      "source_url": "https://www.wikidata.org/wiki/Q869",
+      "checked": "2026-12-29",
+      "next_check": "2027-12-29"
+    }
+  },
+  "history": {
+    "text": "The Sukhothai Kingdom is seen as the start of Thai history. The Ayutthaya Kingdom, founded in 1350, became a regional power until Burmese forces destroyed its capital in 1767. King Rama I founded the Chakri dynasty and moved the capital to Bangkok in 1782. Siam, as it was called, was the only country in Southeast Asia that European powers did not colonise. A revolution in 1932 changed it to a constitutional monarchy.",
+    "status": "draft",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Thailand"
+    ],
+    "checked": "2026-12-29",
+    "next_check": "2027-01-29"
+  },
+  "analysis": {
+    "summary": "",
+    "strengths": [],
+    "weaknesses": [],
+    "what_changed": [],
+    "uncertain": [],
+    "status": "draft",
+    "sources": []
+  },
+  "fun_facts": [],
+  "places": [
+    {
+      "name": "Grand Palace",
+      "description": "A group of royal buildings in the heart of Bangkok.",
+      "source_url": "https://en.wikipedia.org/wiki/Grand_Palace",
+      "checked": "2026-12-29",
+      "status": "draft",
+      "fee": null,
+      "season": null,
+      "photo": {
+        "file": "grand-palace.webp",
+        "author": "Preecha.MJ",
+        "licence": "CC BY-SA 4.0",
+        "source_url": "https://commons.wikimedia.org/wiki/File:0005574_-_Wat_Phra_Kaew_006.jpg"
+      }
+    },
+    {
+      "name": "Wat Arun",
+      "description": "A Buddhist temple in Bangkok, known as the Temple of Dawn.",
+      "source_url": "https://en.wikipedia.org/wiki/Wat_Arun",
+      "checked": "2026-12-29",
+      "status": "draft",
+      "fee": null,
+      "season": null,
+      "photo": {
+        "file": "wat-arun.webp",
+        "author": "Mastertongapollo",
+        "licence": "CC BY-SA 4.0",
+        "source_url": "https://commons.wikimedia.org/wiki/File:%E0%B9%80%E0%B8%88%E0%B8%94%E0%B8%B5%E0%B8%A2%E0%B9%8C%E0%B8%9B%E0%B8%A3%E0%B8%B0%E0%B8%98%E0%B8%B2%E0%B8%99%E0%B8%97%E0%B8%A3%E0%B8%87%E0%B8%9B%E0%B8%A3%E0%B8%B2%E0%B8%87%E0%B8%84%E0%B9%8C%E0%B8%A7%E0%B8%B1%E0%B8%94%E0%B8%AD%E0%B8%A3%E0%B8%B8%E0%B8%932.jpg"
+      }
+    },
+    {
+      "name": "Wat Chaiwatthanaram",
+      "description": "A Buddhist temple beside the Chao Phraya River in Ayutthaya, the old capital.",
+      "source_url": "https://en.wikipedia.org/wiki/Wat_Chaiwatthanaram",
+      "checked": "2026-12-29",
+      "status": "draft",
+      "fee": null,
+      "season": null,
+      "photo": {
+        "file": "wat-chaiwatthanaram.webp",
+        "author": "Average trinmo",
+        "licence": "CC BY-SA 4.0",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Wat_Chaiwatthanaram_by_drone.jpg"
+      }
+    }
+  ]
+}

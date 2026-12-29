@@ -13,10 +13,10 @@ portfolio project for anyone comparing countries.
 | Screen | What it does |
 |---|---|
 | Explore | A globe with Asia raised from it. Play the years from 2000 to now, colour it by any topic, and move five sliders to say what matters to you |
-| Country | Score, topics, trend, and the year of every figure, including the ones left out |
-| Compare | Two to four countries, or one country then and now |
+| Country | Picture, landmarks and short history; currency, exchange rate, cost of living and a money converter; score, topics, trend, and the year of every figure |
+| Compare | A setting for 2, 3 or 4 countries, or one country then and now. You can also collect countries on the globe |
 | Forecast | Five years ahead, with a range and how often that range was right |
-| Travel | Places to visit. All are still under review, so the public site shows none yet |
+| Travel | Landmarks in each country. All are still under review, so the public site shows none yet |
 | Changes | Corrections to the country facts, with dates and sources |
 | Method | The rules, sources, licences, gaps and downloads |
 
@@ -52,6 +52,7 @@ py -3.11 -m venv .venv
 .venv\Scripts\python.exe -m pip install -r requirements-dev.txt
 $env:PYTHONPATH = "src"
 .venv\Scripts\python.exe -m livability refresh
+.venv\Scripts\python.exe -m livability money         # only exchange rates and prices
 .venv\Scripts\python.exe -m livability approve SYR   # publish the text of one country
 ```
 
@@ -104,9 +105,12 @@ flowchart LR
 
 | Source | Used for | Licence |
 |---|---|---|
-| [World Bank](https://datacatalog.worldbank.org/public-licenses) | Most indicators, population, price level | CC BY 4.0 by default |
+| [World Bank](https://datacatalog.worldbank.org/public-licenses) | Most indicators, population, household prices, inflation, food cost | CC BY 4.0 by default |
 | [UNDP Human Development Report 2026](https://hdr.undp.org/copyright-and-terms-use) | Schooling, income, HDI | CC BY 3.0 IGO |
-| Wikimedia Commons | Travel photos | Shown with each photo |
+| [currency-api](https://github.com/fawazahmed0/exchange-api) | Exchange rates | CC0 |
+| Wikidata | Capitals, languages, currencies | CC0 |
+| Wikipedia | Facts for the short histories and landmarks, in our own words | Linked on each page |
+| Wikimedia Commons | Photos, made smaller | Shown with each photo |
 | Natural Earth | Map shapes | Public domain |
 | [Lucide](https://lucide.dev) | Icons | ISC, notice in `web/public/licences/` |
 
@@ -124,6 +128,8 @@ Its range is meant to hold the real value 80% of the time. In tests it did so 77
 - When an indicator starts partway through, a score can move that year only because there is more to count.
 - North Korea has too little data to rank. 52 old series are left out, 24 of them homicide rates.
 - Health spending is still in current US dollars.
+- Money figures are national averages. Rates are from one day, not live. North Korea and Yemen have no rate we can trust, so none is shown.
+- Histories and landmarks exist for all 47 countries. They are drafts, hidden from the public build, and most rest on one source.
 - Written analyses exist for 5 of 47 countries. They are drafts, hidden from the public build, and
   their numbers predate the scoring changes of 2026-12-29.
 - The globe needs a fairly recent browser. It is tested in Chromium only, not on real phones, Safari or Firefox.

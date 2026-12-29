@@ -11,7 +11,7 @@ export default function Travel({ core }: { core: Core }) {
   return (
     <>
       <h1>Travel</h1>
-      <p className="lead">Places worth the trip.</p>
+      <p className="lead">Landmarks and places in each country.</p>
       <p className="notice">Check your government’s travel advice before you plan a trip.</p>
       <CountrySelect core={core} value={iso3} label="Country" onChange={(v) => set({ c: v || null })} />
       {error ? <Problem message={error} /> : !iso3 ? <p className="hint">Choose a country.</p> : data === undefined ? <p>Loading…</p> : !data?.places.length ? (

@@ -13,11 +13,13 @@ Settled on 2026-12-25. Change one only with the owner's agreement.
 | Old Streamlit app | Moved to `archive/streamlit/` on 2026-12-29. |
 | Yale EPI | Not used in the score. |
 | Chat feature | Not part of the plan |
-| Price level | World Bank `PA.NUS.GDP.PLI` (United States = 100). It replaces `PA.NUS.PPPC.RF`, which the API no longer serves. |
+| Price level | Shown: World Bank household prices, `PA.NUS.PRVT.PLI` (United States = 100), since 2026-12-29. `PA.NUS.GDP.PLI` stays in the data file. `PA.NUS.PPPC.RF` is no longer served. |
+| Money facts | Beside the score, never in it. Rates from the CC0 currency feed, checked against the World Bank yearly average. A rate more than 1.5 times away stops the run unless `config/currencies.json` has a note. No rate is shown for North Korea and Yemen. |
+| Landmarks and short histories | All 47 countries. Written from Wikipedia in our own words, photos from Wikimedia Commons. This relaxes the pilot rule that places come only from UNESCO or official pages (2026-12-29) |
 | Health coverage | World Bank `SH_UHC_SCI`. It replaces `SH.UHC.SRVS.CV.XD`, which the API no longer serves. |
 | UNDP edition | HDR 2026 time series |
 | Forecast range | 10th to 90th percentile of past errors (a nominal 80% range) |
-| Running the pipeline | `PYTHONPATH=src python -m livability refresh`, `... approve SYR` |
+| Running the pipeline | `PYTHONPATH=src python -m livability refresh`, `... money` (rates and prices only), `... approve SYR` |
 | Expired indicators | Left out of that country's score in every year once the last figure is over 3 years old (2026-12-29) |
 | Money | Constant prices: World Bank `NY.GDP.PCAP.PP.KD` and UNDP income (2026-12-29) |
 | Headline year | Latest year with 40 ranked countries. It uses the newest figure for each indicator, and the country page shows each year (2026-12-29, replaces a stricter rule from the same day) |

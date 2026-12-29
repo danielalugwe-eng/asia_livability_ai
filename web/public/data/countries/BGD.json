@@ -159,7 +159,12 @@
       "status": "draft",
       "fee": null,
       "season": null,
-      "photo": null
+      "photo": {
+        "file": "buddhist-vihara-at-paharpur.webp",
+        "author": "Abdulmominbd",
+        "licence": "CC BY-SA 4.0",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Paharpur_Buddhist_Bihar.jpg"
+      }
     }
   ]
 }

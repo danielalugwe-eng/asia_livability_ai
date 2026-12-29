@@ -37,8 +37,24 @@ function PlayBar({ years, year, onYear }: { years: number[]; year: number; onYea
   );
 }
 
+/** The countries waiting to be compared. */
+function Tray({ core, codes, onChange }: { core: Core; codes: string[]; onChange: (codes: string[]) => void }) {
+  const { search } = useLocation();
+  const next = new URLSearchParams(search);
+  next.delete("n"); // the number of boxes follows the number of countries
+  next.delete("mode");
+  return (
+    <div className="tray" role="group" aria-label="Countries to compare">
+      {codes.map((c) => (
+        <button key={c} type="button" aria-label={`Remove ${nameOf(core, c)} from compare`} onClick={() => onChange(codes.filter((o) => o !== c))}>{nameOf(core, c)} <Icon name="x" size={16} /></button>
+      ))}
+      {codes.length > 1 ? <Link className="button main" to={{ pathname: "/compare", search: `?${next}` }}><Icon name="scale" /> Compare {codes.length} countries</Link> : <p className="hint">Add 1 more to compare.</p>}
+    </div>
+  );
+}
+
 export default function Explore({ core }: { core: Core }) {
-  const { params, weights, years, year, set } = useChoices(core);
+  const { params, weights, years, year, set, chosen } = useChoices(core);
   const { search } = useLocation();
   const [hovered, setHovered] = useState<string | null>(null);
   const [wide] = useState(() => matchMedia("(min-width: 900px)").matches);
@@ -50,6 +66,8 @@ export default function Explore({ core }: { core: Core }) {
   const percent = PILLARS.map((p) => Math.round(weights[p] * 100));
   const change = (index: number, value: number) =>
     set({ w: percent.map((v, i) => (i === index ? value : v)).join(",") });
+  const compared = chosen.slice(0, 4);
+  const onCompare = (codes: string[]) => set({ c: codes.join(",") || null, n: null });
   const list = useRef<HTMLTableSectionElement>(null);
   useSlide(list);
   const choices: [Pillar | null, string][] = [[null, "Overall"], ...PILLARS.map((p): [Pillar, string] => [p, PILLAR_LABELS[p]])];
@@ -72,8 +90,11 @@ export default function Explore({ core }: { core: Core }) {
           onPick={(p) => set({ p })}
           hovered={hovered}
           onHover={setHovered}
+          compared={compared}
+          onCompare={onCompare}
         />
         <div className="deck">
+          {compared.length > 0 && <Tray core={core} codes={compared} onChange={onCompare} />}
           <PlayBar years={years.filter((y) => y <= latest)} year={selected} onYear={(y) => set({ y: y === latest ? null : String(y) })} />
           <div className="chips" role="group" aria-label="Colour shows">
             <span aria-hidden="true">Colour shows</span>

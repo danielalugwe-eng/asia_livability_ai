@@ -1,0 +1,89 @@
+{
+  "iso3": "ISR",
+  "name": "Israel",
+  "analysis_date": "2026-12-29",
+  "facts": {
+    "capital": {
+      "value": "Jerusalem (its status is disputed)",
+      "status": "draft",
+      "source_url": "https://www.wikidata.org/wiki/Q801",
+      "checked": "2026-12-29",
+      "next_check": "2027-12-29"
+    },
+    "languages": {
+      "value": [
+        "Hebrew"
+      ],
+      "status": "draft",
+      "source_url": "https://www.wikidata.org/wiki/Q801",
+      "checked": "2026-12-29",
+      "next_check": "2027-12-29"
+    }
+  },
+  "history": {
+    "text": "In ancient times the kingdoms of Israel and Judah stood here, and many empires later ruled the land, from the Romans to the Ottomans. Britain governed Palestine after the First World War. Israel declared independence on 14 May 1948, and war with neighbouring Arab states followed. In the 1967 war Israel occupied the West Bank, Gaza, the Sinai and the Golan Heights. It signed peace treaties with Egypt in 1979 and Jordan in 1994. The conflict between Israel and the Palestinians is not resolved.",
+    "status": "draft",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Israel"
+    ],
+    "checked": "2026-12-29",
+    "next_check": "2027-01-29"
+  },
+  "analysis": {
+    "summary": "",
+    "strengths": [],
+    "weaknesses": [],
+    "what_changed": [],
+    "uncertain": [],
+    "status": "draft",
+    "sources": []
+  },
+  "fun_facts": [],
+  "places": [
+    {
+      "name": "Masada",
+      "description": "An ancient fortress on a high plateau above the Dead Sea. King Herod built palaces here in the 1st century BC.",
+      "source_url": "https://en.wikipedia.org/wiki/Masada",
+      "checked": "2026-12-29",
+      "status": "draft",
+      "fee": null,
+      "season": null,
+      "photo": {
+        "file": "masada.webp",
+        "author": "Godot13",
+        "licence": "CC BY-SA 4.0",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Israel-2013-Aerial_21-Masada.jpg"
+      }
+    },
+    {
+      "name": "Shrine of the Báb",
+      "description": "A shrine on Mount Carmel in Haifa, and the second holiest place of the Baháʼí Faith.",
+      "source_url": "https://en.wikipedia.org/wiki/Shrine_of_the_B%C3%A1b",
+      "checked": "2026-12-29",
+      "status": "draft",
+      "fee": null,
+      "season": null,
+      "photo": {
+        "file": "shrine-of-the-bab.webp",
+        "author": "Tom Habibi",
+        "licence": "CC BY-SA 3.0",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Shrine_Bab_North_West.jpg"
+      }
+    },
+    {
+      "name": "Caesarea Maritima",
+      "description": "The ruins of an ancient port city on the Mediterranean coast, made much larger by King Herod.",
+      "source_url": "https://en.wikipedia.org/wiki/Caesarea_Maritima",
+      "checked": "2026-12-29",
+      "status": "draft",
+      "fee": null,
+      "season": null,
+      "photo": {
+        "file": "caesarea-maritima.webp",
+        "author": "אסף.צ at Hebrew Wikipedia",
+        "licence": "Public domain",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Caesarea.JPG"
+      }
+    }
+  ]
+}

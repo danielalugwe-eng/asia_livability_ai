@@ -8,26 +8,49 @@ import { loadCountry, useLoaded, type Core, type Country } from "../lib/data";
 import { newestFigures } from "../lib/indicators";
 import { PILLARS, PILLAR_LABELS, rankRows } from "../lib/score";
 import { SCORE_SOURCE, factLabel, nameOf, scoreLabel, show, showDrafts, useChoices } from "../lib/view";
+import { MoneyPanel } from "../MoneyPanel";
 import { SmallGlobe } from "../Stage";
+import { Cover, Landmarks } from "../Story";
 import { Problem } from "../App";
 import Draft from "../Draft";
 
+// Currency, exchange rate and price level have their own panel, with newer figures.
 const FACT_LABELS: Record<string, string> = {
   capital: "Capital", population: "Population", area_km2: "Area (km²)", languages: "Languages",
-  currency: "Currency", exchange_rate: "Exchange rate", price_level: "Price level", hdi: "HDI",
+  hdi: "HDI",
 };
 const INDICATOR_FACTS = [
   ["SP.POP.TOTL", "Population", 0],
-  ["PA.NUS.GDP.PLI", "Price level (United States = 100)", 1],
   ["UNDP.HDI", "Human Development Index", 3],
 ] as const;
 
+/** What most people want first: what it looks like and where it comes from. */
+function Portrait({ country }: { country: Country }) {
+  const { history, places } = country;
+  return (
+    <>
+      <Panel icon="history" title="Short history" className="wide">
+        <Draft status={history.status}>
+          <p className="prose">{history.text}</p>
+          <details>
+            <summary>Sources</summary>
+            <ul>{history.sources.map((s) => <li key={s}><a href={s}>{s}</a></li>)}</ul>
+          </details>
+        </Draft>
+      </Panel>
+      <Panel icon="landmark" title="Landmarks" className="wide">
+        {places.length ? <>{places.some((p) => p.status === "draft") && <p><strong>Draft</strong></p>}<Landmarks country={country} /></> : <p><em>Under review</em></p>}
+      </Panel>
+    </>
+  );
+}
+
 function Written({ country }: { country: Country }) {
-  const { analysis, history } = country;
+  const { analysis } = country;
   return (
     <>
       <Panel icon="layers" title="Analysis" className="wide">
-        <Draft status={analysis.status}>
+        {!analysis.summary ? <p>Not published yet for this country.</p> : <Draft status={analysis.status}>
           <p>{analysis.summary}</p>
           {([["Strengths", analysis.strengths], ["Weaknesses", analysis.weaknesses], ["What changed", analysis.what_changed], ["Uncertain", analysis.uncertain]] as const).map(
             ([title, items]) => items.length > 0 && (
@@ -37,18 +60,12 @@ function Written({ country }: { country: Country }) {
               </div>
             ),
           )}
-        </Draft>
-        <p className="source">Analysis run on {country.analysis_date}</p>
-      </Panel>
-      <Panel icon="landmark" title="History" className="wide">
-        <Draft status={history.status}>
-          <p>{history.text}</p>
-          <ul>{history.sources.map((s) => <li key={s}><a href={s}>{s}</a></li>)}</ul>
-        </Draft>
+          <p className="source">Analysis run on {country.analysis_date}</p>
+        </Draft>}
       </Panel>
       <Panel icon="book-open" title="Facts" className="wide">
         <dl className="facts">
-          {Object.entries(country.facts).map(([key, f]) => (
+          {Object.entries(country.facts).filter(([key]) => FACT_LABELS[key]).map(([key, f]) => (
             <div key={key}>
               <dt>{FACT_LABELS[key]}</dt>
               <dd>{f.value === null ? (f.status === "draft" && !showDrafts ? <em>Under review</em> : "Not available") : Array.isArray(f.value) ? f.value.join(", ") : f.value.toLocaleString("en", { maximumFractionDigits: 2 })}</dd>
@@ -107,10 +124,13 @@ export default function CountryScreen({ core }: { core: Core }) {
             <Link className="button" to={withThis("/travel")}><Icon name="plane" /> Travel</Link>
           </div>
         </div>
-        <SmallGlobe core={core} year={latest} weights={weights} codes={[iso3]} label={`Globe showing ${name}`} />
+        <SmallGlobe ready={Boolean(written.data || written.error)} core={core} year={latest} weights={weights} codes={[iso3]} label={`Globe showing ${name}`} />
       </div>
+      {written.data && <Cover country={written.data} />}
 
       <div className="grid">
+        {written.data && <Portrait country={written.data} />}
+        <MoneyPanel core={core} iso3={iso3} />
         <Panel icon="layers" title={`Five topics, ${latest}`}>
           <ul className="bars">
             {PILLARS.map((p) => (
@@ -184,7 +204,7 @@ export default function CountryScreen({ core }: { core: Core }) {
         </Panel>
 
         {written.error ? <Problem message={written.error} /> : written.data ? <Written country={written.data} /> : written.data === null ? (
-          <Panel icon="book-open" title="Analysis, history and currency" className="wide"><p>Not written yet for this country.</p></Panel>
+          <Panel icon="book-open" title="History and landmarks" className="wide"><p>Not written yet for this country.</p></Panel>
         ) : <p>Loading…</p>}
       </div>
     </>

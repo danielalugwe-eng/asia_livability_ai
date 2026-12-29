@@ -3,17 +3,19 @@ import { Link, useLocation } from "react-router";
 import { Bar, CountrySelect, PillarIcon } from "../components";
 import Icon, { type IconName } from "../Icon";
 import { colourOf } from "../lib/colour";
-import type { Core } from "../lib/data";
+import { loadCountry, useLoaded, type Core } from "../lib/data";
 import { PILLARS, PILLAR_LABELS, type Pillar, type Pillars } from "../lib/score";
 import { elsewhere, outlines } from "../lib/shapes";
 import { show } from "../lib/view";
+import { MoneyLines } from "../MoneyPanel";
+import { Story } from "../Story";
 import { canDraw3D, Stage } from "../Stage";
 import type { Move } from "./Globe";
 
 export interface MapRow { iso3: string; name: string; overall: number | null; rank: number | null; pillars: Pillars }
 
 const WIDE = "(min-width: 900px)";
-const CARD = 330; // the text and card on the left of a wide screen
+const CARD = 390; // the text and card on the left of a wide screen
 
 function Flat({ rows, colour, active, onPick, onHover }: {
   rows: MapRow[]; colour: (row: MapRow) => number | null; active: string | null;
@@ -52,9 +54,10 @@ const MOVES: [Move, string, IconName][] = [
   ["right", "Turn right", "rotate-cw"], ["reset", "Reset view", "locate-fixed"],
 ];
 
-export default function AsiaMap({ core, rows, by, year, flat, onFlat, picked, onPick, hovered, onHover }: {
+export default function AsiaMap({ core, rows, by, year, flat, onFlat, picked, onPick, hovered, onHover, compared, onCompare }: {
   core: Core; rows: MapRow[]; by: Pillar | null; year: number; flat: boolean; onFlat: (on: boolean) => void;
   picked: string | null; onPick: (iso3: string | null) => void; hovered: string | null; onHover: (iso3: string | null) => void;
+  compared: string[]; onCompare: (codes: string[]) => void;
 }) {
   const { search } = useLocation();
   const [works, setWorks] = useState(canDraw3D);
@@ -67,6 +70,8 @@ export default function AsiaMap({ core, rows, by, year, flat, onFlat, picked, on
   const colour = (row: MapRow) => (by ? row.pillars[by] : row.overall);
   const find = (iso3: string | null) => rows.find((r) => r.iso3 === iso3);
   const [near, chosen] = [find(hovered), find(picked)];
+  const story = useLoaded(async () => (picked ? loadCountry(picked) : null), picked ?? "");
+  const added = chosen ? compared.includes(chosen.iso3) : false;
   const follow = (event: PointerEvent) => {
     const { left, top } = box.current!.getBoundingClientRect();
     box.current!.style.setProperty("--x", `${event.clientX - left}px`);
@@ -112,24 +117,35 @@ export default function AsiaMap({ core, rows, by, year, flat, onFlat, picked, on
       )}
 
       <div className="card">
-        <CountrySelect core={core} value={picked ?? ""} label="Find a country" onChange={(v) => onPick(v || null)} />
+        <div className="find">
+          <CountrySelect core={core} value={picked ?? ""} label="Find a country" onChange={(v) => onPick(v || null)} />
+          {chosen && <button type="button" className="round" aria-label="Close" title="Close" onClick={() => onPick(null)}><Icon name="x" /></button>}
+        </div>
         <div role="status">
           {chosen ? (
             <>
               <p className="card-title"><i style={{ background: colourOf(chosen.overall) }} /><strong>{chosen.name}</strong></p>
               <p>{chosen.overall === null ? "Not enough data" : <><b>{show(chosen.overall)}</b> out of 100, rank {chosen.rank}</>}</p>
-              <ul className="mini">
-                {PILLARS.map((p) => (
-                  <li key={p}><PillarIcon pillar={p} /><span className="unseen">{PILLAR_LABELS[p]}</span><Bar score={chosen.pillars[p]} /><span>{chosen.pillars[p] === null ? "–" : Math.round(chosen.pillars[p])}</span></li>
-                ))}
-              </ul>
             </>
           ) : <p className="hint">Tap any raised country, or choose one here.</p>}
         </div>
         {chosen && (
+          <div className="story" tabIndex={0} role="region" aria-label={`About ${chosen.name}`} key={chosen.iso3}>
+            {story.data ? <Story country={story.data} money={<MoneyLines core={core} iso3={chosen.iso3} />} /> : <p className="hint">{story.error ?? (story.data === null ? "No story yet." : "Loading…")}</p>}
+            <h3><Icon name="layers" size={18} /> Five topics</h3>
+            <ul className="mini">
+              {PILLARS.map((p) => (
+                <li key={p}><PillarIcon pillar={p} /><span>{PILLAR_LABELS[p]}</span><Bar score={chosen.pillars[p]} /><span>{chosen.pillars[p] === null ? "–" : Math.round(chosen.pillars[p])}</span></li>
+              ))}
+            </ul>
+          </div>
+        )}
+        {chosen && (
           <div className="actions">
-            <Link className="button main" to={{ pathname: `/country/${chosen.iso3}`, search }}>Open country page <Icon name="arrow-right" /></Link>
-            <button type="button" className="round" aria-label="Close" title="Close" onClick={() => onPick(null)}><Icon name="x" /></button>
+            <Link className="button main" to={{ pathname: `/country/${chosen.iso3}`, search }}>Open country page</Link>
+            <button type="button" aria-pressed={added} disabled={!added && compared.length >= 4} onClick={() => onCompare(added ? compared.filter((c) => c !== chosen.iso3) : [...compared, chosen.iso3])}>
+              <Icon name={added ? "minus" : "plus"} /> {added ? "In compare" : compared.length >= 4 ? "Compare is full" : "Add to compare"}
+            </button>
           </div>
         )}
       </div>

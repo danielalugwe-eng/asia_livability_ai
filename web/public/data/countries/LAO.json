@@ -1,0 +1,89 @@
+{
+  "iso3": "LAO",
+  "name": "Lao PDR",
+  "analysis_date": "2026-12-29",
+  "facts": {
+    "capital": {
+      "value": "Vientiane",
+      "status": "draft",
+      "source_url": "https://www.wikidata.org/wiki/Q819",
+      "checked": "2026-12-29",
+      "next_check": "2027-12-29"
+    },
+    "languages": {
+      "value": [
+        "Lao"
+      ],
+      "status": "draft",
+      "source_url": "https://www.wikidata.org/wiki/Q819",
+      "checked": "2026-12-29",
+      "next_check": "2027-12-29"
+    }
+  },
+  "history": {
+    "text": "The kingdom of Lan Xang lasted from the 14th to the 18th century and was a centre of overland trade. In 1707 it split into three kingdoms. France united them in 1893 as part of French Indochina, and Laos became fully independent in 1953. After a civil war from 1959 to 1975, the Lao People's Revolutionary Party founded the Lao People's Democratic Republic.",
+    "status": "draft",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Laos"
+    ],
+    "checked": "2026-12-29",
+    "next_check": "2027-01-29"
+  },
+  "analysis": {
+    "summary": "",
+    "strengths": [],
+    "weaknesses": [],
+    "what_changed": [],
+    "uncertain": [],
+    "status": "draft",
+    "sources": []
+  },
+  "fun_facts": [],
+  "places": [
+    {
+      "name": "Pha That Luang",
+      "description": "A gold-covered Buddhist stupa in the capital, Vientiane.",
+      "source_url": "https://en.wikipedia.org/wiki/Pha_That_Luang",
+      "checked": "2026-12-29",
+      "status": "draft",
+      "fee": null,
+      "season": null,
+      "photo": {
+        "file": "pha-that-luang.webp",
+        "author": "Coalfruit1012",
+        "licence": "CC0",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Pha_That_Luang,_July_2023.jpg"
+      }
+    },
+    {
+      "name": "Luang Prabang",
+      "description": "A historic town in the north. Its name comes from a royal image of the Buddha.",
+      "source_url": "https://en.wikipedia.org/wiki/Luang_Prabang",
+      "checked": "2026-12-29",
+      "status": "draft",
+      "fee": null,
+      "season": null,
+      "photo": {
+        "file": "luang-prabang.webp",
+        "author": "松岡明芳",
+        "licence": "CC BY-SA 3.0",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Phou_si_Luang_Prabang_Laos_%E3%83%97%E3%83%BC%E3%82%B7%E3%83%BC%E3%81%AE%E4%B8%98_%E3%83%A9%E3%82%AA%E3%82%B9%E3%83%BB%E3%83%AB%E3%82%A2%E3%83%B3%E3%83%97%E3%83%A9%E3%83%90%E3%83%BC%E3%83%B3_DSCF6777.jpg"
+      }
+    },
+    {
+      "name": "Kuang Si Falls",
+      "description": "A waterfall with many levels, about 29 kilometres south of Luang Prabang.",
+      "source_url": "https://en.wikipedia.org/wiki/Kuang_Si_Falls",
+      "checked": "2026-12-29",
+      "status": "draft",
+      "fee": null,
+      "season": null,
+      "photo": {
+        "file": "kuang-si-falls.webp",
+        "author": "Balon Greyjoy",
+        "licence": "Public domain",
+        "source_url": "https://commons.wikimedia.org/wiki/File:20191212_Kuang_Si_Falls_cascading_falls-15.jpg"
+      }
+    }
+  ]
+}

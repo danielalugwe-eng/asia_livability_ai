@@ -1,9 +1,36 @@
-import { useId } from "react";
+import { useId, type ReactNode } from "react";
 import { Bar, CountrySelect, Legend, Panel, PillarIcon, Source, YearSelect } from "../components";
 import type { Core } from "../lib/data";
 import { PILLARS, PILLAR_LABELS, overallScore, type Pillar } from "../lib/score";
+import { basket, dearest, moneyOf, oneDollar, rateLabel } from "../lib/money";
 import { SmallGlobe } from "../Stage";
 import { SCORE_SOURCE, nameOf, scoreLabel, show, useChoices } from "../lib/view";
+
+function Costs({ core, codes }: { core: Core; codes: string[] }) {
+  const sides = codes.map((iso3) => ({ iso3, name: nameOf(core, iso3), row: moneyOf(core, iso3) }));
+  const sentence = dearest(sides);
+  const none = "Not available";
+  const year = (figure: { year: number }) => <small>{figure.year}</small>;
+  const lines: [string, (s: (typeof sides)[number]) => ReactNode][] = [
+    ["Currency", ({ row }) => row?.currency ?? none],
+    ["1 US dollar buys", ({ row }) => (row ? oneDollar(row) : none)],
+    ["What costs $100 in the US costs", ({ row }) => (row?.prices ? <>{basket(row)} {year(row.prices)}</> : none)],
+    ["Prices in one year", ({ row }) => (row?.inflation ? <>{row.inflation.value > 0 && "+"}{row.inflation.value}% {year(row.inflation)}</> : none)],
+    ["Cheapest healthy food for a day", ({ row }) => (row?.food ? <>${row.food.value.toFixed(2)} {year(row.food)}</> : none)],
+  ];
+  return (
+    <Panel icon="coins" title="Money and cost of living" className="wide">
+      {sentence && <p className="lead">{sentence}</p>}
+      <div className="scroll" tabIndex={0} role="region" aria-label="Cost of living table">
+        <table>
+          <thead><tr><th>Measure</th>{sides.map((s) => <th key={s.iso3}>{s.name}</th>)}</tr></thead>
+          <tbody>{lines.map(([text, cell]) => <tr key={text}><th scope="row">{text}</th>{sides.map((s) => <td key={s.iso3}>{cell(s)}</td>)}</tr>)}</tbody>
+        </table>
+      </div>
+      <Source source="World Bank and currency-api" year={`rates of ${core.money!.rates_date}`} label={rateLabel(core.money!.rates_date)} />
+    </Panel>
+  );
+}
 
 export default function Compare({ core }: { core: Core }) {
   const { params, set, weights, years, year, chosen } = useChoices(core);
@@ -12,9 +39,10 @@ export default function Compare({ core }: { core: Core }) {
   const latest = core.manifest.latest_year;
   const selected = year("y", latest);
   const earlier = year("y0", years[0]);
+  const size = [2, 3, 4].find((n) => String(n) === params.get("n")) ?? Math.min(4, Math.max(2, chosen.length));
   const columns = then
     ? (chosen[0] ? [earlier, selected].map((y) => ({ iso3: chosen[0], year: y })) : [])
-    : chosen.slice(0, 4).map((iso3) => ({ iso3, year: selected }));
+    : chosen.slice(0, size).map((iso3) => ({ iso3, year: selected }));
   const rows = columns.map((c) => {
     const row = core.scores.find((r) => r.iso3 === c.iso3 && r.year === c.year);
     return { ...c, pillars: row?.pillars, overall: row ? overallScore(row.pillars, weights) : null };
@@ -33,8 +61,16 @@ export default function Compare({ core }: { core: Core }) {
         <legend>What to compare</legend>
         <label className="pill"><input type="radio" name={id} checked={!then} onChange={() => set({ mode: null })} /> Countries in the same year</label>
         <label className="pill"><input type="radio" name={id} checked={then} onChange={() => set({ mode: "then" })} /> One country, then and now</label>
-        {Array.from({ length: then ? 1 : Math.min(4, chosen.length + 1) }, (_, i) => (
-          <CountrySelect key={i} core={core} value={chosen[i] ?? ""} label={`Country ${i + 1}`} onChange={(v) => pick(i, v)} />
+        {!then && (
+          <div className="sizes" role="radiogroup" aria-label="How many countries?">
+            <span aria-hidden="true">How many?</span>
+            {[2, 3, 4].map((n) => (
+              <label key={n} className="pill"><input type="radio" name={`${id}n`} checked={size === n} onChange={() => set({ n: String(n), c: chosen.slice(0, n).join(",") || null })} /> {n} countries</label>
+            ))}
+          </div>
+        )}
+        {Array.from({ length: then ? 1 : size }, (_, i) => (
+          <CountrySelect key={i} core={core} value={chosen[i] ?? ""} label={`Country ${i + 1}`} without={then ? [] : chosen} disabled={!then && i > chosen.length} onChange={(v) => pick(i, v)} />
         ))}
         {then && <YearSelect years={years} value={earlier} label="Then" onChange={(y) => set({ y0: String(y) })} />}
         <YearSelect years={years} value={selected} label={then ? "Now" : "Year"} onChange={(y) => set({ y: String(y) })} />
@@ -56,6 +92,7 @@ export default function Compare({ core }: { core: Core }) {
             <Legend of="Scores" />
           </Panel>
           <SmallGlobe core={core} year={selected} weights={weights} codes={rows.map((r) => r.iso3)} label={`Globe showing ${[...new Set(rows.map((r) => nameOf(core, r.iso3)))].join(", ")}`} />
+          {!then && core.money && <Costs core={core} codes={rows.map((r) => r.iso3)} />}
           <Panel icon="layers" title="Exact numbers" className="wide">
           <div className="scroll" tabIndex={0} role="region" aria-label="Comparison table">
             <table>

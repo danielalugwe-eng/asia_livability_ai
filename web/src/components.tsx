@@ -20,16 +20,16 @@ export function Source({ source, year, label }: { source: string; year: number |
   );
 }
 
-export function CountrySelect({ core, value, label, onChange }: {
-  core: Core; value: string; label: string; onChange: (iso3: string) => void;
+export function CountrySelect({ core, value, label, onChange, without = [], disabled }: {
+  core: Core; value: string; label: string; onChange: (iso3: string) => void; without?: string[]; disabled?: boolean;
 }) {
-  const codes = [...new Set(core.scores.map((r) => r.iso3))].sort((a, b) =>
+  const codes = [...new Set(core.scores.map((r) => r.iso3))].filter((c) => c === value || !without.includes(c)).sort((a, b) =>
     nameOf(core, a).localeCompare(nameOf(core, b)),
   );
   return (
     <label className="field">
       <span>{label}</span>
-      <select value={value} onChange={(e) => onChange(e.target.value)}>
+      <select value={value} disabled={disabled} onChange={(e) => onChange(e.target.value)}>
         <option value="">Choose a country</option>
         {codes.map((c) => (
           <option key={c} value={c}>{nameOf(core, c)}</option>

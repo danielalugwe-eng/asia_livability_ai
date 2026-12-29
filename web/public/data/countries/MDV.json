@@ -1,0 +1,89 @@
+{
+  "iso3": "MDV",
+  "name": "Maldives",
+  "analysis_date": "2026-12-29",
+  "facts": {
+    "capital": {
+      "value": "Malé",
+      "status": "draft",
+      "source_url": "https://www.wikidata.org/wiki/Q826",
+      "checked": "2026-12-29",
+      "next_check": "2027-12-29"
+    },
+    "languages": {
+      "value": [
+        "Dhivehi (Maldivian)"
+      ],
+      "status": "draft",
+      "source_url": "https://www.wikidata.org/wiki/Q826",
+      "checked": "2026-12-29",
+      "next_check": "2027-12-29"
+    }
+  },
+  "history": {
+    "text": "People have lived in the Maldives for over 2,500 years. Arab and Persian traders helped bring Islam to the islands in the 12th century, and the country became a sultanate. It was a British protectorate from 1887 and became independent in 1965. A republic with an elected parliament was set up in 1968.",
+    "status": "draft",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Maldives"
+    ],
+    "checked": "2026-12-29",
+    "next_check": "2027-01-29"
+  },
+  "analysis": {
+    "summary": "",
+    "strengths": [],
+    "weaknesses": [],
+    "what_changed": [],
+    "uncertain": [],
+    "status": "draft",
+    "sources": []
+  },
+  "fun_facts": [],
+  "places": [
+    {
+      "name": "Baa Atoll",
+      "description": "Rings of coral reef with small islands, in the west of the Maldives.",
+      "source_url": "https://en.wikipedia.org/wiki/Baa_Atoll",
+      "checked": "2026-12-29",
+      "status": "draft",
+      "fee": null,
+      "season": null,
+      "photo": {
+        "file": "baa-atoll.webp",
+        "author": "Frédéric Ducarme",
+        "licence": "CC BY-SA 4.0",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Baa_atoll_islands.JPG"
+      }
+    },
+    {
+      "name": "Malé Friday Mosque",
+      "description": "The oldest mosque in Malé, completed in 1658.",
+      "source_url": "https://en.wikipedia.org/wiki/Mal%C3%A9_Friday_Mosque",
+      "checked": "2026-12-29",
+      "status": "draft",
+      "fee": null,
+      "season": null,
+      "photo": {
+        "file": "male-friday-mosque.webp",
+        "author": "Zairon",
+        "licence": "CC BY-SA 4.0",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Male'_Hukuru_Miskiy_1.jpg"
+      }
+    },
+    {
+      "name": "Malé",
+      "description": "The capital, a crowded island city where the royal dynasties once ruled. It was called the King's Island.",
+      "source_url": "https://en.wikipedia.org/wiki/Mal%C3%A9",
+      "checked": "2026-12-29",
+      "status": "draft",
+      "fee": null,
+      "season": null,
+      "photo": {
+        "file": "male.webp",
+        "author": "Shahee Ilyas",
+        "licence": "CC BY-SA 3.0",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Mal%C3%A9.jpg"
+      }
+    }
+  ]
+}

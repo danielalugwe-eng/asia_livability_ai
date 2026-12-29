@@ -1,0 +1,90 @@
+{
+  "iso3": "KAZ",
+  "name": "Kazakhstan",
+  "analysis_date": "2026-12-29",
+  "facts": {
+    "capital": {
+      "value": "Astana",
+      "status": "draft",
+      "source_url": "https://www.wikidata.org/wiki/Q232",
+      "checked": "2026-12-29",
+      "next_check": "2027-12-29"
+    },
+    "languages": {
+      "value": [
+        "Kazakh",
+        "Russian"
+      ],
+      "status": "draft",
+      "source_url": "https://www.wikidata.org/wiki/Q232",
+      "checked": "2026-12-29",
+      "next_check": "2027-12-29"
+    }
+  },
+  "history": {
+    "text": "Turkic nomads spread across this region from the 6th century, and the Mongol Empire took it in the 13th century. The Kazakh Khanate was founded in the 15th century. The Russian Empire controlled all of the country by the middle of the 19th century, and it later became part of the Soviet Union. In 1991 Kazakhstan was the last Soviet republic to declare independence. The capital moved from Almaty to Astana in 1997.",
+    "status": "draft",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Kazakhstan"
+    ],
+    "checked": "2026-12-29",
+    "next_check": "2027-01-29"
+  },
+  "analysis": {
+    "summary": "",
+    "strengths": [],
+    "weaknesses": [],
+    "what_changed": [],
+    "uncertain": [],
+    "status": "draft",
+    "sources": []
+  },
+  "fun_facts": [],
+  "places": [
+    {
+      "name": "Mausoleum of Khoja Ahmed Yasawi",
+      "description": "A large tomb in the city of Turkestan, ordered by the ruler Timur in 1389.",
+      "source_url": "https://en.wikipedia.org/wiki/Mausoleum_of_Khoja_Ahmed_Yasawi",
+      "checked": "2026-12-29",
+      "status": "draft",
+      "fee": null,
+      "season": null,
+      "photo": {
+        "file": "mausoleum-of-khoja-ahmed-yasawi.webp",
+        "author": "Petar Milošević",
+        "licence": "CC BY-SA 3.0",
+        "source_url": "https://commons.wikimedia.org/wiki/File:%D0%9C%D0%B0%D1%83%D0%B7%D0%BE%D0%BB%D0%B5%D1%98_%D0%A5%D0%BE%D0%B4%D0%B6%D0%B5_%D0%90%D1%85%D0%BC%D0%B5%D0%B4%D0%B0_%D0%88%D0%B0%D1%81%D0%B0%D0%B2%D0%B8%D1%98%D0%B0_(%D0%B3%D1%80%D0%B0%D0%B4_%D0%A2%D1%83%D1%80%D0%BA%D0%B5%D1%81%D1%82%D0%B0%D0%BD,_%D0%9A%D0%B0%D0%B7%D0%B0%D1%85%D1%81%D1%82%D0%B0%D0%BD).jpg"
+      }
+    },
+    {
+      "name": "Charyn Canyon",
+      "description": "A canyon of red rock on the Charyn River, about 200 kilometres east of Almaty.",
+      "source_url": "https://en.wikipedia.org/wiki/Charyn_Canyon",
+      "checked": "2026-12-29",
+      "status": "draft",
+      "fee": null,
+      "season": null,
+      "photo": {
+        "file": "charyn-canyon.webp",
+        "author": "Bgag",
+        "licence": "CC0",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Charyn_Canyon,_Kazakhstan_03.jpg"
+      }
+    },
+    {
+      "name": "Ascension Cathedral, Almaty",
+      "description": "A colourful Russian Orthodox cathedral in Almaty.",
+      "source_url": "https://en.wikipedia.org/wiki/Ascension_Cathedral,_Almaty",
+      "checked": "2026-12-29",
+      "status": "draft",
+      "fee": null,
+      "season": null,
+      "photo": {
+        "file": "ascension-cathedral-almaty.webp",
+        "author": "Petar Milošević",
+        "licence": "CC BY-SA 4.0",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Zenkov_cathedral.jpg"
+      }
+    }
+  ]
+}

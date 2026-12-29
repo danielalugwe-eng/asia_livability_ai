@@ -1,0 +1,89 @@
+{
+  "iso3": "MNG",
+  "name": "Mongolia",
+  "analysis_date": "2026-12-29",
+  "facts": {
+    "capital": {
+      "value": "Ulaanbaatar",
+      "status": "draft",
+      "source_url": "https://www.wikidata.org/wiki/Q711",
+      "checked": "2026-12-29",
+      "next_check": "2027-12-29"
+    },
+    "languages": {
+      "value": [
+        "Mongolian"
+      ],
+      "status": "draft",
+      "source_url": "https://www.wikidata.org/wiki/Q711",
+      "checked": "2026-12-29",
+      "next_check": "2027-12-29"
+    }
+  },
+  "history": {
+    "text": "Nomadic empires ruled this land for centuries. In 1206 Genghis Khan founded the Mongol Empire, which became the largest connected land empire in history. The Qing dynasty of China absorbed Mongolia in the 17th century, and Mongolia declared independence in 1911. It became a socialist state in 1924 and changed peacefully to a democracy in 1990.",
+    "status": "draft",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Mongolia"
+    ],
+    "checked": "2026-12-29",
+    "next_check": "2027-01-29"
+  },
+  "analysis": {
+    "summary": "",
+    "strengths": [],
+    "weaknesses": [],
+    "what_changed": [],
+    "uncertain": [],
+    "status": "draft",
+    "sources": []
+  },
+  "fun_facts": [],
+  "places": [
+    {
+      "name": "Genghis Khan Equestrian Statue",
+      "description": "A 40-metre steel statue of Genghis Khan on horseback, beside the Tuul River. It is the tallest statue of a rider in the world.",
+      "source_url": "https://en.wikipedia.org/wiki/Genghis_Khan_Equestrian_Statue",
+      "checked": "2026-12-29",
+      "status": "draft",
+      "fee": null,
+      "season": null,
+      "photo": {
+        "file": "genghis-khan-equestrian-statue.webp",
+        "author": "Vaiz Ha",
+        "licence": "CC BY 2.0",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Genghis_Khan_Equestrian_Statue,_photo_by_Vaiz_Ha.jpg"
+      }
+    },
+    {
+      "name": "Gandantegchinlen Monastery",
+      "description": "A Buddhist monastery in Ulaanbaatar, founded in 1809. It was closed in 1939 during persecutions, and is open again today.",
+      "source_url": "https://en.wikipedia.org/wiki/Gandantegchinlen_Monastery",
+      "checked": "2026-12-29",
+      "status": "draft",
+      "fee": null,
+      "season": null,
+      "photo": {
+        "file": "gandantegchinlen-monastery.webp",
+        "author": "Chongkian",
+        "licence": "CC BY-SA 4.0",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Gandantegchinlen_Monastery_(2024).jpg"
+      }
+    },
+    {
+      "name": "Erdene Zuu Monastery",
+      "description": "Probably the oldest surviving Buddhist monastery in Mongolia. It was built in 1585 in Kharkhorin.",
+      "source_url": "https://en.wikipedia.org/wiki/Erdene_Zuu_Monastery",
+      "checked": "2026-12-29",
+      "status": "draft",
+      "fee": null,
+      "season": null,
+      "photo": {
+        "file": "erdene-zuu-monastery.webp",
+        "author": "Marcin Konsek",
+        "licence": "CC BY-SA 4.0",
+        "source_url": "https://commons.wikimedia.org/wiki/File:%C5%9Awi%C4%85tynia_Zachodnia_w_klasztorze_Erdene_Dzuu_01.jpg"
+      }
+    }
+  ]
+}

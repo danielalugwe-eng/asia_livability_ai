@@ -1,0 +1,89 @@
+{
+  "iso3": "PRK",
+  "name": "Korea, Dem. People's Rep.",
+  "analysis_date": "2026-12-29",
+  "facts": {
+    "capital": {
+      "value": "Pyongyang",
+      "status": "draft",
+      "source_url": "https://www.wikidata.org/wiki/Q423",
+      "checked": "2026-12-29",
+      "next_check": "2027-12-29"
+    },
+    "languages": {
+      "value": [
+        "Korean"
+      ],
+      "status": "draft",
+      "source_url": "https://www.wikidata.org/wiki/Q423",
+      "checked": "2026-12-29",
+      "next_check": "2027-12-29"
+    }
+  },
+  "history": {
+    "text": "Japan annexed Korea in 1910 and ruled it until 1945. Korea was then divided along the 38th parallel, with Soviet forces in the north and United States forces in the south. The Democratic People's Republic of Korea was founded in the north in 1948. Its invasion of the south in 1950 began the Korean War, which stopped with an armistice in 1953. The end of the Soviet Union in 1991 brought a sharp economic decline.",
+    "status": "draft",
+    "sources": [
+      "https://en.wikipedia.org/wiki/North_Korea"
+    ],
+    "checked": "2026-12-29",
+    "next_check": "2027-01-29"
+  },
+  "analysis": {
+    "summary": "",
+    "strengths": [],
+    "weaknesses": [],
+    "what_changed": [],
+    "uncertain": [],
+    "status": "draft",
+    "sources": []
+  },
+  "fun_facts": [],
+  "places": [
+    {
+      "name": "Paektu Mountain",
+      "description": "An active volcano on the border with China. At 2,744 metres it is the highest mountain in North Korea.",
+      "source_url": "https://en.wikipedia.org/wiki/Paektu_Mountain",
+      "checked": "2026-12-29",
+      "status": "draft",
+      "fee": null,
+      "season": null,
+      "photo": {
+        "file": "paektu-mountain.webp",
+        "author": "Laika ac from USA",
+        "licence": "CC BY-SA 2.0",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Laika_ac_Mt._Paekdu_(7998657081).jpg"
+      }
+    },
+    {
+      "name": "Arch of Triumph, Pyongyang",
+      "description": "A large memorial arch in Pyongyang. It was built to remember Korean resistance to Japan from 1925 to 1945.",
+      "source_url": "https://en.wikipedia.org/wiki/Arch_of_Triumph_(Pyongyang)",
+      "checked": "2026-12-29",
+      "status": "draft",
+      "fee": null,
+      "season": null,
+      "photo": {
+        "file": "arch-of-triumph-pyongyang.webp",
+        "author": "Martin Cígler",
+        "licence": "CC BY-SA 3.0",
+        "source_url": "https://commons.wikimedia.org/wiki/File:V%C3%ADt%C4%9Bzn%C3%BD_oblouk_-_panoramio_(1).jpg"
+      }
+    },
+    {
+      "name": "Mount Kumgang",
+      "description": "A group of mountains on the east coast, up to 1,638 metres high. The name means \"Diamond Mountain\".",
+      "source_url": "https://en.wikipedia.org/wiki/Mount_Kumgang",
+      "checked": "2026-12-29",
+      "status": "draft",
+      "fee": null,
+      "season": null,
+      "photo": {
+        "file": "mount-kumgang.webp",
+        "author": "Clay Gilliland",
+        "licence": "CC BY-SA 2.0",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Kumgangsan_National_Park_(14720065038).jpg"
+      }
+    }
+  ]
+}

@@ -1,0 +1,89 @@
+{
+  "iso3": "VNM",
+  "name": "Viet Nam",
+  "analysis_date": "2026-12-29",
+  "facts": {
+    "capital": {
+      "value": "Hanoi",
+      "status": "draft",
+      "source_url": "https://www.wikidata.org/wiki/Q881",
+      "checked": "2026-12-29",
+      "next_check": "2027-12-29"
+    },
+    "languages": {
+      "value": [
+        "Vietnamese"
+      ],
+      "status": "draft",
+      "source_url": "https://www.wikidata.org/wiki/Q881",
+      "checked": "2026-12-29",
+      "next_check": "2027-12-29"
+    }
+  },
+  "history": {
+    "text": "China ruled northern and central Vietnam from 111 BC until 939. Vietnamese dynasties then ruled and spread south to the Mekong Delta. France took control in the 1880s. Vietnam declared independence in 1945, and France was defeated in 1954. The Vietnam War between the north and the south ended in 1975, and the country was reunited in 1976. Economic reforms began in 1986.",
+    "status": "draft",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Vietnam"
+    ],
+    "checked": "2026-12-29",
+    "next_check": "2027-01-29"
+  },
+  "analysis": {
+    "summary": "",
+    "strengths": [],
+    "weaknesses": [],
+    "what_changed": [],
+    "uncertain": [],
+    "status": "draft",
+    "sources": []
+  },
+  "fun_facts": [],
+  "places": [
+    {
+      "name": "Hạ Long Bay",
+      "description": "A bay in the northeast with thousands of limestone rocks and small islands. Its name means \"descending dragon\".",
+      "source_url": "https://en.wikipedia.org/wiki/H%E1%BA%A1_Long_Bay",
+      "checked": "2026-12-29",
+      "status": "draft",
+      "fee": null,
+      "season": null,
+      "photo": {
+        "file": "ha-long-bay.webp",
+        "author": "Taewangkorea",
+        "licence": "CC BY-SA 4.0",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Ha_Long_Bay_in_2019.jpg"
+      }
+    },
+    {
+      "name": "Japanese Bridge",
+      "description": "A covered footbridge with a temple on it, in the town of Hội An. Japanese merchants began it in the late 16th century.",
+      "source_url": "https://en.wikipedia.org/wiki/Japanese_Bridge",
+      "checked": "2026-12-29",
+      "status": "draft",
+      "fee": null,
+      "season": null,
+      "photo": {
+        "file": "japanese-bridge.webp",
+        "author": "Chainwit.",
+        "licence": "CC BY 4.0",
+        "source_url": "https://commons.wikimedia.org/wiki/File:2024_H%E1%BB%99i_An_-_Japanese_Covered_Bridge_(Ch%C3%B9a_C%E1%BA%A7u)_after_renovation_-_img_11.jpg"
+      }
+    },
+    {
+      "name": "Imperial City of Huế",
+      "description": "The walled royal enclosure in Huế, the former imperial capital.",
+      "source_url": "https://en.wikipedia.org/wiki/Imperial_City_of_Hu%E1%BA%BF",
+      "checked": "2026-12-29",
+      "status": "draft",
+      "fee": null,
+      "season": null,
+      "photo": {
+        "file": "imperial-city-of-hue.webp",
+        "author": "Chainwit.",
+        "licence": "CC BY 4.0",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Hu%E1%BA%BF_(2024)_-_Meridian_Gate_-_Ng%E1%BB%8D_M%C3%B4n_(Ho%C3%A0ng_th%C3%A0nh_Hu%E1%BA%BF)_-_img_02.jpg"
+      }
+    }
+  ]
+}

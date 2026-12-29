@@ -1,4 +1,4 @@
-"""python -m livability refresh [--country SYR] | approve SYR   (with PYTHONPATH=src)"""
+"""python -m livability refresh [--country SYR] | money | approve SYR   (with PYTHONPATH=src)"""
 
 from __future__ import annotations
 
@@ -12,6 +12,7 @@ import yaml
 from jsonschema import Draft202012Validator, FormatChecker
 
 from livability import build, forecast, sources
+from livability import money as prices
 
 ROOT = Path(__file__).resolve().parents[2]
 OUT = ROOT / "web" / "public" / "data"
@@ -111,6 +112,7 @@ def refresh(out: Path, cache: Path, only: str | None) -> None:
         "forecasts/forecasts.json": ("forecasts", forecasts),
         "quality.json": ("quality", quality),
         "manifest.json": ("manifest", manifest),
+        "money.json": ("money", prices.collect(cache)),
     }
     for name, data in files.values():  # check everything before replacing anything
         validate(name, data)
@@ -121,6 +123,18 @@ def refresh(out: Path, cache: Path, only: str | None) -> None:
     print(f"Left out {len(omitted)} old series, {len(rejected)} zeros; {len(jumps)} sudden jumps")
     print(f"Headline year {latest}: {ranked} of {len(countries)} countries")
     print("Forecast test:", json.dumps(report))
+
+
+def money(out: Path, cache: Path) -> None:
+    """Exchange rates and the cost of living. Quick, so it can run far more often than refresh."""
+    data = prices.collect(cache)
+    validate("money", data)
+    write_json(out / "money.json", data)
+    known = {
+        key: sum(row[key] is not None for row in data["countries"])
+        for key in ("rate", "prices", "inflation", "food")
+    }
+    print(f"Rates of {data['rates_date']}. Countries with a figure: {json.dumps(known)}")
 
 
 def approve(out: Path, iso3: str) -> None:
@@ -145,15 +159,18 @@ def main(argv: list[str] | None = None) -> int:
     commands = parser.add_subparsers(dest="command", required=True)
     run = commands.add_parser("refresh")
     run.add_argument("--country")
+    cost = commands.add_parser("money")
     ok = commands.add_parser("approve")
     ok.add_argument("country")
-    for command in (run, ok):
+    for command in (run, cost, ok):
         command.add_argument("--out", type=Path, default=OUT)
         command.add_argument("--cache", type=Path, default=CACHE)
     args = parser.parse_args(argv)
     try:
         if args.command == "refresh":
             refresh(args.out, args.cache, args.country)
+        elif args.command == "money":
+            money(args.out, args.cache)
         else:
             approve(args.out, args.country)
     except (sources.SourceError, ValueError) as exc:

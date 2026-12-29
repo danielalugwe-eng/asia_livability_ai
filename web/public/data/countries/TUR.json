@@ -1,0 +1,89 @@
+{
+  "iso3": "TUR",
+  "name": "Turkiye",
+  "analysis_date": "2026-12-29",
+  "facts": {
+    "capital": {
+      "value": "Ankara",
+      "status": "draft",
+      "source_url": "https://www.wikidata.org/wiki/Q43",
+      "checked": "2026-12-29",
+      "next_check": "2027-12-29"
+    },
+    "languages": {
+      "value": [
+        "Turkish"
+      ],
+      "status": "draft",
+      "source_url": "https://www.wikidata.org/wiki/Q43",
+      "checked": "2026-12-29",
+      "next_check": "2027-12-29"
+    }
+  },
+  "history": {
+    "text": "Turkish peoples moved into Anatolia from the 11th century. The Ottomans took Constantinople, now Istanbul, in 1453, and their empire became a world power. It entered the First World War in 1914, a time when its government committed genocide against Armenians, Greeks and Assyrians. After the Turkish War of Independence, the Republic was founded on 29 October 1923. Mustafa Kemal Atatürk was its first president.",
+    "status": "draft",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Turkey"
+    ],
+    "checked": "2026-12-29",
+    "next_check": "2027-01-29"
+  },
+  "analysis": {
+    "summary": "",
+    "strengths": [],
+    "weaknesses": [],
+    "what_changed": [],
+    "uncertain": [],
+    "status": "draft",
+    "sources": []
+  },
+  "fun_facts": [],
+  "places": [
+    {
+      "name": "Hagia Sophia",
+      "description": "A great domed building in Istanbul, completed in AD 537. It has been a church, a mosque, a museum and, since 2020, a mosque again.",
+      "source_url": "https://en.wikipedia.org/wiki/Hagia_Sophia",
+      "checked": "2026-12-29",
+      "status": "draft",
+      "fee": null,
+      "season": null,
+      "photo": {
+        "file": "hagia-sophia.webp",
+        "author": "Adli Wahid",
+        "licence": "CC BY-SA 3.0",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Hagia_Sophia_(228968325).jpeg"
+      }
+    },
+    {
+      "name": "Cappadocia",
+      "description": "A region in Central Anatolia known for tall rock shapes called fairy chimneys.",
+      "source_url": "https://en.wikipedia.org/wiki/Cappadocia",
+      "checked": "2026-12-29",
+      "status": "draft",
+      "fee": null,
+      "season": null,
+      "photo": {
+        "file": "cappadocia.webp",
+        "author": "Arian Zwegers from Brussels, Belgium",
+        "licence": "CC BY 2.0",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Cappadocia_balloon_trip,_Ortahisar_Castle_(11893715185).jpg"
+      }
+    },
+    {
+      "name": "Ephesus",
+      "description": "The ruins of an ancient Greek and Roman city, with the Library of Celsus.",
+      "source_url": "https://en.wikipedia.org/wiki/Ephesus",
+      "checked": "2026-12-29",
+      "status": "draft",
+      "fee": null,
+      "season": null,
+      "photo": {
+        "file": "ephesus.webp",
+        "author": "Benh LIEU SONG",
+        "licence": "CC BY-SA 3.0",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Ephesus_Celsus_Library_Fa%C3%A7ade.jpg"
+      }
+    }
+  ]
+}

@@ -61,6 +61,21 @@ SOURCES = [
         "url": "https://hdr.undp.org/copyright-and-terms-use",
         "licence": "CC BY 3.0 IGO",
     },
+    {
+        "name": "currency-api exchange rates",
+        "url": "https://github.com/fawazahmed0/exchange-api",
+        "licence": "CC0 1.0",
+    },
+    {
+        "name": "Wikidata: capitals, languages and currencies",
+        "url": "https://www.wikidata.org/wiki/Wikidata:Licensing",
+        "licence": "CC0 1.0",
+    },
+    {
+        "name": "Wikimedia Commons photos",
+        "url": "https://commons.wikimedia.org/wiki/Commons:Licensing",
+        "licence": "the author and licence stand beside each photo; photos were made smaller",
+    },
 ]
 
 

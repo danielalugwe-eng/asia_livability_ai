@@ -41,6 +41,15 @@ export default function Method({ core }: { core: Core }) {
         <ul>{core.quality.jumps.map((j) => <li key={j.iso3 + j.indicator + j.year}>{nameOf(core, j.iso3)}, {j.name.toLowerCase()}, {j.year}: {j.before.toLocaleString("en")} to {j.after.toLocaleString("en")}</li>)}</ul>
       </details>
       </Panel>
+      <Panel icon="coins" title="Money and cost of living" className="wide">
+        <ul>
+          <li>These figures stand beside the score. They never change it.</li>
+          <li>“What costs $100 in the US” is the World Bank price level of what households buy. It is an average for the whole country and fits broad comparisons, not exact ones.</li>
+          <li>The food figure is the World Bank’s cost of the cheapest healthy diet, changed to US dollars with the average rate of the same year.</li>
+          <li>Exchange rates come from an open daily feed. The site keeps the rate of the day shown, not a live one. A rate far from the World Bank’s yearly average is stopped or carries a warning.</li>
+          <li>Where no single rate can be trusted, the site shows none.</li>
+        </ul>
+      </Panel>
       <Panel icon="landmark" title="Sources and licences">
       <ul>{manifest.sources.map((s) => <li key={s.name}><a href={s.url}>{s.name}</a>: {s.licence}</li>)}</ul>
       <p>Data built on {manifest.build_date}. Scoring limits version {manifest.goalpost_version}.</p>

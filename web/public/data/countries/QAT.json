@@ -1,0 +1,89 @@
+{
+  "iso3": "QAT",
+  "name": "Qatar",
+  "analysis_date": "2026-12-29",
+  "facts": {
+    "capital": {
+      "value": "Doha",
+      "status": "draft",
+      "source_url": "https://www.wikidata.org/wiki/Q846",
+      "checked": "2026-12-29",
+      "next_check": "2027-12-29"
+    },
+    "languages": {
+      "value": [
+        "Arabic"
+      ],
+      "status": "draft",
+      "source_url": "https://www.wikidata.org/wiki/Q846",
+      "checked": "2026-12-29",
+      "next_check": "2027-12-29"
+    }
+  },
+  "history": {
+    "text": "The House of Thani has led Qatar since Mohammed bin Thani signed an agreement with Britain in 1868. After Ottoman rule, Qatar became a British protectorate in 1916. It became independent in 1971. In the 21st century it has become an important diplomatic power in the region.",
+    "status": "draft",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Qatar"
+    ],
+    "checked": "2026-12-29",
+    "next_check": "2027-01-29"
+  },
+  "analysis": {
+    "summary": "",
+    "strengths": [],
+    "weaknesses": [],
+    "what_changed": [],
+    "uncertain": [],
+    "status": "draft",
+    "sources": []
+  },
+  "fun_facts": [],
+  "places": [
+    {
+      "name": "Zubarah",
+      "description": "The ruins of an old coastal town in the northwest.",
+      "source_url": "https://en.wikipedia.org/wiki/Zubarah",
+      "checked": "2026-12-29",
+      "status": "draft",
+      "fee": null,
+      "season": null,
+      "photo": {
+        "file": "zubarah.webp",
+        "author": "Rafeek Qatar",
+        "licence": "CC BY-SA 2.0",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Zubara_Fort.jpg"
+      }
+    },
+    {
+      "name": "Souq Waqif",
+      "description": "A busy market in Doha that sells clothes, spices and crafts.",
+      "source_url": "https://en.wikipedia.org/wiki/Souq_Waqif",
+      "checked": "2026-12-29",
+      "status": "draft",
+      "fee": null,
+      "season": null,
+      "photo": {
+        "file": "souq-waqif.webp",
+        "author": "Diego Delso",
+        "licence": "CC BY-SA 3.0",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Souq_Waqif,_Doha,_Catar,_2013-08-05,_DD_84.JPG"
+      }
+    },
+    {
+      "name": "Barzan Towers",
+      "description": "Watchtowers built in the late 19th century at Umm Salal Mohammed.",
+      "source_url": "https://en.wikipedia.org/wiki/Barzan_Towers",
+      "checked": "2026-12-29",
+      "status": "draft",
+      "fee": null,
+      "season": null,
+      "photo": {
+        "file": "barzan-towers.webp",
+        "author": "Ziad Hunesh",
+        "licence": "CC BY-SA 4.0",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Barzan_towers_3.jpg"
+      }
+    }
+  ]
+}

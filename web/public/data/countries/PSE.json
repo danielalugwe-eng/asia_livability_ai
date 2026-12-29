@@ -1,0 +1,89 @@
+{
+  "iso3": "PSE",
+  "name": "West Bank and Gaza",
+  "analysis_date": "2026-12-29",
+  "facts": {
+    "capital": {
+      "value": "Ramallah (seat of the government); East Jerusalem is claimed",
+      "status": "draft",
+      "source_url": "https://www.wikidata.org/wiki/Q219060",
+      "checked": "2026-12-29",
+      "next_check": "2027-12-29"
+    },
+    "languages": {
+      "value": [
+        "Arabic"
+      ],
+      "status": "draft",
+      "source_url": "https://www.wikidata.org/wiki/Q219060",
+      "checked": "2026-12-29",
+      "next_check": "2027-12-29"
+    }
+  },
+  "history": {
+    "text": "Many empires have ruled this land since ancient times. Britain took Palestine from the Ottoman Empire during the First World War. A United Nations plan to divide the land was followed by war in 1947–1949, and Jordan then held the West Bank and Egypt held Gaza. Israel occupied both in 1967. The Oslo Accords of 1993 gave the Palestinians limited self-rule. Israel withdrew from inside Gaza in 2005, and Hamas took control there in 2007.",
+    "status": "draft",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Palestine"
+    ],
+    "checked": "2026-12-29",
+    "next_check": "2027-01-29"
+  },
+  "analysis": {
+    "summary": "",
+    "strengths": [],
+    "weaknesses": [],
+    "what_changed": [],
+    "uncertain": [],
+    "status": "draft",
+    "sources": []
+  },
+  "fun_facts": [],
+  "places": [
+    {
+      "name": "Church of the Nativity",
+      "description": "A church in Bethlehem, built over the place that Christians honour as the birthplace of Jesus.",
+      "source_url": "https://en.wikipedia.org/wiki/Church_of_the_Nativity",
+      "checked": "2026-12-29",
+      "status": "draft",
+      "fee": null,
+      "season": null,
+      "photo": {
+        "file": "church-of-the-nativity.webp",
+        "author": "Neil Ward",
+        "licence": "CC BY 2.0",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Church_of_the_Nativity_(7703592746).jpg"
+      }
+    },
+    {
+      "name": "Hisham's Palace",
+      "description": "The ruins of an 8th-century palace and baths in Jericho.",
+      "source_url": "https://en.wikipedia.org/wiki/Hisham's_Palace",
+      "checked": "2026-12-29",
+      "status": "draft",
+      "fee": null,
+      "season": null,
+      "photo": {
+        "file": "hisham-s-palace.webp",
+        "author": "Randa Fawzi",
+        "licence": "CC BY-SA 4.0",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Hisham_Palace_in_Jericho2.jpg"
+      }
+    },
+    {
+      "name": "Battir",
+      "description": "A village near Bethlehem with old farming terraces and a water system from Roman times.",
+      "source_url": "https://en.wikipedia.org/wiki/Battir",
+      "checked": "2026-12-29",
+      "status": "draft",
+      "fee": null,
+      "season": null,
+      "photo": {
+        "file": "battir.webp",
+        "author": "Hagai Agmon-Snir حچاي اچمون-سنير חגי אגמון-שניר",
+        "licence": "CC BY-SA 4.0",
+        "source_url": "https://commons.wikimedia.org/wiki/File:BattirVillageJan212023.jpg"
+      }
+    }
+  ]
+}

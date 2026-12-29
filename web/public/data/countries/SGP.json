@@ -151,7 +151,12 @@
       "status": "draft",
       "fee": null,
       "season": "Migratory birds: August to April",
-      "photo": null
+      "photo": {
+        "file": "sungei-buloh-wetland-reserve.webp",
+        "author": "Anish Sheela",
+        "licence": "CC BY 4.0",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Mangrove_Forest_Sungei_Buloh.jpg"
+      }
     },
     {
       "name": "Gardens by the Bay",
@@ -161,7 +166,12 @@
       "status": "draft",
       "fee": null,
       "season": null,
-      "photo": null
+      "photo": {
+        "file": "gardens-by-the-bay.webp",
+        "author": "Shiny Things .",
+        "licence": "CC BY 2.0",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Supertree_Grove,_Gardens_by_the_Bay,_Singapore_-_20120712-02.jpg"
+      }
     }
   ]
 }

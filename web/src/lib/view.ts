@@ -16,7 +16,7 @@ export function useChoices(core: Core) {
     return years.includes(value) ? value : fallback;
   };
   const known = new Set(core.scores.map((r) => r.iso3));
-  const chosen = (params.get("c") ?? "").split(",").filter((c) => known.has(c));
+  const chosen = [...new Set((params.get("c") ?? "").split(","))].filter((c) => known.has(c));
 
   const set = (changes: Record<string, string | null>) =>
     setParams(

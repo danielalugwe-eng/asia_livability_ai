@@ -1,0 +1,89 @@
+{
+  "iso3": "NPL",
+  "name": "Nepal",
+  "analysis_date": "2026-12-29",
+  "facts": {
+    "capital": {
+      "value": "Kathmandu",
+      "status": "draft",
+      "source_url": "https://www.wikidata.org/wiki/Q837",
+      "checked": "2026-12-29",
+      "next_check": "2027-12-29"
+    },
+    "languages": {
+      "value": [
+        "Nepali"
+      ],
+      "status": "draft",
+      "source_url": "https://www.wikidata.org/wiki/Q837",
+      "checked": "2026-12-29",
+      "next_check": "2027-12-29"
+    }
+  },
+  "history": {
+    "text": "By the 18th century the Gorkha Kingdom had united Nepal under the Shah dynasty. Nepal was never colonised and stood between Qing China and British India. Parliamentary democracy came in 1951, but kings suspended it twice. A civil war ended with the monarchy being replaced by a republic in 2008. The constitution of 2015 divides the country into seven provinces.",
+    "status": "draft",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Nepal"
+    ],
+    "checked": "2026-12-29",
+    "next_check": "2027-01-29"
+  },
+  "analysis": {
+    "summary": "",
+    "strengths": [],
+    "weaknesses": [],
+    "what_changed": [],
+    "uncertain": [],
+    "status": "draft",
+    "sources": []
+  },
+  "fun_facts": [],
+  "places": [
+    {
+      "name": "Mount Everest",
+      "description": "The highest mountain on Earth above sea level. The border between Nepal and China crosses its summit.",
+      "source_url": "https://en.wikipedia.org/wiki/Mount_Everest",
+      "checked": "2026-12-29",
+      "status": "draft",
+      "fee": null,
+      "season": null,
+      "photo": {
+        "file": "mount-everest.webp",
+        "author": "Rdevany",
+        "licence": "CC BY-SA 3.0",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Mt._Everest_from_Gokyo_Ri_November_5,_2012.jpg"
+      }
+    },
+    {
+      "name": "Boudhanath",
+      "description": "A large Buddhist stupa and an important spiritual place in Kathmandu.",
+      "source_url": "https://en.wikipedia.org/wiki/Boudhanath",
+      "checked": "2026-12-29",
+      "status": "draft",
+      "fee": null,
+      "season": null,
+      "photo": {
+        "file": "boudhanath.webp",
+        "author": "Sunuwargr",
+        "licence": "CC BY-SA 4.0",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Boudhanath_Stupa_%E2%80%93_A_Sacred_Buddhist_Monument_of_Kathmandu,_Nepal.jpg"
+      }
+    },
+    {
+      "name": "Pashupatinath Temple",
+      "description": "A Hindu temple beside the Bagmati River in Kathmandu, dedicated to a form of the god Shiva.",
+      "source_url": "https://en.wikipedia.org/wiki/Pashupatinath_Temple",
+      "checked": "2026-12-29",
+      "status": "draft",
+      "fee": null,
+      "season": null,
+      "photo": {
+        "file": "pashupatinath-temple.webp",
+        "author": "Bijay Chaurasia",
+        "licence": "CC BY-SA 4.0",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Pashupatinath_Temple-2020.jpg"
+      }
+    }
+  ]
+}

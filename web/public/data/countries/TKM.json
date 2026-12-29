@@ -1,0 +1,89 @@
+{
+  "iso3": "TKM",
+  "name": "Turkmenistan",
+  "analysis_date": "2026-12-29",
+  "facts": {
+    "capital": {
+      "value": "Ashgabat",
+      "status": "draft",
+      "source_url": "https://www.wikidata.org/wiki/Q874",
+      "checked": "2026-12-29",
+      "next_check": "2027-12-29"
+    },
+    "languages": {
+      "value": [
+        "Turkmen"
+      ],
+      "status": "draft",
+      "source_url": "https://www.wikidata.org/wiki/Q874",
+      "checked": "2026-12-29",
+      "next_check": "2027-12-29"
+    }
+  },
+  "history": {
+    "text": "This land has long been a crossroads of Central Asian empires. Oghuz Turkmen tribes came in the early Middle Ages and gave rise to empires such as the Seljuks. The Russian Empire annexed the area in 1881, and it became a Soviet republic in 1925. Turkmenistan became independent in 1991. Since then a small number of presidents have held strong control over the country.",
+    "status": "draft",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Turkmenistan"
+    ],
+    "checked": "2026-12-29",
+    "next_check": "2027-01-29"
+  },
+  "analysis": {
+    "summary": "",
+    "strengths": [],
+    "weaknesses": [],
+    "what_changed": [],
+    "uncertain": [],
+    "status": "draft",
+    "sources": []
+  },
+  "fun_facts": [],
+  "places": [
+    {
+      "name": "Darvaza gas crater",
+      "description": "A burning crater in the Karakum Desert, also called the Door to Hell. Natural gas feeds its fires.",
+      "source_url": "https://en.wikipedia.org/wiki/Darvaza_gas_crater",
+      "checked": "2026-12-29",
+      "status": "draft",
+      "fee": null,
+      "season": null,
+      "photo": {
+        "file": "darvaza-gas-crater.webp",
+        "author": "Tormod Sandtorv",
+        "licence": "CC BY-SA 2.0",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Darvasa_gas_crater_panorama.jpg"
+      }
+    },
+    {
+      "name": "Merv",
+      "description": "The ruins of a great city on the Silk Road. People lived here from the 3rd millennium BC until the 18th century.",
+      "source_url": "https://en.wikipedia.org/wiki/Merv",
+      "checked": "2026-12-29",
+      "status": "draft",
+      "fee": null,
+      "season": null,
+      "photo": {
+        "file": "merv.webp",
+        "author": "Kalpak Travel",
+        "licence": "CC BY-SA 4.0",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Turkmenistan_Merv_city.jpg"
+      }
+    },
+    {
+      "name": "Kutlug Timur Minaret",
+      "description": "A 60-metre tower in Konye-Urgench, in the north of the country.",
+      "source_url": "https://en.wikipedia.org/wiki/Kutlug_Timur_Minaret",
+      "checked": "2026-12-29",
+      "status": "draft",
+      "fee": null,
+      "season": null,
+      "photo": {
+        "file": "kutlug-timur-minaret.webp",
+        "author": "Tim Williams",
+        "licence": "CC BY-SA 3.0",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Kutlug_Timur_minaret.JPG"
+      }
+    }
+  ]
+}

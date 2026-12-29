@@ -5,12 +5,30 @@ Run on 2026-12-29 on Windows 11 (Python 3.11.13, Node 24.11.1), in the working f
 
 | ID | What was checked | Command | Actual | Result |
 |---|---|---|---|---|
-| R1 | Pipeline, scoring, forecast and schema rules | `pytest` | 58 passed | PASS |
-| R2 | Site logic, and Python and site scores agree on every row | `npm test` | 24 passed | PASS |
+| R1 | Pipeline, scoring, forecast and schema rules | `pytest` | 70 passed | PASS |
+| R2 | Site logic, and Python and site scores agree on every row | `npm test` | 29 passed | PASS |
 | R3 | Public and preview builds, with type check | `npm run build`, `npm run build:preview` | No errors | PASS |
-| R4 | All screens at 390 and 1280 pixels, accessibility, globe | `npm run e2e` | 40 passed | PASS |
+| R4 | All screens at 390 and 1280 pixels, accessibility, globe | `npm run e2e` | 45 passed | PASS |
 | R5 | Archived app still works beside the new code | `pytest` on 3 of its 4 test files, commit `9b9325f` | 15 passed | PASS |
 | R6 | Live refresh from the World Bank and UNDP | `python -m livability refresh` | 46 countries ranked in 2025 | PASS on the third try; two earlier runs stopped on timeouts and kept the old files |
+| R7 | All 47 country cards in the preview build: picture loads, 3 landmarks, history, money lines | One-time browser script | 47 of 47 | PASS |
+
+## Stories, compare and money (T22 to T24)
+
+| Requirement | Evidence |
+|---|---|
+| Every country has a sourced history and 3 credited landmark photos | Unit test on the real files |
+| The public build shows no draft text or picture | Browser test |
+| 2, 3 or 4 boxes exactly, no country twice, kept after a reload | Browser test |
+| A doubtful exchange rate stops the run or carries a note | Unit tests |
+| Scores and forecasts did not change | Files compared before and after a refresh |
+| Pictures | `evidence/T22-country-stories/` |
+
+Not checked: the histories by a second reader, and the rates against each central bank.
+
+Earlier browser runs of this work failed. Two tests counted headings in both Compare tables, and one read the setting in
+the same instant as the click; those tests were corrected. The Japan page also timed out, because the globe started before
+the text had loaded. The small globe now waits for the text. The final run, with 3 workers, passed 45 of 45.
 
 ## The globe (T21)
 

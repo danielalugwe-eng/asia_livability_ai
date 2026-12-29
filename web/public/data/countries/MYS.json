@@ -1,0 +1,89 @@
+{
+  "iso3": "MYS",
+  "name": "Malaysia",
+  "analysis_date": "2026-12-29",
+  "facts": {
+    "capital": {
+      "value": "Kuala Lumpur",
+      "status": "draft",
+      "source_url": "https://www.wikidata.org/wiki/Q833",
+      "checked": "2026-12-29",
+      "next_check": "2027-12-29"
+    },
+    "languages": {
+      "value": [
+        "Malay"
+      ],
+      "status": "draft",
+      "source_url": "https://www.wikidata.org/wiki/Q833",
+      "checked": "2026-12-29",
+      "next_check": "2027-12-29"
+    }
+  },
+  "history": {
+    "text": "The country grew from Malay kingdoms, which came under the British Empire from the 18th century. Japan occupied the area during the Second World War. Malaya became independent on 31 August 1957. In 1963 it joined with North Borneo, Sarawak and Singapore to form Malaysia, and Singapore left in 1965.",
+    "status": "draft",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Malaysia"
+    ],
+    "checked": "2026-12-29",
+    "next_check": "2027-01-29"
+  },
+  "analysis": {
+    "summary": "",
+    "strengths": [],
+    "weaknesses": [],
+    "what_changed": [],
+    "uncertain": [],
+    "status": "draft",
+    "sources": []
+  },
+  "fun_facts": [],
+  "places": [
+    {
+      "name": "Batu Caves",
+      "description": "Limestone caves north of Kuala Lumpur that hold Hindu temples. A 43-metre statue of the god Murugan stands at the entrance.",
+      "source_url": "https://en.wikipedia.org/wiki/Batu_Caves",
+      "checked": "2026-12-29",
+      "status": "draft",
+      "fee": null,
+      "season": null,
+      "photo": {
+        "file": "batu-caves.webp",
+        "author": "Chainwit.",
+        "licence": "CC BY-SA 4.0",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Batu_Caves_stairs_2022-05.jpg"
+      }
+    },
+    {
+      "name": "Mount Kinabalu",
+      "description": "The highest mountain in Malaysia, at 4,095 metres, on the island of Borneo.",
+      "source_url": "https://en.wikipedia.org/wiki/Mount_Kinabalu",
+      "checked": "2026-12-29",
+      "status": "draft",
+      "fee": null,
+      "season": null,
+      "photo": {
+        "file": "mount-kinabalu.webp",
+        "author": "kallerna",
+        "licence": "CC BY-SA 4.0",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Kinabalu_Sabah_Borneo_Kampong_Kundasang_panorama_2.jpg"
+      }
+    },
+    {
+      "name": "George Town, Penang",
+      "description": "The capital city of the state of Penang.",
+      "source_url": "https://en.wikipedia.org/wiki/George_Town,_Penang",
+      "checked": "2026-12-29",
+      "status": "draft",
+      "fee": null,
+      "season": null,
+      "photo": {
+        "file": "george-town-penang.webp",
+        "author": "HundenvonPenang",
+        "licence": "CC BY-SA 4.0",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Skyline_of_George_Town,_Penang_at_night_Nov2024-29-17.jpg"
+      }
+    }
+  ]
+}

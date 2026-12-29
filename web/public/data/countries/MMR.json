@@ -1,0 +1,91 @@
+{
+  "iso3": "MMR",
+  "name": "Myanmar",
+  "analysis_date": "2026-12-29",
+  "facts": {
+    "capital": {
+      "value": "Naypyidaw",
+      "status": "draft",
+      "source_url": "https://www.wikidata.org/wiki/Q836",
+      "checked": "2026-12-29",
+      "next_check": "2027-12-29"
+    },
+    "languages": {
+      "value": [
+        "Burmese"
+      ],
+      "status": "draft",
+      "source_url": "https://www.wikidata.org/wiki/Q836",
+      "checked": "2026-12-29",
+      "next_check": "2027-12-29"
+    }
+  },
+  "history": {
+    "text": "The Pagan Kingdom, established in the 1050s, spread the Burmese language and Theravada Buddhism. After wars with the British in the 19th century, the country became a British colony, and it gained independence in 1948. A coup in 1962 began a long period of military rule. The junta was dissolved in 2011, and an election in 2015 brought the National League for Democracy to power. The army took power again in 2021.",
+    "status": "draft",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Myanmar",
+      "https://www.aljazeera.com/news/2023/2/1/timeline-two-years-since-the-myanmar-military-coup",
+      "https://www.cfr.org/backgrounders/myanmar-history-coup-military-rule-ethnic-conflict-rohingya"
+    ],
+    "checked": "2026-12-29",
+    "next_check": "2027-01-29"
+  },
+  "analysis": {
+    "summary": "",
+    "strengths": [],
+    "weaknesses": [],
+    "what_changed": [],
+    "uncertain": [],
+    "status": "draft",
+    "sources": []
+  },
+  "fun_facts": [],
+  "places": [
+    {
+      "name": "Shwedagon Pagoda",
+      "description": "A golden Buddhist pagoda in Yangon.",
+      "source_url": "https://en.wikipedia.org/wiki/Shwedagon_Pagoda",
+      "checked": "2026-12-29",
+      "status": "draft",
+      "fee": null,
+      "season": null,
+      "photo": {
+        "file": "shwedagon-pagoda.webp",
+        "author": "Bjørn Christian Tørrissen",
+        "licence": "CC BY-SA 4.0",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Shwedagon_Pagoda_2017.jpg"
+      }
+    },
+    {
+      "name": "Bagan",
+      "description": "A medieval city that was the capital of the Pagan Kingdom from the 9th to the 13th century.",
+      "source_url": "https://en.wikipedia.org/wiki/Bagan",
+      "checked": "2026-12-29",
+      "status": "draft",
+      "fee": null,
+      "season": null,
+      "photo": {
+        "file": "bagan.webp",
+        "author": "Corto Maltese 1999",
+        "licence": "CC BY 2.0",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Bagan,_Burma.jpg"
+      }
+    },
+    {
+      "name": "Inle Lake",
+      "description": "A freshwater lake in the hills of Shan State, about 880 metres above sea level. Large parts are covered by floating plants.",
+      "source_url": "https://en.wikipedia.org/wiki/Inle_Lake",
+      "checked": "2026-12-29",
+      "status": "draft",
+      "fee": null,
+      "season": null,
+      "photo": {
+        "file": "inle-lake.webp",
+        "author": "Marc Veraart from Haarlem, Netherlands",
+        "licence": "CC BY 2.0",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Inle_Lake_(Myanmar).jpg"
+      }
+    }
+  ]
+}

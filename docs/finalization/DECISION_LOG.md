@@ -12,6 +12,9 @@ Only Daniel decides. Decisions made before 2026-12-29 stay in `docs/DECISIONS.md
 | L06 | 2026-12-29 | Start the plan: save locally (D4), leave expired indicators out of every year (D1, option 2), constant prices (D2), headline year with mostly real values (D3), archive the old app (D8), install the 3D packages (D11), build the 3D map | "yes, start and build the 3D map" |
 | L07 | 2026-12-29 | Use the newest figures. This replaces D3: the headline year moves from 2024 to 2025 | "our analysis should be recent. We should be using recent data as much as we can" |
 | L08 | 2026-12-29 | Redesign the site: whole world shown with Asia set apart, modern look, colour grading, animated icons and buttons. A design strategist leads the look and chooses the best GitHub examples. "5D" is read as position, height, colour and time | Daniel's message |
+| L09 | 2026-12-29 | Choosing a country shows its picture, a few landmarks and a brief history, for all 47. The texts stay drafts until Daniel approves them | "anytime a user clicks on a country, it should show the country's picture, a few landmarks, and a brief history" |
+| L10 | 2026-12-29 | Compare has a setting for 2 or 3 countries (4 stays possible) | "They can also compare countries, 2 countries, 3 countries with a setting" |
+| L11 | 2026-12-29 | Show cost of living, currencies and exchange rates, and use a research strategist for features and upgrades. Lead's reading: household price level `PA.NUS.PRVT.PLI` replaces the whole-economy `PA.NUS.GDP.PLI` on the pages, because it covers only what households buy. The score does not use either | "Make sure there's cost of living, exchange rates and their currencies ... create a research strategist" |
 
 L06 ended the older "no commit yet" rule for local commits. Pushing still needs its own approval.
 

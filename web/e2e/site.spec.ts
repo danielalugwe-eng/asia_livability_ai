@@ -275,3 +275,72 @@ test.describe("on a phone", () => {
     expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
   });
 });
+
+test("choosing a country shows its picture, landmarks and a short history", async ({ page }) => {
+  await page.goto("http://localhost:4174/#/?map=flat");
+  for (const iso3 of ["JPN", "PRK", "YEM"]) { // PRK and YEM have no score, but they have a story
+    const { places, history } = JSON.parse(readFileSync(REAL + `countries/${iso3}.json`, "utf-8"));
+    await page.getByLabel("Find a country").selectOption(iso3);
+    const card = page.locator(".card");
+    await expect(card.getByText(history.text)).toBeAttached();
+    for (const place of places.slice(0, 3)) await expect(card.getByText(place.name, { exact: true }).first()).toBeAttached();
+    const cover = card.locator(".cover img");
+    await expect(cover).toBeVisible();
+    await expect.poll(() => cover.evaluate((img: HTMLImageElement) => img.naturalWidth)).toBeGreaterThan(300);
+    await expect(card.locator(".cover")).toContainText(places[0].photo.author);
+  }
+});
+
+test("the public card says the story is under review and shows no draft picture", async ({ page }) => {
+  await page.goto("/#/?map=flat&p=JPN");
+  await expect(page.locator(".card")).toContainText("under review");
+  await expect(page.locator(".card img")).toHaveCount(0);
+});
+
+test("the compare setting gives exactly 2, 3 or 4 boxes", async ({ page }) => {
+  await page.goto("/#/compare");
+  const boxes = page.getByRole("combobox", { name: /^Country \d/ });
+  await expect(boxes).toHaveCount(2);
+  await page.getByRole("radio", { name: "3 countries" }).click();
+  await expect(page.getByRole("radio", { name: "3 countries" })).toBeChecked();
+  await expect(boxes).toHaveCount(3);
+  for (const [i, iso3] of ["JPN", "IND", "SGP"].entries()) await boxes.nth(i).selectOption(iso3);
+  await expect(page.getByRole("region", { name: "Comparison table" }).getByRole("columnheader", { name: /Japan|India|Singapore/ })).toHaveCount(3);
+  await expect(boxes.nth(1).locator("option", { hasText: "Japan" })).toHaveCount(0); // no country twice
+  await page.getByRole("radio", { name: "2 countries" }).click();
+  await expect(page.getByRole("radio", { name: "2 countries" })).toBeChecked();
+  await expect(boxes).toHaveCount(2);
+  await expect(page.getByRole("region", { name: "Comparison table" }).getByRole("columnheader", { name: /Japan|India|Singapore/ })).toHaveCount(2);
+  await page.reload();
+  await expect(boxes).toHaveCount(2);
+});
+
+test("countries picked on the map can be compared", async ({ page }) => {
+  await page.goto("/#/?map=flat");
+  for (const iso3 of ["JPN", "IND", "SGP"]) {
+    await page.getByLabel("Find a country").selectOption(iso3);
+    await page.getByRole("button", { name: "Add to compare" }).click();
+  }
+  await page.getByRole("button", { name: "Remove India from compare" }).click();
+  await page.getByRole("link", { name: "Compare 2 countries" }).click();
+  await expect(page.getByRole("heading", { level: 1, name: "Compare" })).toBeVisible();
+  await expect(page.getByRole("region", { name: "Comparison table" }).getByRole("columnheader", { name: /Japan|Singapore/ })).toHaveCount(2);
+});
+
+test("the country page shows currency, rate and prices, and converts money", async ({ page }) => {
+  const { countries } = JSON.parse(readFileSync(REAL + "money.json", "utf-8"));
+  const japan = countries.find((c: { iso3: string }) => c.iso3 === "JPN");
+  await page.goto("/#/country/JPN");
+  const panel = page.locator(".panel", { has: page.getByRole("heading", { name: "Money and cost of living" }) });
+  await expect(panel).toContainText("Japanese yen");
+  await expect(panel).toContainText(`$${Math.round(japan.prices.value)}`);
+  await panel.getByLabel("Amount").fill("10");
+  await expect(panel.getByRole("status")).toContainText((10 * japan.rate).toLocaleString("en", { maximumFractionDigits: 2 }));
+  await panel.getByLabel("Amount").fill("");
+  await expect(panel.getByRole("status")).toContainText("Type a number");
+  await page.goto("/#/country/PRK"); // no rate is better than a wrong one
+  await expect(panel).toContainText("No reliable rate");
+  await expect(panel.getByLabel("Amount")).toHaveCount(0);
+  await page.goto("/#/compare?c=JPN,THA");
+  await expect(panel).toContainText(/Prices in Japan are about \d\.\d times those in Thailand/);
+});

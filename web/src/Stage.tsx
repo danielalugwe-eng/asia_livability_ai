@@ -1,10 +1,11 @@
 // Decides whether this device can draw the globe, and loads the 3D tools only then.
-import { Component, lazy, Suspense, useState, type ReactNode } from "react";
+import { Component, lazy, Suspense, useEffect, useState, type ReactNode } from "react";
 import type { Core } from "./lib/data";
 import { rankRows, type Weights } from "./lib/score";
 import type { GlobeProps } from "./screens/Globe";
 
 const Globe = lazy(() => import("./screens/Globe"));
+const WAITING = <div className="stage waiting"><p>Loading the globe…</p></div>;
 
 class Guard extends Component<{ onFail: () => void; children: ReactNode }, { failed: boolean }> {
   state = { failed: false };
@@ -30,21 +31,28 @@ export function canDraw3D(): boolean {
 export function Stage({ label, ...globe }: GlobeProps & { label: string }) {
   return (
     <Guard onFail={globe.onLost}>
-      <Suspense fallback={<div className="stage waiting"><p>Loading the globe…</p></div>}>
+      <Suspense fallback={WAITING}>
         <div role="img" aria-label={label}><Globe {...globe} /></div>
       </Suspense>
     </Guard>
   );
 }
 
-/** A small globe that flies to the chosen countries. It adds nothing that the page does not also say in words. */
-export function SmallGlobe({ core, year, weights, codes, label }: { core: Core; year: number; weights: Weights; codes: string[]; label: string }) {
+/** A small globe that flies to the chosen countries. It adds nothing that the page does not also say in words.
+ *  Starting it keeps a slow computer busy for a second or more, so it waits until the words are on the screen. */
+export function SmallGlobe({ core, year, weights, codes, label, ready = true }: { core: Core; year: number; weights: Weights; codes: string[]; label: string; ready?: boolean }) {
   const [works, setWorks] = useState(canDraw3D);
+  const [started, setStarted] = useState(false);
+  useEffect(() => {
+    if (!ready || started) return;
+    const wait = setTimeout(() => setStarted(true), 50);
+    return () => clearTimeout(wait);
+  }, [ready, started]);
   if (!works) return null;
   const marks = new Map(rankRows(core.scores.filter((r) => r.year === year), weights).map((r) => [r.iso3, { height: r.overall, colour: r.overall }]));
   return (
     <div className="small-globe">
-      <Stage marks={marks} focus={codes} onLost={() => setWorks(false)} label={label} />
+      {started ? <Stage marks={marks} focus={codes} onLost={() => setWorks(false)} label={label} /> : WAITING}
     </div>
   );
 }

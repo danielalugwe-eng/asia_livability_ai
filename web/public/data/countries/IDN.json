@@ -1,0 +1,89 @@
+{
+  "iso3": "IDN",
+  "name": "Indonesia",
+  "analysis_date": "2026-12-29",
+  "facts": {
+    "capital": {
+      "value": "Jakarta",
+      "status": "draft",
+      "source_url": "https://www.wikidata.org/wiki/Q252",
+      "checked": "2026-12-29",
+      "next_check": "2027-12-29"
+    },
+    "languages": {
+      "value": [
+        "Indonesian"
+      ],
+      "status": "draft",
+      "source_url": "https://www.wikidata.org/wiki/Q252",
+      "checked": "2026-12-29",
+      "next_check": "2027-12-29"
+    }
+  },
+  "history": {
+    "text": "Hindu and Buddhist kingdoms grew in the islands in the early centuries CE, and Islamic states appeared from the late 13th century. European powers came for the spice trade in the 16th century, and the Dutch slowly took control of most of the islands. After Japanese occupation in the Second World War, Indonesia declared independence in 1945, and the Netherlands accepted it in 1949. The long rule of President Suharto ended in 1998 and democratic reforms followed.",
+    "status": "draft",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Indonesia"
+    ],
+    "checked": "2026-12-29",
+    "next_check": "2027-01-29"
+  },
+  "analysis": {
+    "summary": "",
+    "strengths": [],
+    "weaknesses": [],
+    "what_changed": [],
+    "uncertain": [],
+    "status": "draft",
+    "sources": []
+  },
+  "fun_facts": [],
+  "places": [
+    {
+      "name": "Borobudur",
+      "description": "A Buddhist temple from the 9th century in Central Java.",
+      "source_url": "https://en.wikipedia.org/wiki/Borobudur",
+      "checked": "2026-12-29",
+      "status": "draft",
+      "fee": null,
+      "season": null,
+      "photo": {
+        "file": "borobudur.webp",
+        "author": "Heri nugroho",
+        "licence": "CC BY-SA 4.0",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Pradaksina.jpg"
+      }
+    },
+    {
+      "name": "Prambanan",
+      "description": "A group of Hindu temples from the 9th century, near Yogyakarta in Java.",
+      "source_url": "https://en.wikipedia.org/wiki/Prambanan",
+      "checked": "2026-12-29",
+      "status": "draft",
+      "fee": null,
+      "season": null,
+      "photo": {
+        "file": "prambanan.webp",
+        "author": "CEphoto, Uwe Aranas",
+        "licence": "CC BY-SA 3.0",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Yogyakarta_Indonesia_Prambanan-temple-complex-02.jpg"
+      }
+    },
+    {
+      "name": "Komodo National Park",
+      "description": "A park of three larger islands and 26 smaller ones, founded in 1980 to protect the Komodo dragon, the largest lizard in the world.",
+      "source_url": "https://en.wikipedia.org/wiki/Komodo_National_Park",
+      "checked": "2026-12-29",
+      "status": "draft",
+      "fee": null,
+      "season": null,
+      "photo": {
+        "file": "komodo-national-park.webp",
+        "author": "Adhi Rachdian from Indonesia",
+        "licence": "CC BY 2.0",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Komodo_dragon_at_Komodo_National_Park.jpg"
+      }
+    }
+  ]
+}

@@ -1,0 +1,292 @@
+{
+  "CHN": {
+    "code": "CNY",
+    "name": "Chinese yuan (renminbi)",
+    "also": [],
+    "note": null
+  },
+  "JPN": {
+    "code": "JPY",
+    "name": "Japanese yen",
+    "also": [],
+    "note": null
+  },
+  "KOR": {
+    "code": "KRW",
+    "name": "South Korean won",
+    "also": [],
+    "note": null
+  },
+  "MNG": {
+    "code": "MNT",
+    "name": "Mongolian tögrög",
+    "also": [],
+    "note": null
+  },
+  "PRK": {
+    "code": "KPW",
+    "name": "North Korean won",
+    "also": [],
+    "note": "There is no reliable public exchange rate.",
+    "no_rate": true
+  },
+  "BRN": {
+    "code": "BND",
+    "name": "Brunei dollar",
+    "also": [],
+    "note": null
+  },
+  "IDN": {
+    "code": "IDR",
+    "name": "Indonesian rupiah",
+    "also": [],
+    "note": null
+  },
+  "KHM": {
+    "code": "KHR",
+    "name": "Cambodian riel",
+    "also": [],
+    "note": null
+  },
+  "LAO": {
+    "code": "LAK",
+    "name": "Lao kip",
+    "also": [],
+    "note": null
+  },
+  "MMR": {
+    "code": "MMK",
+    "name": "Myanmar kyat",
+    "also": [],
+    "note": "Official rate. Rates in local markets can be very different."
+  },
+  "MYS": {
+    "code": "MYR",
+    "name": "Malaysian ringgit",
+    "also": [],
+    "note": null
+  },
+  "PHL": {
+    "code": "PHP",
+    "name": "Philippine peso",
+    "also": [],
+    "note": null
+  },
+  "SGP": {
+    "code": "SGD",
+    "name": "Singapore dollar",
+    "also": [],
+    "note": null
+  },
+  "THA": {
+    "code": "THB",
+    "name": "Thai baht",
+    "also": [],
+    "note": null
+  },
+  "TLS": {
+    "code": "USD",
+    "name": "United States dollar",
+    "also": [],
+    "note": "Timor-Leste uses the United States dollar, with its own small coins."
+  },
+  "VNM": {
+    "code": "VND",
+    "name": "Vietnamese đồng",
+    "also": [],
+    "note": null
+  },
+  "AFG": {
+    "code": "AFN",
+    "name": "Afghan afghani",
+    "also": [],
+    "note": null
+  },
+  "BGD": {
+    "code": "BDT",
+    "name": "Bangladeshi taka",
+    "also": [],
+    "note": null
+  },
+  "BTN": {
+    "code": "BTN",
+    "name": "Bhutanese ngultrum",
+    "also": [],
+    "note": null
+  },
+  "IND": {
+    "code": "INR",
+    "name": "Indian rupee",
+    "also": [],
+    "note": null
+  },
+  "LKA": {
+    "code": "LKR",
+    "name": "Sri Lankan rupee",
+    "also": [],
+    "note": null
+  },
+  "MDV": {
+    "code": "MVR",
+    "name": "Maldivian rufiyaa",
+    "also": [],
+    "note": null
+  },
+  "NPL": {
+    "code": "NPR",
+    "name": "Nepalese rupee",
+    "also": [],
+    "note": null
+  },
+  "PAK": {
+    "code": "PKR",
+    "name": "Pakistani rupee",
+    "also": [],
+    "note": null
+  },
+  "KAZ": {
+    "code": "KZT",
+    "name": "Kazakhstani tenge",
+    "also": [],
+    "note": null
+  },
+  "KGZ": {
+    "code": "KGS",
+    "name": "Kyrgyz som",
+    "also": [],
+    "note": null
+  },
+  "TJK": {
+    "code": "TJS",
+    "name": "Tajikistani somoni",
+    "also": [],
+    "note": null
+  },
+  "TKM": {
+    "code": "TMT",
+    "name": "Turkmenistan manat",
+    "also": [],
+    "note": "Official rate. Rates in local markets can be very different."
+  },
+  "UZB": {
+    "code": "UZS",
+    "name": "Uzbek som",
+    "also": [],
+    "note": null
+  },
+  "ARE": {
+    "code": "AED",
+    "name": "UAE dirham",
+    "also": [],
+    "note": null
+  },
+  "ARM": {
+    "code": "AMD",
+    "name": "Armenian dram",
+    "also": [],
+    "note": null
+  },
+  "AZE": {
+    "code": "AZN",
+    "name": "Azerbaijani manat",
+    "also": [],
+    "note": null
+  },
+  "BHR": {
+    "code": "BHD",
+    "name": "Bahraini dinar",
+    "also": [],
+    "note": null
+  },
+  "GEO": {
+    "code": "GEL",
+    "name": "Georgian lari",
+    "also": [],
+    "note": null
+  },
+  "IRN": {
+    "code": "IRR",
+    "name": "Iranian rial",
+    "also": [],
+    "note": "The rial has lost value very quickly, so this rate can change a lot in a short time."
+  },
+  "IRQ": {
+    "code": "IQD",
+    "name": "Iraqi dinar",
+    "also": [],
+    "note": null
+  },
+  "ISR": {
+    "code": "ILS",
+    "name": "Israeli new shekel",
+    "also": [],
+    "note": null
+  },
+  "JOR": {
+    "code": "JOD",
+    "name": "Jordanian dinar",
+    "also": [],
+    "note": null
+  },
+  "KWT": {
+    "code": "KWD",
+    "name": "Kuwaiti dinar",
+    "also": [],
+    "note": null
+  },
+  "LBN": {
+    "code": "LBP",
+    "name": "Lebanese pound",
+    "also": [],
+    "note": null
+  },
+  "OMN": {
+    "code": "OMR",
+    "name": "Omani rial",
+    "also": [],
+    "note": null
+  },
+  "PSE": {
+    "code": "ILS",
+    "name": "Israeli new shekel",
+    "also": [
+      "Jordanian dinar (JOD)"
+    ],
+    "note": null
+  },
+  "QAT": {
+    "code": "QAR",
+    "name": "Qatari riyal",
+    "also": [],
+    "note": null
+  },
+  "SAU": {
+    "code": "SAR",
+    "name": "Saudi riyal",
+    "also": [],
+    "note": null
+  },
+  "SYR": {
+    "code": "SYP",
+    "name": "Syrian pound",
+    "also": [],
+    "note": "New Syrian pounds, in use since January 2026. 1 new pound is 100 old pounds.",
+    "old_units": {
+      "above": 1000,
+      "divide": 100
+    }
+  },
+  "TUR": {
+    "code": "TRY",
+    "name": "Turkish lira",
+    "also": [],
+    "note": null
+  },
+  "YEM": {
+    "code": "YER",
+    "name": "Yemeni rial",
+    "also": [],
+    "note": "There is no single reliable rate. Very different rates are used in different parts of the country.",
+    "no_rate": true
+  }
+}

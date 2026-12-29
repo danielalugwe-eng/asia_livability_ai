@@ -9,6 +9,12 @@ Local commits only, on `living-profiles`. Nothing has been pushed since `b1da668
 - **Forecast:** ridge, average error 1.30 from 2019, against 1.73 for "no change". The 80% range held 77% of the time.
 - **Site:** new design (`finalization/DESIGN.md`): a globe with Asia raised, a play button for the years, colour by
   topic, and small globes on Country, Compare and Forecast. Results: `finalization/TEST_RESULTS.md`.
+- **Country stories:** all 47 countries have a picture, at least 3 landmarks and a short history, on the globe card and
+  the country page. They are drafts, so the public build shows "under review" until Daniel approves them.
+- **Money:** currency for all 47, exchange rate for 45, price level for 45, inflation for 41, food cost for 40
+  (`python -m livability money` updates them in about a minute).
+- **Compare:** a setting for 2, 3 or 4 countries, and Add to compare on the globe.
+- **Research strategist:** ranked features in `finalization/FEATURE_RESEARCH.md`, waiting for Daniel's choice.
 - **Independent review of the first 3D map and the number fixes:** 8 findings, all handled
   (`finalization/QA_REVIEW.md`). The new design has not had its own independent review yet.
 - **Next:** Daniel looks at the new design; independent review of it (T21); new numbers in the 5 pilot
@@ -69,7 +75,6 @@ remains. All text is `draft`. The other 42 countries are not started.
 
 - 52% of the 2025 values are carried forward from earlier years.
 - `refresh --country` downloads every source again, then rebuilds all countries.
-- Exchange rates and Wikidata facts are not collected yet. They belong to the country files in Wave 3.
 - The site downloads `indicators.json` (2.9 MB) on the first visit, and one script is over 500 kB.
 - CI has never run, because nothing was pushed since it was rewritten.
 
