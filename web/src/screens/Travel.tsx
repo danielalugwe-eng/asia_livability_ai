@@ -1,6 +1,6 @@
 import { CountrySelect } from "../components";
 import { loadCountry, useLoaded, type Core } from "../lib/data";
-import { factLabel, nameOf, useChoices, yearAfter } from "../lib/view";
+import { factLabel, nameOf, showDrafts, useChoices, yearAfter } from "../lib/view";
 import { Problem } from "../App";
 import Draft from "../Draft";
 
@@ -14,7 +14,7 @@ export default function Travel({ core }: { core: Core }) {
       <p>Check your government’s travel advice before you plan a trip.</p>
       <CountrySelect core={core} value={iso3} label="Country" onChange={(v) => set({ c: v || null })} />
       {error ? <Problem message={error} /> : !iso3 ? <p>Choose a country.</p> : data === undefined ? <p>Loading…</p> : !data?.places.length ? (
-        <p>No places recorded yet for {nameOf(core, iso3)}.</p>
+        <p>{data && !showDrafts ? `Places for ${nameOf(core, iso3)} are under review.` : `No places recorded yet for ${nameOf(core, iso3)}.`}</p>
       ) : (
         data.places.map((place) => (
           <article key={place.name}>

@@ -1,9 +1,36 @@
 import react from "@vitejs/plugin-react";
-import { defineConfig } from "vite";
+import { readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { join } from "node:path";
+import { defineConfig, type Plugin } from "vite";
+import { withoutDrafts } from "./src/lib/publish";
+
+/** Removes unapproved text and its photos from the public build. The preview build keeps them. */
+function hideDrafts(): Plugin {
+  let out = "";
+  return {
+    name: "hide-drafts",
+    apply: (config, { command, mode }) => command === "build" && mode !== "drafts" && config.build?.write !== false,
+    configResolved: (config) => {
+      out = config.build.outDir;
+    },
+    closeBundle() {
+      const folder = join(out, "data", "countries");
+      for (const name of readdirSync(folder)) {
+        const country = withoutDrafts(JSON.parse(readFileSync(join(folder, name), "utf-8")));
+        writeFileSync(join(folder, name), JSON.stringify(country));
+        const kept = new Set(country.places.map((place) => place.photo?.file));
+        const photos = join(out, "photos", country.iso3);
+        for (const photo of readdirSync(join(out, "photos")).includes(country.iso3) ? readdirSync(photos) : []) {
+          if (!kept.has(photo)) rmSync(join(photos, photo));
+        }
+      }
+    },
+  };
+}
 
 // Relative paths and hash routing let the static build run from any folder.
 export default defineConfig({
   base: "./",
-  plugins: [react()],
+  plugins: [react(), hideDrafts()],
   test: { include: ["src/**/*.test.ts"] },
 } as Parameters<typeof defineConfig>[0]);

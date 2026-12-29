@@ -30,6 +30,22 @@ th, td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--line
 .legend, .bars { list-style: none; padding: 0; }
 .legend { display: flex; flex-wrap: wrap; gap: 4px 12px; font-size: 0.85rem; }
 .legend span { display: inline-block; width: 14px; height: 14px; margin-right: 4px; vertical-align: -2px; }
+.stage { height: min(60vh, 460px); border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+.stage canvas { cursor: grab; }
+.tools { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 8px; }
+.tools button { min-height: 40px; padding: 4px 12px; border: 1px solid #898781; border-radius: 8px; background: #fff; color: var(--ink); cursor: pointer; }
+.tools button[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: #fff; }
+.card { min-height: 3.4rem; padding: 8px 12px; margin-bottom: 8px; border: 1px solid var(--line); border-radius: 8px; }
+.legend .none { background: #c3c1b7; }
+.legend .chosen { background: #e8590c; }
+@media (max-width: 899px) { .stage { height: 330px; } }
+@media (min-width: 900px) {
+  .explore { grid-template: "map weights" auto "map list" 1fr / 3fr 2fr; }
+  .explore > figure { grid-area: map; position: sticky; top: 8px; }
+  .explore > fieldset { grid-area: weights; }
+  .explore > section { grid-area: list; }
+  .explore .slider { grid-template-columns: minmax(0, 7.5rem) 1fr 2rem; }
+}
 .hatch { background: repeating-linear-gradient(45deg, #f0efec 0 3px, #898781 3px 5px); }
 .bars li { display: grid; grid-template-columns: minmax(0, 10rem) 1fr 6rem; gap: 8px; align-items: center; margin-bottom: 4px; }
 .track { display: block; height: 14px; background: #f0efec; border-radius: 4px; }

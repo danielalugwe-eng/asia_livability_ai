@@ -1,5 +1,6 @@
 import { FILES, type Core } from "../lib/data";
 import { DEFAULT_WEIGHTS, PILLARS, PILLAR_LABELS } from "../lib/score";
+import { nameOf } from "../lib/view";
 
 export default function Method({ core }: { core: Core }) {
   const { manifest } = core;
@@ -15,6 +16,9 @@ export default function Method({ core }: { core: Core }) {
         <li>A pillar is the average of its available indicators, and needs at least half of them.</li>
         <li>The overall score is the weighted average of the pillars, and needs at least four.</li>
         <li>Gaps between real years are filled with a straight line. The last real value is carried forward for up to 3 years.</li>
+        <li>If a country’s newest figure for an indicator is older than that, the indicator is left out of that country’s score in every year. The country page names it.</li>
+        <li>GDP and income per person are in constant prices, so inflation does not count as progress.</li>
+        <li>The headline year is the latest one in which at least half of the scored values are real.</li>
       </ol>
       <table>
         <thead><tr><th>Pillar</th><th>Default weight</th></tr></thead>
@@ -23,6 +27,14 @@ export default function Method({ core }: { core: Core }) {
       <h2>Missing data</h2>
       <p>In {manifest.latest_year}, {latest.filter((r) => r.overall === null).length} of {latest.length} countries have too little data to rank.</p>
       <p>{share}% of the {manifest.latest_year} indicator values are estimated from earlier years.</p>
+      <p>
+        {core.quality.omitted.length} old series are left out, and {core.quality.rejected.length} impossible zero value was set aside.
+        Large yearly jumps in the source data are kept, because they may be real. They are listed here.
+      </p>
+      <details>
+        <summary>{core.quality.jumps.length} sudden jumps in the source data</summary>
+        <ul>{core.quality.jumps.map((j) => <li key={j.iso3 + j.indicator + j.year}>{nameOf(core, j.iso3)}, {j.name.toLowerCase()}, {j.year}: {j.before.toLocaleString("en")} to {j.after.toLocaleString("en")}</li>)}</ul>
+      </details>
       <h2>Sources and licences</h2>
       <ul>{manifest.sources.map((s) => <li key={s.name}><a href={s.url}>{s.name}</a>: {s.licence}</li>)}</ul>
       <p>Data built on {manifest.build_date}. Scoring limits version {manifest.goalpost_version}.</p>

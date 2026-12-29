@@ -19,6 +19,7 @@ const manifest = z.strictObject({
       method: z.string(),
       range_coverage: z.number().nullable(),
       average_error: z.record(z.string(), z.number()),
+      tested_from: z.int().optional(),
     })
     .optional(),
 });
@@ -55,6 +56,12 @@ const forecasts = z.array(
     past_error: z.number().nullable(),
   }),
 );
+const jump = { iso3: z.string(), indicator: z.string(), year: z.int() };
+const quality = z.strictObject({
+  omitted: z.array(z.strictObject({ iso3: z.string(), indicator: z.string(), name: z.string(), last_year: z.int() })),
+  rejected: z.array(z.strictObject({ ...jump, value: z.number() })),
+  jumps: z.array(z.strictObject({ ...jump, name: z.string(), before: z.number(), after: z.number() })),
+});
 const changes = z.array(
   z.strictObject({
     date: day, iso3: z.string(), section: z.string(), before: z.unknown(), after: z.unknown(),
@@ -97,12 +104,14 @@ export const FILES = {
   scores: ["scores/scores.json", scores],
   indicators: ["scores/indicators.json", indicators],
   forecasts: ["forecasts/forecasts.json", forecasts],
+  quality: ["quality.json", quality],
 } as const;
 
 export type Manifest = z.infer<typeof manifest>;
 export type ScoreRow = z.infer<typeof scores>[number];
 export type IndicatorRow = z.infer<typeof indicators>[number];
 export type ForecastRow = z.infer<typeof forecasts>[number];
+export type Quality = z.infer<typeof quality>;
 export type Country = z.infer<typeof country>;
 export type Change = z.infer<typeof changes>[number];
 
@@ -111,6 +120,7 @@ export interface Core {
   scores: ScoreRow[];
   indicators: IndicatorRow[];
   forecasts: ForecastRow[];
+  quality: Quality;
 }
 
 const cache = new Map<string, Promise<unknown>>();
@@ -140,13 +150,14 @@ async function required<T>(path: string, schema: z.ZodType<T>): Promise<T> {
 }
 
 export const loadCore = async (): Promise<Core> => {
-  const [m, s, i, f] = await Promise.all([
+  const [m, s, i, f, q] = await Promise.all([
     required(FILES.manifest[0], FILES.manifest[1]),
     required(FILES.scores[0], FILES.scores[1]),
     required(FILES.indicators[0], FILES.indicators[1]),
     required(FILES.forecasts[0], FILES.forecasts[1]),
+    required(FILES.quality[0], FILES.quality[1]),
   ]);
-  return { manifest: m, scores: s, indicators: i, forecasts: f };
+  return { manifest: m, scores: s, indicators: i, forecasts: f, quality: q };
 };
 export const loadCountry = (iso3: string) => load(`countries/${iso3}.json`, country);
 export const loadChanges = () => load("changes.json", changes);

@@ -5,7 +5,7 @@ import { fileURLToPath } from "node:url";
 
 const FIXTURES = fileURLToPath(new URL("../../tests/fixtures/data/", import.meta.url));
 const REAL = fileURLToPath(new URL("../public/data/", import.meta.url));
-const SCREENS = ["/", "/country/JPN", "/compare?c=JPN,IND", "/forecast?c=JPN", "/travel", "/changes", "/method"];
+const SCREENS = ["/", "/?map=3d", "/country/JPN", "/compare?c=JPN,IND", "/forecast?c=JPN", "/travel", "/changes", "/method"];
 
 async function useSample(page: Page, broken?: string) {
   await page.route("**/data/**", (route) => {
@@ -111,3 +111,85 @@ for (const iso3 of ["SYR", "BGD", "JPN", "IND", "SGP"]) {
     expect(errors).toEqual([]);
   });
 }
+
+test("the 3D map opens, shows the same score as the list, and follows the weights", async ({ page }) => {
+  const errors = watchErrors(page);
+  await page.goto("/#/");
+  const canvas = page.locator(".stage canvas");
+  await expect(canvas).toHaveCount(0); // nothing heavy loads before it is asked for
+  await page.getByRole("button", { name: "3D map" }).click();
+  await expect(canvas).toBeVisible();
+  await expect(page).toHaveURL(/map=3d/);
+  await page.getByLabel("Find a country").selectOption({ label: "Singapore" });
+  const card = page.locator(".card");
+  const cells = page.getByRole("row", { name: /Singapore/ }).getByRole("cell");
+  const agrees = async () => {
+    const [rank, , score] = await cells.allInnerTexts(); // read together, so a redraw cannot mix two states
+    await expect(card).toContainText(`${score} out of 100, rank ${rank}`);
+    return score;
+  };
+  const before = await agrees();
+  await page.getByRole("slider", { name: /Environment/ }).fill("100");
+  await expect(cells.nth(2)).not.toHaveText(before);
+  await agrees();
+  await page.getByRole("button", { name: "Flat map" }).click();
+  await expect(canvas).toHaveCount(0);
+  expect(errors).toEqual([]);
+});
+
+test("a country can be picked on the 3D map itself, and the buttons move the view", async ({ page }) => {
+  await page.goto("/#/?map=3d");
+  const canvas = page.locator(".stage canvas");
+  const reset = page.getByRole("button", { name: "Reset view" });
+  await expect(reset).toBeEnabled();
+  await page.waitForTimeout(1500); // the blocks rise into place
+  const look = async () => (await canvas.screenshot()).toString("base64");
+  const start = await look();
+  for (const name of ["Zoom in", "Turn left"]) {
+    const before = await look();
+    await page.getByRole("button", { name }).click();
+    await expect.poll(look).not.toBe(before);
+  }
+  await reset.click();
+  await expect.poll(look).toBe(start);
+  const box = (await canvas.boundingBox())!;
+  await canvas.click({ position: { x: box.width * 0.5, y: box.height * 0.45 } });
+  await page.mouse.move(0, 0);
+  await expect(page.locator(".card")).toContainText(/out of 100, rank \d+/);
+  await page.getByRole("link", { name: "Open country page" }).click();
+  await expect(page).toHaveURL(/country\/[A-Z]{3}/);
+});
+
+test("a device without 3D graphics gets the flat map and a reason", async ({ page }) => {
+  await page.addInitScript(() => {
+    HTMLCanvasElement.prototype.getContext = (() => null) as never;
+  });
+  await page.goto("/#/?map=3d");
+  await expect(page.getByText("This device cannot show the 3D map")).toBeVisible();
+  await expect(page.getByRole("img", { name: /Map of Asia shaded/ })).toBeVisible();
+});
+
+test("the public files hold no draft words, and the page says they are under review", async ({ page, request }) => {
+  const drafted = JSON.parse(readFileSync(REAL + "countries/JPN.json", "utf-8"));
+  const served = await (await request.get("/data/countries/JPN.json")).text();
+  expect(drafted.history.status).toBe("draft");
+  expect(served).not.toContain(drafted.history.text.slice(0, 40));
+  expect(served).not.toContain(drafted.analysis.summary.slice(0, 40));
+  await page.goto("/#/country/JPN");
+  await expect(page.getByText("Under review").first()).toBeVisible();
+});
+
+test.describe("on a phone", () => {
+  test.use({ hasTouch: true, isMobile: true, viewport: { width: 390, height: 844 }, contextOptions: { reducedMotion: "reduce" } });
+  test("a finger tap on the 3D map picks a country, and the whole map fits", async ({ page }) => {
+    await page.goto("/#/?map=3d");
+    await expect(page.getByRole("button", { name: "Reset view" })).toBeEnabled();
+    const canvas = page.locator(".stage canvas");
+    await canvas.scrollIntoViewIfNeeded();
+    await page.waitForTimeout(500);
+    const box = (await canvas.boundingBox())!;
+    await page.touchscreen.tap(box.x + box.width * 0.5, box.y + box.height * 0.45);
+    await expect(page.locator(".card")).toContainText(/out of 100, rank \d+/);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
+  });
+});

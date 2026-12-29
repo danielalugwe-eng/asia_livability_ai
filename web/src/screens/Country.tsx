@@ -3,7 +3,7 @@ import { CartesianGrid, Line, LineChart, ResponsiveContainer, Tooltip, XAxis, YA
 import { Source } from "../components";
 import { loadCountry, useLoaded, type Core, type Country } from "../lib/data";
 import { PILLARS, PILLAR_LABELS, rankRows } from "../lib/score";
-import { SCORE_SOURCE, factLabel, nameOf, scoreLabel, show, useChoices } from "../lib/view";
+import { SCORE_SOURCE, factLabel, nameOf, scoreLabel, show, showDrafts, useChoices } from "../lib/view";
 import { Problem } from "../App";
 import Draft from "../Draft";
 
@@ -49,7 +49,7 @@ function Written({ country }: { country: Country }) {
           {Object.entries(country.facts).map(([key, f]) => (
             <div key={key}>
               <dt>{FACT_LABELS[key]}</dt>
-              <dd>{f.value === null ? "Not available" : Array.isArray(f.value) ? f.value.join(", ") : f.value}</dd>
+              <dd>{f.value === null ? (f.status === "draft" && !showDrafts ? <em>Under review</em> : "Not available") : Array.isArray(f.value) ? f.value.join(", ") : f.value}</dd>
               {f.source_url && (
                 <dd className="source"><a href={f.source_url}>Source</a> · checked {f.checked} · <strong>{factLabel(f.next_check)}</strong></dd>
               )}
@@ -69,7 +69,8 @@ export default function CountryScreen({ core }: { core: Core }) {
   const { weights } = useChoices(core);
   const written = useLoaded(() => loadCountry(iso3), iso3);
   const latest = core.manifest.latest_year;
-  const mine = core.scores.filter((r) => r.iso3 === iso3);
+  const mine = core.scores.filter((r) => r.iso3 === iso3 && r.year <= latest);
+  const omitted = core.quality.omitted.filter((o) => o.iso3 === iso3);
   if (!mine.length) return <p>There is no country with the code {iso3}.</p>;
   const row = rankRows(core.scores.filter((r) => r.year === latest), weights).find((r) => r.iso3 === iso3)!;
   const trend = rankRows(mine.map((r) => ({ ...r, iso3: String(r.year) })), weights)
@@ -95,6 +96,12 @@ export default function CountryScreen({ core }: { core: Core }) {
             </li>
           ))}
         </ul>
+        {omitted.length > 0 && (
+          <p>
+            Left out of this country’s score because the last figure is too old:{" "}
+            {omitted.map((o) => `${o.name.toLowerCase()} (${o.last_year})`).join(", ")}.
+          </p>
+        )}
         <Source source={SCORE_SOURCE} year={latest} label={label} />
       </section>
 

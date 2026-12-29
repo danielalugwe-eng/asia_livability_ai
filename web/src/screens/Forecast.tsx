@@ -25,7 +25,7 @@ export default function Forecast({ core }: { core: Core }) {
       {test?.range_coverage != null && (
         <p className="notice">
           The range was meant to hold the real value about 80% of the time. In tests on past years it did so{" "}
-          {Math.round(test.range_coverage * 100)}% of the time, so read it as too narrow.
+          {Math.round(test.range_coverage * 100)}% of the time.{test.range_coverage < 0.75 && " Read it as too narrow."}
         </p>
       )}
       {!iso3 ? <p>Choose a country.</p> : !future.some((r) => r.middle !== null) ? (
