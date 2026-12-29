@@ -1,0 +1,161 @@
+"""python -m livability refresh [--country SYR] | approve SYR   (with PYTHONPATH=src)"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import sys
+from datetime import date
+from pathlib import Path
+
+import yaml
+from jsonschema import Draft202012Validator, FormatChecker
+
+from livability import build, forecast, sources
+
+ROOT = Path(__file__).resolve().parents[2]
+OUT = ROOT / "web" / "public" / "data"
+CACHE = ROOT / "data" / "cache"
+GOALPOSTS = ROOT / "config" / "goalposts.json"
+
+
+def validate(name: str, data) -> None:
+    schema = json.loads((ROOT / "schemas" / f"{name}.schema.json").read_text(encoding="utf-8"))
+    Draft202012Validator(schema, format_checker=FormatChecker()).validate(data)
+
+
+def write_json(path: Path, data) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    temp = path.with_suffix(".tmp")
+    temp.write_text(json.dumps(data, separators=(",", ":")) + "\n", encoding="utf-8", newline="\n")
+    temp.replace(path)
+
+
+def load_goalposts(obs) -> dict:
+    """Calculated once, then reused so a refresh never moves the scale."""
+    if GOALPOSTS.exists():
+        return json.loads(GOALPOSTS.read_text(encoding="utf-8"))
+    saved = {
+        "version": date.today().isoformat(),
+        "limits": build.goalposts_for(build.INDICATORS, obs),
+    }
+    GOALPOSTS.parent.mkdir(exist_ok=True)
+    GOALPOSTS.write_text(json.dumps(saved, indent=2) + "\n", encoding="utf-8", newline="\n")
+    return saved
+
+
+def refresh(out: Path, cache: Path, only: str | None) -> None:
+    cfg = yaml.safe_load((ROOT / "config.yaml").read_text(encoding="utf-8"))
+    countries, weights = list(cfg["countries"]), cfg["pillar_weights"]
+    if only:
+        if only not in countries:
+            raise sources.SourceError(f"Unknown country code: {only}")
+        # Sources are one file per indicator, so drop today's copies and fetch them again.
+        for path in cache.glob("*"):
+            if path.name != "rowcounts.json":
+                path.unlink()
+    obs, counts = sources.collect(countries, cache)
+    goal = load_goalposts(obs)
+    end = int(
+        obs.loc[obs["indicator"].map(lambda c: build.INDICATORS[c].pillar).notna(), "year"].max()
+    )
+    filled = build.fill(obs, end)
+    scored = build.score_table(build.pillar_table(filled, goal["limits"], countries, end), weights)
+    latest = build.latest_year(scored)
+
+    def clean(value):
+        return None if value != value else float(value)
+
+    scores = [
+        {
+            "iso3": iso3,
+            "year": int(year),
+            "pillars": {p: clean(row[p]) for p in build.PILLARS},
+            "overall": clean(row["overall"]),
+            "rank": None if row["rank"] != row["rank"] else int(row["rank"]),
+        }
+        for (iso3, year), row in zip(scored.index, scored.to_dict("records"), strict=True)
+    ]
+    indicators = [
+        {
+            "iso3": r.iso3,
+            "year": r.year,
+            "indicator": r.indicator,
+            "value": round(r.value, 4),
+            "unit": build.INDICATORS[r.indicator].unit,
+            "status": r.status,
+            "source": "UNDP HDR 2026" if r.indicator.startswith("UNDP.") else "World Bank",
+        }
+        for r in filled.itertuples()
+    ]
+    forecasts, report = forecast.run(obs, goal["limits"], countries, weights, latest)
+    manifest = {
+        "build_date": date.today().isoformat(),
+        "latest_year": latest,
+        "goalpost_version": goal["version"],
+        "sample": False,
+        "sources": sources.SOURCES,
+        "countries": cfg["countries"],
+        "forecast_test": {
+            "method": report["chosen"],
+            "range_coverage": report["range_coverage"],
+            "average_error": report["average_error"],
+        },
+    }
+    files = {
+        "scores/scores.json": ("scores", scores),
+        "scores/indicators.json": ("indicators", indicators),
+        "forecasts/forecasts.json": ("forecasts", forecasts),
+        "manifest.json": ("manifest", manifest),
+    }
+    for name, data in files.values():  # check everything before replacing anything
+        validate(name, data)
+    for path, (_, data) in files.items():
+        write_json(out / path, data)
+    write_json(cache / "rowcounts.json", counts)
+    ranked = sum(1 for r in scores if r["year"] == latest and r["overall"] is not None)
+    print(f"Latest ranked year {latest}: {ranked} of {len(countries)} countries")
+    print("Forecast test:", json.dumps(report))
+
+
+def approve(out: Path, iso3: str) -> None:
+    path = out / "countries" / f"{iso3}.json"
+    if not path.exists():
+        raise sources.SourceError(f"No country file: {path}")
+    country = json.loads(path.read_text(encoding="utf-8"))
+    for part in [
+        country["history"],
+        country["analysis"],
+        *country["fun_facts"],
+        *country["places"],
+    ]:
+        part["status"] = "approved"
+    validate("country", country)
+    write_json(path, country)
+    print(f"Approved the draft text for {iso3}")
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(prog="livability")
+    commands = parser.add_subparsers(dest="command", required=True)
+    run = commands.add_parser("refresh")
+    run.add_argument("--country")
+    ok = commands.add_parser("approve")
+    ok.add_argument("country")
+    for command in (run, ok):
+        command.add_argument("--out", type=Path, default=OUT)
+        command.add_argument("--cache", type=Path, default=CACHE)
+    args = parser.parse_args(argv)
+    try:
+        if args.command == "refresh":
+            refresh(args.out, args.cache, args.country)
+        else:
+            approve(args.out, args.country)
+    except (sources.SourceError, ValueError) as exc:
+        print(f"Stopped, the last good files are unchanged: {exc}", file=sys.stderr)
+        return 1
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

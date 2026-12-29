@@ -44,6 +44,39 @@
           "licence"
         ]
       }
+    },
+    "countries": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "forecast_test": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "method",
+        "range_coverage",
+        "average_error"
+      ],
+      "properties": {
+        "method": {
+          "type": "string"
+        },
+        "range_coverage": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "average_error": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "number"
+          }
+        }
+      }
     }
   },
   "additionalProperties": false,
