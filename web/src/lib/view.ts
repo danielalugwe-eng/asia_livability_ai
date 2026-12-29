@@ -35,10 +35,12 @@ export const nameOf = (core: Core, iso3: string) => core.manifest.countries?.[is
 
 export type Label = "Current" | "Check due" | "Estimated";
 
+const estimated = new WeakMap<Core, Set<string>>();
 export function scoreLabel(core: Core, iso3: string, year: number): Label {
-  return core.indicators.some((r) => r.iso3 === iso3 && r.year === year && r.status !== "real")
-    ? "Estimated"
-    : "Current";
+  if (!estimated.has(core)) {
+    estimated.set(core, new Set(core.indicators.filter((r) => r.status !== "real").map((r) => r.iso3 + r.year)));
+  }
+  return estimated.get(core)!.has(iso3 + year) ? "Estimated" : "Current";
 }
 
 export const factLabel = (nextCheck: string): Label =>

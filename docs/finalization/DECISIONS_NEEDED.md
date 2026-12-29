@@ -1,7 +1,8 @@
 # Decisions needed from Daniel
 
 **D1, D2, D3, D4, D8 and D11 were approved as recommended on 2026-12-29** (`DECISION_LOG.md`, L06). They are
-kept here for the reasons. D5, D6, D7, D9 and D10 are still open. Numbers come from `DATA_ASSESSMENT.md`.
+kept here for the reasons. D3 was then replaced
+by Daniel's request for the newest data (L07). D5, D6, D7, D9 and D10 are still open. Numbers come from `DATA_ASSESSMENT.md`.
 
 ## D1. What happens to an indicator with no recent data?
 

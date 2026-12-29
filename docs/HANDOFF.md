@@ -91,7 +91,7 @@ Nothing below is committed. The owner said "no commit yet" for Wave 2 and the pi
 - Schemas: `schemas/country.schema.json` (status `approved` or `draft`),
   `schemas/manifest.schema.json` (optional `countries` and `forecast_test`).
 - Site: `web/` (seven screens: Explore, Country, Compare, Forecast, Travel, Changes,
-  Method, plus Map). `web/src/assets/asia.json` is Natural Earth data, public domain.
+  Method, plus Map). `web/src/assets/globe.json` is Natural Earth data, public domain.
 - Data: `web/public/data/` with `manifest.json`, `scores/`, `forecasts/`, `countries/`
   (SYR, BGD, JPN, IND, SGP) and `changes.json` (15 rows). Photos in `web/public/photos/`
   (BGD 2, IND 5, JPN 2, SGP 1). All 10 photos were checked for author and licence, at 1280 px.

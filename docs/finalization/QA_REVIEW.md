@@ -1,0 +1,19 @@
+# Independent review, 2026-12-29
+
+A separate agent reviewed commits `8e2b7ec`, `3577561` and `9b9325f` in its own copy, without changing them.
+It reproduced all 1,222 scores with its own code. It passed the forecast work and failed four other areas.
+The lead fixed the findings below. The fixes have tests, but no independent reviewer has checked them yet.
+
+| # | Level | Finding | What was done |
+|---|---|---|---|
+| 1 | High | Clicking the 3D map picked the wrong country for 40 of 46 countries. The white outlines caught the clicks, and the old test accepted any country | That map is gone. On the new globe, outlines cannot be clicked. A browser test clicks 15 countries and checks each name |
+| 2 | Medium | 11 unapproved values were public in the list of changes | Those entries are left out of the public build. Unit and browser tests |
+| 3 | Medium | Impossible values such as a life expectancy of 660 were accepted | Every indicator has a possible range. A value outside it stops the run |
+| 4 | Medium | Scores jump in the year an indicator first appears (30 of 38 cases by over 1 point) | Not changed: filling the earlier years would invent data. The Method page explains it, and country pages show when each figure starts |
+| 5 | Low | A cut-off download was not retried, and an unusable reply was kept for the day | Both fixed, with tests |
+| 6 | Low | A swipe that started on the 3D map did not scroll the page | The globe leaves up and down swipes to the page. The setting is tested, a real phone is not |
+| 7 | Low | Back from a country page lost the chosen country | It is kept in the address. Browser test |
+| 8 | Low | Three wrong claims in the README and test results | Corrected |
+
+The reviewer did not check live downloads, a clean Python install, CI, real phones, Safari, Firefox,
+a real screen reader, package advisories or the truth of the country texts.

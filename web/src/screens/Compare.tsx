@@ -1,7 +1,8 @@
 import { useId } from "react";
-import { CountrySelect, Source, YearSelect } from "../components";
+import { Bar, CountrySelect, Legend, Panel, PillarIcon, Source, YearSelect } from "../components";
 import type { Core } from "../lib/data";
-import { PILLARS, PILLAR_LABELS, overallScore } from "../lib/score";
+import { PILLARS, PILLAR_LABELS, overallScore, type Pillar } from "../lib/score";
+import { SmallGlobe } from "../Stage";
 import { SCORE_SOURCE, nameOf, scoreLabel, show, useChoices } from "../lib/view";
 
 export default function Compare({ core }: { core: Core }) {
@@ -27,18 +28,35 @@ export default function Compare({ core }: { core: Core }) {
   return (
     <>
       <h1>Compare</h1>
-      <fieldset>
+      <p className="lead">Put countries side by side, or one country beside its own past.</p>
+      <fieldset className="panel choose">
         <legend>What to compare</legend>
-        <label><input type="radio" name={id} checked={!then} onChange={() => set({ mode: null })} /> Countries in the same year</label>
-        <label><input type="radio" name={id} checked={then} onChange={() => set({ mode: "then" })} /> One country, then and now</label>
+        <label className="pill"><input type="radio" name={id} checked={!then} onChange={() => set({ mode: null })} /> Countries in the same year</label>
+        <label className="pill"><input type="radio" name={id} checked={then} onChange={() => set({ mode: "then" })} /> One country, then and now</label>
         {Array.from({ length: then ? 1 : Math.min(4, chosen.length + 1) }, (_, i) => (
           <CountrySelect key={i} core={core} value={chosen[i] ?? ""} label={`Country ${i + 1}`} onChange={(v) => pick(i, v)} />
         ))}
         {then && <YearSelect years={years} value={earlier} label="Then" onChange={(y) => set({ y0: String(y) })} />}
         <YearSelect years={years} value={selected} label={then ? "Now" : "Year"} onChange={(y) => set({ y: String(y) })} />
       </fieldset>
-      {rows.length < 2 ? <p>Choose {then ? "a country" : "at least two countries"}.</p> : (
-        <>
+      {rows.length < 2 ? <p className="hint">Choose {then ? "a country" : "at least two countries"}.</p> : (
+        <div className="grid">
+          <Panel icon="scale" title="Side by side">
+            {([["Overall", null], ...PILLARS.map((p) => [PILLAR_LABELS[p], p])] as [string, Pillar | null][]).map(([text, p]) => (
+              <div key={text} className="versus">
+                <h3>{p && <PillarIcon pillar={p} />} {text}</h3>
+                <ul className="bars">
+                  {rows.map((r) => {
+                    const score = p ? r.pillars?.[p] ?? null : r.overall;
+                    return <li key={r.iso3 + r.year}><span>{then ? r.year : nameOf(core, r.iso3)}</span><Bar score={score} /><b>{show(score)}</b></li>;
+                  })}
+                </ul>
+              </div>
+            ))}
+            <Legend of="Scores" />
+          </Panel>
+          <SmallGlobe core={core} year={selected} weights={weights} codes={rows.map((r) => r.iso3)} label={`Globe showing ${[...new Set(rows.map((r) => nameOf(core, r.iso3)))].join(", ")}`} />
+          <Panel icon="layers" title="Exact numbers" className="wide">
           <div className="scroll" tabIndex={0} role="region" aria-label="Comparison table">
             <table>
               <thead>
@@ -54,7 +72,8 @@ export default function Compare({ core }: { core: Core }) {
             </table>
           </div>
           <Source source={SCORE_SOURCE} year={then ? `${earlier} and ${selected}` : selected} label={rows.some((r) => scoreLabel(core, r.iso3, r.year) === "Estimated") ? "Estimated" : "Current"} />
-        </>
+          </Panel>
+        </div>
       )}
     </>
   );

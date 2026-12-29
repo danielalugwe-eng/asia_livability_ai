@@ -11,13 +11,14 @@ export default function Travel({ core }: { core: Core }) {
   return (
     <>
       <h1>Travel</h1>
-      <p>Check your government’s travel advice before you plan a trip.</p>
+      <p className="lead">Places worth the trip.</p>
+      <p className="notice">Check your government’s travel advice before you plan a trip.</p>
       <CountrySelect core={core} value={iso3} label="Country" onChange={(v) => set({ c: v || null })} />
-      {error ? <Problem message={error} /> : !iso3 ? <p>Choose a country.</p> : data === undefined ? <p>Loading…</p> : !data?.places.length ? (
+      {error ? <Problem message={error} /> : !iso3 ? <p className="hint">Choose a country.</p> : data === undefined ? <p>Loading…</p> : !data?.places.length ? (
         <p>{data && !showDrafts ? `Places for ${nameOf(core, iso3)} are under review.` : `No places recorded yet for ${nameOf(core, iso3)}.`}</p>
       ) : (
-        data.places.map((place) => (
-          <article key={place.name}>
+        <div className="cards">{data.places.map((place) => (
+          <article key={place.name} className="panel">
             <Draft status={place.status}>
               <h2>{place.name}</h2>
               {place.photo && (
@@ -31,7 +32,7 @@ export default function Travel({ core }: { core: Core }) {
               <p className="source"><a href={place.source_url}>Source</a> · checked {place.checked} · <strong>{factLabel(yearAfter(place.checked))}</strong></p>
             </Draft>
           </article>
-        ))
+        ))}</div>
       )}
     </>
   );

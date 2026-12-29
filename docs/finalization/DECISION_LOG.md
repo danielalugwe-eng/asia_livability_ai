@@ -10,6 +10,8 @@ Only Daniel decides. Decisions made before 2026-12-29 stay in `docs/DECISIONS.md
 | L04 | 2026-12-29 | Pushing, merging into `main`, publishing, spending and new dependencies each need explicit approval | Master prompt, section 12 |
 | L05 | 2026-12-29 | Add an interactive 3D map of the Asian countries, and 3D features on the dashboard and other analysis screens. It must be simple and easy to use | Daniel's message |
 | L06 | 2026-12-29 | Start the plan: save locally (D4), leave expired indicators out of every year (D1, option 2), constant prices (D2), headline year with mostly real values (D3), archive the old app (D8), install the 3D packages (D11), build the 3D map | "yes, start and build the 3D map" |
+| L07 | 2026-12-29 | Use the newest figures. This replaces D3: the headline year moves from 2024 to 2025 | "our analysis should be recent. We should be using recent data as much as we can" |
+| L08 | 2026-12-29 | Redesign the site: whole world shown with Asia set apart, modern look, colour grading, animated icons and buttons. A design strategist leads the look and chooses the best GitHub examples. "5D" is read as position, height, colour and time | Daniel's message |
 
 L06 ended the older "no commit yet" rule for local commits. Pushing still needs its own approval.
 

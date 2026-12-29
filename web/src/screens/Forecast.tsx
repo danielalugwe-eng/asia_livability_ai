@@ -1,7 +1,10 @@
 import { Area, CartesianGrid, ComposedChart, Line, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
-import { CountrySelect, Source } from "../components";
+import { CountrySelect, Panel, Source } from "../components";
+import { AXIS, GRID, LINE, TIP } from "../lib/chart";
 import type { Core } from "../lib/data";
+import { DEFAULT_WEIGHTS } from "../lib/score";
 import { nameOf, show, useChoices } from "../lib/view";
+import { SmallGlobe } from "../Stage";
 
 const METHODS = { no_change: "No change", damped_trend: "Damped trend", ridge: "Ridge regression" };
 
@@ -20,31 +23,37 @@ export default function Forecast({ core }: { core: Core }) {
   return (
     <>
       <h1>Forecast</h1>
+      <p className="lead">Where could a country’s score go in the next five years?</p>
       <CountrySelect core={core} value={iso3} label="Country" onChange={(v) => set({ c: v || null })} />
-      <p>Forecasts use the default weights. They are estimates, not promises.</p>
+      <p className="hint">Forecasts use the default weights. They are estimates, not promises.</p>
       {test?.range_coverage != null && (
         <p className="notice">
           The range was meant to hold the real value about 80% of the time. In tests on past years it did so{" "}
           {Math.round(test.range_coverage * 100)}% of the time.{test.range_coverage < 0.75 && " Read it as too narrow."}
         </p>
       )}
-      {!iso3 ? <p>Choose a country.</p> : !future.some((r) => r.middle !== null) ? (
+      {!iso3 ? <p className="hint">Choose a country.</p> : !future.some((r) => r.middle !== null) ? (
         <p>Not enough data to forecast {nameOf(core, iso3)}.</p>
       ) : (
-        <>
-          <ResponsiveContainer width="100%" height={300}>
+        <div className="grid">
+          <Panel icon="trending-up" title={`${nameOf(core, iso3)}, ${past[0].year} to ${latest + 5}`}>
+          <ResponsiveContainer width="100%" height={320}>
             <ComposedChart data={data} margin={{ top: 8, right: 12, bottom: 0, left: -20 }} accessibilityLayer>
-              <CartesianGrid stroke="#e1e0d9" vertical={false} />
-              <XAxis dataKey="year" />
-              <YAxis domain={[0, 100]} />
-              <Tooltip />
-              <Area dataKey="range" name="Range" fill="#9ec5f4" fillOpacity={0.5} stroke="none" isAnimationActive={false} />
-              <Line dataKey="actual" name="Actual" stroke="#2a78d6" strokeWidth={2} dot={false} isAnimationActive={false} />
-              <Line dataKey="middle" name="Forecast" stroke="#2a78d6" strokeWidth={2} strokeDasharray="6 4" dot={false} isAnimationActive={false} />
+              <CartesianGrid stroke={GRID} vertical={false} />
+              <XAxis dataKey="year" {...AXIS} />
+              <YAxis domain={[0, 100]} {...AXIS} />
+              <Tooltip {...TIP} />
+              <Area dataKey="range" name="Range" fill={LINE} fillOpacity={0.25} stroke="none" isAnimationActive={false} />
+              <Line dataKey="actual" name="Actual" stroke={LINE} strokeWidth={2.5} dot={false} isAnimationActive={false} />
+              <Line dataKey="middle" name="Forecast" stroke="#FFB08C" strokeWidth={2.5} strokeDasharray="6 4" dot={false} isAnimationActive={false} />
             </ComposedChart>
           </ResponsiveContainer>
-          <p>Solid line: actual. Dashed line: forecast. Shaded area: range.</p>
+          <ul className="legend"><li><span className="solid-line" />Actual</li><li><span className="dash-line" />Forecast</li><li><span className="band" />Likely range</li></ul>
           <p>Method: <strong>{METHODS[future[0].method]}</strong></p>
+          </Panel>
+          <SmallGlobe core={core} year={latest} weights={DEFAULT_WEIGHTS} codes={[iso3]} label={`Globe showing ${nameOf(core, iso3)}`} />
+          <Panel icon="layers" title="Exact numbers" className="wide">
+          <div className="scroll" tabIndex={0} role="region" aria-label="Forecast table">
           <table>
             <thead><tr><th>Year</th><th>Middle</th><th>Low</th><th>High</th><th>Past error</th></tr></thead>
             <tbody>
@@ -53,8 +62,10 @@ export default function Forecast({ core }: { core: Core }) {
               ))}
             </tbody>
           </table>
+          </div>
           <Source source="Model on World Bank and UNDP data" year={`${latest + 1}–${latest + 5}`} label="Estimated" />
-        </>
+          </Panel>
+        </div>
       )}
     </>
   );

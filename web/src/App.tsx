@@ -1,5 +1,6 @@
 import { Component, lazy, Suspense, type ReactNode } from "react";
 import { NavLink, Route, Routes, useLocation } from "react-router";
+import Icon, { type IconName } from "./Icon";
 import { loadCore, useLoaded } from "./lib/data";
 import Changes from "./screens/Changes";
 import Compare from "./screens/Compare";
@@ -10,6 +11,11 @@ import Travel from "./screens/Travel";
 // The chart library is large, so it loads only on the screens that draw charts.
 const CountryScreen = lazy(() => import("./screens/Country"));
 const Forecast = lazy(() => import("./screens/Forecast"));
+
+const SCREENS: [string, string, IconName][] = [
+  ["/", "Explore", "compass"], ["/compare", "Compare", "scale"], ["/forecast", "Forecast", "trending-up"],
+  ["/travel", "Travel", "plane"], ["/changes", "Changes", "history"], ["/method", "Method", "book-open"],
+];
 
 export function Problem({ message }: { message: string }) {
   return (
@@ -38,24 +44,21 @@ export default function App() {
   return (
     <>
       <header>
-        <p className="brand">Asia Livability</p>
+        <p className="brand"><Icon name="globe" size={24} /> Asia Livability</p>
         <nav aria-label="Screens">
-          <NavLink to={to("/")} end>Explore</NavLink>
-          <NavLink to={to("/compare")}>Compare</NavLink>
-          <NavLink to={to("/forecast")}>Forecast</NavLink>
-          <NavLink to={to("/travel")}>Travel</NavLink>
-          <NavLink to={to("/changes")}>What changed</NavLink>
-          <NavLink to={to("/method")}>Data and method</NavLink>
+          {SCREENS.map(([path, text, icon]) => (
+            <NavLink key={path} to={to(path)} end={path === "/"}><Icon name={icon} /><span>{text}</span></NavLink>
+          ))}
         </nav>
       </header>
-      <main>
+      <main key={pathname} className={pathname === "/" ? "full" : undefined}>
         {core?.manifest.sample && <p className="notice">Sample data. These countries and numbers are invented.</p>}
         {error ? (
           <Problem message={error} />
         ) : !core ? (
           <p>Loading data…</p>
         ) : (
-          <Boundary key={pathname}>
+          <Boundary>
             <Suspense fallback={<p>Loading…</p>}>
             <Routes>
               <Route path="/" element={<Explore core={core} />} />

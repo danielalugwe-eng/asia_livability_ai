@@ -4,12 +4,15 @@
 
 Local commits only, on `living-profiles`. Nothing has been pushed since `b1da668`.
 
-- **Numbers:** headline year 2024, 46 of 47 countries ranked (not PRK). No country moves over 1 point
-  between 2024 and 2025. 52 expired series are left out and named on the country pages.
-- **Forecast:** ridge, average error 1.30 on 2019 to 2023, against 1.73 for "no change". The 80% range held 77% of the time.
-- **Site:** 3D map on Explore, and no draft text in the public build. Results: `finalization/TEST_RESULTS.md`.
-- **Next:** independent review, Daniel tries the 3D map (T19), then 3D on the other screens (T20) and
-  new numbers in the 5 pilot analyses (T11), which still quote the old scores.
+- **Numbers:** headline year 2025, 46 of 47 countries ranked (not PRK), from a live download on 2026-12-29.
+  52 expired series are left out. Every country page shows the year of each figure.
+- **Forecast:** ridge, average error 1.30 from 2019, against 1.73 for "no change". The 80% range held 77% of the time.
+- **Site:** new design (`finalization/DESIGN.md`): a globe with Asia raised, a play button for the years, colour by
+  topic, and small globes on Country, Compare and Forecast. Results: `finalization/TEST_RESULTS.md`.
+- **Independent review of the first 3D map and the number fixes:** 8 findings, all handled
+  (`finalization/QA_REVIEW.md`). The new design has not had its own independent review yet.
+- **Next:** Daniel looks at the new design; independent review of it (T21); new numbers in the 5 pilot
+  analyses (T11), which still quote the old scores.
 
 The sections below record earlier work. Where they differ, this section is right.
 
@@ -64,16 +67,11 @@ remains. All text is `draft`. The other 42 countries are not started.
 
 ## Open problems
 
-- Latest ranked year is 2025 with 45 of 47 countries. PRK and YEM are unranked.
 - 52% of the 2025 values are carried forward from earlier years.
 - `refresh --country` downloads every source again, then rebuilds all countries.
 - Exchange rates and Wikidata facts are not collected yet. They belong to the country files in Wave 3.
-- `src/train.py` does not import where `setuptools` is missing, because `mlflow` needs `pkg_resources`.
-- `README.md` still describes Docker, DVC and AWS. Wave 5 rewrites it.
-
 - The site downloads `indicators.json` (2.9 MB) on the first visit, and one script is over 500 kB.
-- Hidden drafts are still readable in the JSON files. Wave 4 should strip them from the public build.
-- CI does not yet build or test `web/`. Wave 5 adds it.
+- CI has never run, because nothing was pushed since it was rewritten.
 
 ## Countries
 

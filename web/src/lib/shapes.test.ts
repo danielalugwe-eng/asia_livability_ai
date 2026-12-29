@@ -1,26 +1,22 @@
 import { describe, expect, it } from "vitest";
-import { blocks, height, step, STEPS, FLAT } from "./shapes";
+import { elsewhere, outlines } from "./shapes";
 
-describe("3D map blocks", () => {
-  it("rise in proportion to the score, from zero", () => {
-    expect(height(80)).toBeCloseTo(2 * height(40));
-    expect(height(100)).toBeGreaterThan(height(99));
+const middle = (iso3: string) => {
+  const points = outlines.find((o) => o.iso3 === iso3)!.d.match(/-?[\d.]+,-?[\d.]+/g)!.map((p) => p.split(",").map(Number));
+  return [0, 1].map((k) => points.reduce((sum, p) => sum + p[k], 0) / points.length);
+};
+
+describe("the flat map", () => {
+  it("draws all 47 countries inside the picture", () => {
+    expect(outlines).toHaveLength(47);
+    for (const { iso3 } of outlines) {
+      const [x, y] = middle(iso3);
+      expect(x > 0 && x < 800 && y > 0 && y < 520, iso3).toBe(true);
+    }
+    expect(elsewhere).not.toMatch(/NaN|Infinity/);
   });
-  it("stay flat without a score", () => {
-    expect(height(null)).toBe(FLAT);
-    expect(FLAT).toBeLessThan(height(5));
-  });
-  it("use the same five colours as the flat map", () => {
-    expect([0, 20, 40, 60, 80, 100].map(step)).toEqual([...STEPS, STEPS[4]]);
-  });
-  it("cover all 47 countries, with a column for the ones too small to see", () => {
-    expect(new Set(blocks.map((b) => b.iso3)).size).toBe(47);
-    expect(blocks.every((b) => b.polygons.length > 0)).toBe(true);
-    expect(blocks.filter((b) => b.column).map((b) => b.iso3).sort()).toEqual(["BHR", "MDV", "SGP"]);
-  });
-  it("put north at the top and east on the right", () => {
-    const at = (iso3: string) => blocks.find((b) => b.iso3 === iso3)!.centre;
-    expect(at("JPN")[0]).toBeGreaterThan(at("TUR")[0]);
-    expect(at("MNG")[1]).toBeGreaterThan(at("IDN")[1]);
+  it("puts north at the top and east on the right", () => {
+    expect(middle("JPN")[0]).toBeGreaterThan(middle("TUR")[0]);
+    expect(middle("MNG")[1]).toBeLessThan(middle("IDN")[1]);
   });
 });

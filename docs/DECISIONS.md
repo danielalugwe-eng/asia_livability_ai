@@ -20,5 +20,6 @@ Settled on 2026-12-25. Change one only with the owner's agreement.
 | Running the pipeline | `PYTHONPATH=src python -m livability refresh`, `... approve SYR` |
 | Expired indicators | Left out of that country's score in every year once the last figure is over 3 years old (2026-12-29) |
 | Money | Constant prices: World Bank `NY.GDP.PCAP.PP.KD` and UNDP income (2026-12-29) |
-| Headline year | Latest year with 40 ranked countries and at least half of the scored values real (2026-12-29) |
-| 3D | `three`, `@react-three/fiber`, `@react-three/drei`. Loads only when opened. A flat view and the numbers are always available (2026-12-29) |
+| Headline year | Latest year with 40 ranked countries. It uses the newest figure for each indicator, and the country page shows each year (2026-12-29, replaces a stricter rule from the same day) |
+| 3D | `three`, `@react-three/fiber`, `@react-three/drei`. The globe is the first view. A flat view and the numbers are always available (2026-12-29) |
+| Look | Dark sea, raised countries, one colour scale for all scores. See `finalization/DESIGN.md` (2026-12-29) |

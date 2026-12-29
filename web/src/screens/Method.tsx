@@ -1,3 +1,4 @@
+import { Panel, PillarIcon } from "../components";
 import { FILES, type Core } from "../lib/data";
 import { DEFAULT_WEIGHTS, PILLARS, PILLAR_LABELS } from "../lib/score";
 import { nameOf } from "../lib/view";
@@ -10,21 +11,25 @@ export default function Method({ core }: { core: Core }) {
   return (
     <>
       <h1>Data and method</h1>
-      <h2>How the score works</h2>
-      <ol>
+      <p className="lead">Where the numbers come from, and how they become one score.</p>
+      <div className="grid">
+      <Panel icon="scale" title="How the score works" className="wide">
+      <ol className="steps">
         <li>Each indicator is placed on a 0 to 100 scale between fixed limits. Where lower is better, the score is reversed.</li>
         <li>A pillar is the average of its available indicators, and needs at least half of them.</li>
         <li>The overall score is the weighted average of the pillars, and needs at least four.</li>
         <li>Gaps between real years are filled with a straight line. The last real value is carried forward for up to 3 years.</li>
         <li>If a country’s newest figure for an indicator is older than that, the indicator is left out of that country’s score in every year. The country page names it.</li>
         <li>GDP and income per person are in constant prices, so inflation does not count as progress.</li>
-        <li>The headline year is the latest one in which at least half of the scored values are real.</li>
+        <li>The headline score uses the newest figure for every indicator. Each country page shows the year of each figure.</li>
+        <li>Some series start later than others. In the year a series starts, a country’s score can move only because there is more to count. The country page shows when each figure starts.</li>
       </ol>
       <table>
         <thead><tr><th>Pillar</th><th>Default weight</th></tr></thead>
-        <tbody>{PILLARS.map((p) => <tr key={p}><td>{PILLAR_LABELS[p]}</td><td>{Math.round(DEFAULT_WEIGHTS[p] * 100)}%</td></tr>)}</tbody>
+        <tbody>{PILLARS.map((p) => <tr key={p}><td><PillarIcon pillar={p} /> {PILLAR_LABELS[p]}</td><td>{Math.round(DEFAULT_WEIGHTS[p] * 100)}%</td></tr>)}</tbody>
       </table>
-      <h2>Missing data</h2>
+      </Panel>
+      <Panel icon="search" title="Missing data">
       <p>In {manifest.latest_year}, {latest.filter((r) => r.overall === null).length} of {latest.length} countries have too little data to rank.</p>
       <p>{share}% of the {manifest.latest_year} indicator values are estimated from earlier years.</p>
       <p>
@@ -35,11 +40,16 @@ export default function Method({ core }: { core: Core }) {
         <summary>{core.quality.jumps.length} sudden jumps in the source data</summary>
         <ul>{core.quality.jumps.map((j) => <li key={j.iso3 + j.indicator + j.year}>{nameOf(core, j.iso3)}, {j.name.toLowerCase()}, {j.year}: {j.before.toLocaleString("en")} to {j.after.toLocaleString("en")}</li>)}</ul>
       </details>
-      <h2>Sources and licences</h2>
+      </Panel>
+      <Panel icon="landmark" title="Sources and licences">
       <ul>{manifest.sources.map((s) => <li key={s.name}><a href={s.url}>{s.name}</a>: {s.licence}</li>)}</ul>
       <p>Data built on {manifest.build_date}. Scoring limits version {manifest.goalpost_version}.</p>
-      <h2>Downloads</h2>
+      <p>Icons: <a href="./licences/lucide.txt">Lucide</a> (ISC licence). Map shapes: Natural Earth (public domain).</p>
+      </Panel>
+      <Panel icon="layers" title="Downloads" className="wide">
       <ul>{Object.values(FILES).map(([file]) => <li key={file}><a href={`./data/${file}`} download>{file}</a></li>)}</ul>
+      </Panel>
+      </div>
     </>
   );
 }
