@@ -1,0 +1,205 @@
+{
+  "iso3": "IND",
+  "name": "India",
+  "analysis_date": "2026-12-25",
+  "facts": {
+    "capital": {
+      "value": "New Delhi",
+      "status": "approved",
+      "source_url": "https://www.eoibucharest.gov.in/page/india-1",
+      "checked": "2026-12-25",
+      "next_check": "2027-12-25"
+    },
+    "population": {
+      "value": 1463865525,
+      "status": "draft",
+      "source_url": "https://api.worldbank.org/v2/country/IND/indicator/SP.POP.TOTL;PA.NUS.GDP.PLI;AG.SRF.TOTL.K2?format=json&source=2&date=2024:2025",
+      "checked": "2026-12-25",
+      "next_check": "2027-12-25"
+    },
+    "area_km2": {
+      "value": 3287263,
+      "status": "approved",
+      "source_url": "https://www.eoibucharest.gov.in/page/india-1",
+      "checked": "2026-12-25",
+      "next_check": "2027-12-25"
+    },
+    "languages": {
+      "value": [
+        "Hindi",
+        "English"
+      ],
+      "status": "approved",
+      "source_url": "https://www.eoibucharest.gov.in/page/india-1",
+      "checked": "2026-12-25",
+      "next_check": "2027-12-25"
+    },
+    "currency": {
+      "value": "Indian rupee (INR)",
+      "status": "approved",
+      "source_url": "https://www.wikidata.org/wiki/Q668",
+      "checked": "2026-12-25",
+      "next_check": "2027-12-25"
+    },
+    "exchange_rate": {
+      "value": 92.9027,
+      "status": "draft",
+      "source_url": "https://cdn.jsdelivr.net/npm/@fawazahmed0/currency-api@2026-12-25/v1/currencies/usd.json",
+      "checked": "2026-12-25",
+      "next_check": "2027-01-08"
+    },
+    "price_level": {
+      "value": 22.5814,
+      "status": "draft",
+      "source_url": "https://api.worldbank.org/v2/country/IND/indicator/SP.POP.TOTL;PA.NUS.GDP.PLI;AG.SRF.TOTL.K2?format=json&source=2&date=2024:2025",
+      "checked": "2026-12-25",
+      "next_check": "2027-12-25"
+    },
+    "hdi": {
+      "value": 0.7,
+      "status": "draft",
+      "source_url": "https://hdr.undp.org/sites/default/files/2026_HDR/HDR26_Composite_indices_complete_time_series.csv",
+      "checked": "2026-12-25",
+      "next_check": "2027-12-25"
+    }
+  },
+  "history": {
+    "text": "From about 2500 to 1900 BCE, one of the earliest urban cultures grew up across today's Pakistan and north-west India. The Maurya and Gupta empires, the Delhi Sultanate, the southern Vijayanagara kingdom and the Mughals were among the later powers. The East India Company gained wide control before the British Crown took over after the 1857 rebellion. Mahatma Gandhi led the Indian National Congress in a campaign for self-rule, and in 1947 British India was divided into India and Pakistan, both independent. In August 2023 an Indian spacecraft landed near the Moon's south pole. Narendra Modi started a third term as prime minister in 2024, heading a coalition.",
+    "status": "draft",
+    "checked": "2026-12-25",
+    "next_check": "2027-01-25",
+    "sources": [
+      "https://en.wikipedia.org/wiki/History_of_India",
+      "https://whc.unesco.org/en/list/241/",
+      "https://www.space.com/india-chandrayaan-3-moon-landing-success",
+      "https://www.universetoday.com/162816/chandrayaan-3-lands-successfully-on-the-moons-south-pole/",
+      "https://www.aljazeera.com/news/2024/6/9/indias-narendra-modi-sworn-in-as-countrys-prime-minister-for-a-third-term",
+      "https://www.kpbs.org/news/international/2024/06/09/indias-prime-minister-humbled-by-voters-is-sworn-in-again"
+    ]
+  },
+  "analysis": {
+    "summary": "India scored 61.26 in 2025, ranking 36th of 45 scored countries, up from 51.80 in 2020. Economy and health added most over five years. The one-year rise from 58.04 mostly reflects a missing hospital-bed figure, not a measured health improvement.",
+    "strengths": [
+      "Infrastructure and safety is the strongest pillar at 79.47 in 2025; 99.9% of people had electricity in 2024, and 70.0% used the internet in 2025.",
+      "Output per person (GDP, purchasing power parity) rose from 6,766 international dollars in 2020 to 11,825 in 2025, while unemployment fell from 7.86% to 4.22%.",
+      "Expected years of schooling rose from 8.71 in 2000 to 13.02 in 2025."
+    ],
+    "weaknesses": [
+      "Health spending was US$84.69 per person in 2023, and the last hospital-bed figure was 1.59 per 1,000 people in 2021.",
+      "Fine-particle air pollution averaged 54.05 micrograms per cubic metre in 2023, higher than 50.76 in 2000.",
+      "Adults averaged 7.33 years of schooling in 2025, far fewer than the 13.02 years expected for children."
+    ],
+    "what_changed": [
+      "2020 to 2025: overall score rose 9.46 points. With pillar weights, economy added about 4.4 points, health 4.2, infrastructure and safety 1.1 and education 0.4; environment took away 0.5.",
+      "2024 to 2025: overall score rose 3.22 points and rank moved from 37th to 36th. Health rose from 52.50 to 61.67 because hospital beds dropped out of the average; without that effect the overall rise is about 0.5 points.",
+      "Forecast: the middle estimate for 2030 is 65.73, with a range of 62.59 to 69.96."
+    ],
+    "uncertain": [
+      "Several 2025 values are estimated by carrying earlier figures forward, including life expectancy, infant mortality, health spending, air pollution, emissions, electricity, education spending and the homicide rate (last measured in 2022).",
+      "The health score for 2025 leaves out hospital beds, so it is not directly comparable with earlier years.",
+      "The forecast is a statistical estimate; its past average error for one year ahead was 1.24 points and for five years ahead 2.53 points."
+    ],
+    "status": "draft",
+    "sources": [
+      "https://api.worldbank.org/v2/country/IND/indicator/SP.POP.TOTL;PA.NUS.GDP.PLI;AG.SRF.TOTL.K2?format=json&source=2&date=2024:2025",
+      "https://hdr.undp.org/sites/default/files/2026_HDR/HDR26_Composite_indices_complete_time_series.csv"
+    ]
+  },
+  "fun_facts": [
+    {
+      "text": "At Hampi, once the Vijayanagara capital, over 1,600 structures still survive, from forts and temples to stables and water works.",
+      "source_url": "https://whc.unesco.org/en/list/241/",
+      "checked": "2026-12-25",
+      "status": "draft"
+    },
+    {
+      "text": "UNESCO added yoga, listed by India, to its list of humanity's intangible cultural heritage in 2016.",
+      "source_url": "https://ich.unesco.org/en/RL/yoga-01163",
+      "checked": "2026-12-25",
+      "status": "draft"
+    },
+    {
+      "text": "Kaziranga in Assam holds the largest single population of the Indian one-horned rhinoceros, a species once close to extinction.",
+      "source_url": "https://whc.unesco.org/en/list/337/",
+      "checked": "2026-12-25",
+      "status": "draft"
+    }
+  ],
+  "places": [
+    {
+      "name": "Taj Mahal, Agra",
+      "description": "A marble mausoleum in a large garden beside the Yamuna River, built by the Mughal emperor Shah Jahan for his wife Mumtaz Mahal.",
+      "source_url": "https://whc.unesco.org/en/list/252/",
+      "checked": "2026-12-25",
+      "status": "draft",
+      "fee": "Indian visitors Rs 50; SAARC and BIMSTEC visitors Rs 540; other foreign visitors Rs 1,100; mausoleum Rs 200 extra; under 15 free; closed Fridays (https://tajmahal.gov.in/ticketing.aspx)",
+      "season": null,
+      "photo": {
+        "file": "taj-mahal.jpg",
+        "author": "Joel Godwin",
+        "licence": "CC BY-SA 4.0",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Taj-Mahal.jpg"
+      }
+    },
+    {
+      "name": "Ajanta Caves",
+      "description": "A set of 30 Buddhist caves cut into a cliff over the Waghora River. Work happened in two periods, starting around the 2nd century BCE and resuming in the 5th century CE; some caves are painted.",
+      "source_url": "https://whc.unesco.org/en/list/242/",
+      "checked": "2026-12-25",
+      "status": "draft",
+      "fee": null,
+      "season": null,
+      "photo": {
+        "file": "ajanta-caves.jpg",
+        "author": "Marcin Białek",
+        "licence": "CC BY-SA 4.0",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Ajanta_caves_panorama_2010.jpg"
+      }
+    },
+    {
+      "name": "Hampi",
+      "description": "Remains of the capital of the Vijayanagara Empire (14th to 16th century) among rocky hills by the Tungabhadra River in Karnataka.",
+      "source_url": "https://whc.unesco.org/en/list/241/",
+      "checked": "2026-12-25",
+      "status": "draft",
+      "fee": null,
+      "season": null,
+      "photo": {
+        "file": "hampi.jpg",
+        "author": "Indrajit Das",
+        "licence": "CC BY-SA 3.0",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Stone_Chariot_in_Hampi_01.jpg"
+      }
+    },
+    {
+      "name": "Jaipur",
+      "description": "A walled city in the north-western state of Rajasthan, planned on a grid and largely built from 1727 to 1731 under Sawai Jai Singh II. The photo shows the Hawa Mahal.",
+      "source_url": "https://whc.unesco.org/en/list/1605/",
+      "checked": "2026-12-25",
+      "status": "draft",
+      "fee": null,
+      "season": null,
+      "photo": {
+        "file": "jaipur-hawa-mahal.jpg",
+        "author": "Marcin Białek",
+        "licence": "CC BY-SA 4.0",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Hawa_Mahal_2011.jpg"
+      }
+    },
+    {
+      "name": "Kaziranga National Park",
+      "description": "Floodplain grassland, pools and forest along the Brahmaputra in Assam, home to one-horned rhinos, tigers, elephants and many birds.",
+      "source_url": "https://whc.unesco.org/en/list/337/",
+      "checked": "2026-12-25",
+      "status": "draft",
+      "fee": null,
+      "season": null,
+      "photo": {
+        "file": "kaziranga.jpg",
+        "author": "Rakeshbarman",
+        "licence": "CC BY-SA 4.0",
+        "source_url": "https://commons.wikimedia.org/wiki/File:One_horned_rhino_at_Kaziranga.jpg"
+      }
+    }
+  ]
+}

@@ -1,0 +1,165 @@
+{
+  "iso3": "BGD",
+  "name": "Bangladesh",
+  "analysis_date": "2026-12-25",
+  "facts": {
+    "capital": {
+      "value": "Dhaka",
+      "status": "approved",
+      "source_url": "http://bdlaws.minlaw.gov.bd/act-367/section-24553.html",
+      "checked": "2026-12-25",
+      "next_check": "2027-12-25"
+    },
+    "population": {
+      "value": 175686899,
+      "status": "draft",
+      "source_url": "https://api.worldbank.org/v2/country/BGD/indicator/SP.POP.TOTL?format=json&date=2025",
+      "checked": "2026-12-25",
+      "next_check": "2027-12-25"
+    },
+    "area_km2": {
+      "value": 147570,
+      "status": "draft",
+      "source_url": "https://api.worldbank.org/v2/country/BGD/indicator/AG.SRF.TOTL.K2?format=json&mrv=1",
+      "checked": "2026-12-25",
+      "next_check": "2027-12-25"
+    },
+    "languages": {
+      "value": [
+        "Bangla"
+      ],
+      "status": "approved",
+      "source_url": "http://bdlaws.minlaw.gov.bd/act-367/section-24550.html",
+      "checked": "2026-12-25",
+      "next_check": "2027-12-25"
+    },
+    "currency": {
+      "value": "Bangladeshi taka (BDT)",
+      "status": "approved",
+      "source_url": "https://www.bb.org.bd/en/index.php/econdata/exchangerate",
+      "checked": "2026-12-25",
+      "next_check": "2027-12-25"
+    },
+    "exchange_rate": {
+      "value": 124.885311,
+      "status": "draft",
+      "source_url": "https://cdn.jsdelivr.net/npm/@fawazahmed0/currency-api@2026-12-25/v1/currencies/usd.json",
+      "checked": "2026-12-25",
+      "next_check": "2027-01-08"
+    },
+    "price_level": {
+      "value": 25.5802,
+      "status": "draft",
+      "source_url": "https://api.worldbank.org/v2/country/BGD/indicator/PA.NUS.GDP.PLI?format=json&date=2025",
+      "checked": "2026-12-25",
+      "next_check": "2027-12-25"
+    },
+    "hdi": {
+      "value": 0.681,
+      "status": "draft",
+      "source_url": "https://hdr.undp.org/sites/default/files/2026_HDR/HDR26_Composite_indices_complete_time_series.csv",
+      "checked": "2026-12-25",
+      "next_check": "2027-12-25"
+    }
+  },
+  "history": {
+    "text": "A mass uprising in 2024 ended Sheikh Hasina's government. An interim government then took charge of the country until a parliamentary election could be held, in February 2026. Hasina's Awami League was not allowed to take part in that vote. The Bangladesh Nationalist Party and its partners won 212 seats, and Tarique Rahman was sworn in as prime minister on 17 February. Later in 2026 the United Nations General Assembly agreed to delay Bangladesh's departure from the least developed country group by three years, to November 2029.",
+    "status": "draft",
+    "sources": [
+      "https://www.aljazeera.com/news/2026/2/17/incoming-bangladesh-pm-tarique-rahman-lawmakers-sworn-into-parliament",
+      "https://www.pbs.org/newshour/world/new-bangladesh-prime-minister-sworn-in-after-partys-landslide-win",
+      "https://en.prothomalo.com/bangladesh/addcsizr3s",
+      "https://thefinancialexpress.com.bd/economy/bangladeshs-ldc-graduation-deferred-by-three-years"
+    ],
+    "checked": "2026-12-25",
+    "next_check": "2027-01-25"
+  },
+  "analysis": {
+    "summary": "Bangladesh scored 50.13 in 2025, ranked 42nd of 45 countries. Since 2020 the score rose 3.91 points, mostly from the economy and wider electricity and internet access. Air pollution and low education and health spending hold it back.",
+    "strengths": [
+      "Electricity reaches 99.5% of the population (2024 value, carried into 2025); safety and infrastructure is the strongest pillar at 76.46.",
+      "GDP per person at purchasing power parity rose from US$6,641 in 2020 to US$10,154 in 2025; unemployment was 3.78% in 2025.",
+      "Life expectancy was 74.93 years in 2024 (carried into 2025), up from 62.05 in 2000."
+    ],
+    "weaknesses": [
+      "Fine-particle air pollution was 69.25 micrograms per cubic metre in 2023 (carried forward), worse than the scoring limit of 67.5, so this measure scores zero.",
+      "Education is the weakest pillar at 38.01: public education spending was 1.89% of GDP in 2025 and adults averaged 7.09 years of schooling.",
+      "Health spending was US$53.46 per person and there were 0.92 hospital beds per 1,000 people (2023 values, carried forward)."
+    ],
+    "what_changed": [
+      "2024 to 2025: the overall score barely moved (50.11 to 50.13). Economy rose from 55.84 to 56.52, while education fell from 38.99 to 38.01 as spending went from 2.03% to 1.89% of GDP.",
+      "2020 to 2025: the score rose from 46.22 to 50.13. The largest move was the economy (45.21 to 56.52), then safety and infrastructure (68.90 to 76.46) and health (40.50 to 42.79). Education fell from 40.15 to 38.01.",
+      "Internet use rose from 36.11% of people in 2020 to 53.42% in 2024.",
+      "2024 to 2026: an uprising ended Sheikh Hasina's government, an interim government followed, and an elected government took office in February 2026.",
+      "In 2026 the UN General Assembly moved Bangladesh's exit from the least developed country group from November 2026 to November 2029."
+    ],
+    "uncertain": [
+      "Several 2025 inputs are carried forward from 2023 or 2024, including life expectancy, electricity, internet use, air pollution and health spending.",
+      "No homicide data is used after 2021, and the 2019 to 2021 values are carried forward, so the safety and infrastructure pillar from 2022 rests only on electricity and internet access.",
+      "The forecast for 2030 is 54.01, with a range of 50.87 to 58.24 (ridge method). In past tests the ranges contained the actual score only about 65% of the time."
+    ],
+    "status": "draft",
+    "sources": [
+      "https://www.aljazeera.com/news/2026/2/17/incoming-bangladesh-pm-tarique-rahman-lawmakers-sworn-into-parliament",
+      "https://www.pbs.org/newshour/world/new-bangladesh-prime-minister-sworn-in-after-partys-landslide-win",
+      "https://en.prothomalo.com/bangladesh/addcsizr3s",
+      "https://thefinancialexpress.com.bd/economy/bangladeshs-ldc-graduation-deferred-by-three-years"
+    ]
+  },
+  "fun_facts": [
+    {
+      "text": "A survey covering 2023 and 2024 estimated 125 tigers in the Bangladeshi Sundarbans, up from 114 in 2018.",
+      "source_url": "http://news.mongabay.com/2024/10/tiger-population-census-in-bangladesh-shows-a-hopeful-upward-trend-in-the-sundarbans/",
+      "checked": "2026-12-25",
+      "status": "draft"
+    },
+    {
+      "text": "A 1988 constitutional amendment changed the English spelling of the capital's name from Dacca to Dhaka.",
+      "source_url": "http://bdlaws.minlaw.gov.bd/act-367/section-24553.html",
+      "checked": "2026-12-25",
+      "status": "draft"
+    }
+  ],
+  "places": [
+    {
+      "name": "The Sundarbans",
+      "description": "A very large mangrove forest of tidal rivers and islands, home to Bengal tigers. It joined the World Heritage list in 1997.",
+      "source_url": "https://whc.unesco.org/en/list/798/",
+      "checked": "2026-12-25",
+      "status": "draft",
+      "fee": null,
+      "season": null,
+      "photo": {
+        "file": "sundarbans.jpg",
+        "author": "Fabian Lambeck",
+        "licence": "CC BY-SA 4.0",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Axishirsche_in_den_Sundarbans.JPG"
+      }
+    },
+    {
+      "name": "Historic Mosque City of Bagerhat",
+      "description": "A historic town of brick mosques from the 15th century, including the Shait-Gumbad Mosque. It has been on the World Heritage list since 1985.",
+      "source_url": "https://whc.unesco.org/en/list/321/",
+      "checked": "2026-12-25",
+      "status": "draft",
+      "fee": null,
+      "season": null,
+      "photo": {
+        "file": "bagerhat.jpg",
+        "author": "মোয়ায মাহমুদ",
+        "licence": "CC BY-SA 4.0",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Sixty_Dome_Mosque,Bagerhat.jpg"
+      }
+    },
+    {
+      "name": "Buddhist Vihara at Paharpur",
+      "description": "Remains of a large Buddhist monastery from the Pala period. It has been on the World Heritage list since 1985.",
+      "source_url": "https://whc.unesco.org/en/list/322/",
+      "checked": "2026-12-25",
+      "status": "draft",
+      "fee": null,
+      "season": null,
+      "photo": null
+    }
+  ]
+}

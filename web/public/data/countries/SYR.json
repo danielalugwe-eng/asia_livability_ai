@@ -1,0 +1,137 @@
+{
+  "iso3": "SYR",
+  "name": "Syria",
+  "analysis_date": "2026-12-25",
+  "facts": {
+    "capital": {
+      "value": "Damascus",
+      "status": "draft",
+      "source_url": "https://www.wikidata.org/wiki/Q858",
+      "checked": "2026-12-25",
+      "next_check": "2027-12-25"
+    },
+    "population": {
+      "value": 25731836,
+      "status": "draft",
+      "source_url": "https://api.worldbank.org/v2/country/SYR/indicator/SP.POP.TOTL?format=json&date=2025",
+      "checked": "2026-12-25",
+      "next_check": "2027-12-25"
+    },
+    "area_km2": {
+      "value": 185180,
+      "status": "draft",
+      "source_url": "https://api.worldbank.org/v2/country/SYR/indicator/AG.SRF.TOTL.K2?format=json&mrv=1",
+      "checked": "2026-12-25",
+      "next_check": "2027-12-25"
+    },
+    "languages": {
+      "value": [
+        "Arabic"
+      ],
+      "status": "draft",
+      "source_url": "https://www.wikidata.org/wiki/Q858",
+      "checked": "2026-12-25",
+      "next_check": "2027-12-25"
+    },
+    "currency": {
+      "value": "Syrian pound (SYP); redenominated 1 January 2026, 100 old pounds = 1 new pound",
+      "status": "approved",
+      "source_url": "https://www.aljazeera.com/economy/2026/1/5/syrias-new-currency-removes-al-assad-family-images-seeks-to-boost-economy",
+      "checked": "2026-12-25",
+      "next_check": "2027-12-25"
+    },
+    "exchange_rate": {
+      "value": 134.5,
+      "status": "draft",
+      "source_url": "https://www.euronews.com/2026/12/24/year-after-syria-cuts-two-zeros-new-pound-weakens-as-inflation-hits-38",
+      "checked": "2026-12-25",
+      "next_check": "2027-01-08"
+    },
+    "price_level": {
+      "value": 21.54,
+      "status": "draft",
+      "source_url": "https://api.worldbank.org/v2/country/SYR/indicator/PA.NUS.GDP.PLI?format=json&mrv=1",
+      "checked": "2026-12-25",
+      "next_check": "2027-12-25"
+    },
+    "hdi": {
+      "value": 0.563,
+      "status": "draft",
+      "source_url": "https://hdr.undp.org/sites/default/files/2026_HDR/HDR26_Composite_indices_complete_time_series.csv",
+      "checked": "2026-12-25",
+      "next_check": "2027-12-25"
+    }
+  },
+  "history": {
+    "text": "Syria's land holds very old records: the Ebla clay tablets date from about 2500 BCE, and Ugarit used an alphabet by about 1300 BCE. Palmyra later grew rich on caravan trade under Rome. A civil war that began in 2011 caused heavy destruction, including in old Aleppo. President Bashar al-Assad was eventually ousted, and Ahmed al-Sharaa now leads the country. The United States repealed its Caesar Act sanctions in December 2025. In January 2026 a redenominated pound arrived. A new parliament first met in July 2026, and in August the Kurdish-led Syrian Democratic Forces announced their dissolution after merging into the army.",
+    "status": "draft",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Ebla_tablets",
+      "https://en.wikipedia.org/wiki/Ugaritic_alphabet",
+      "https://en.wikipedia.org/wiki/Palmyra",
+      "https://en.wikipedia.org/wiki/Ancient_Aleppo",
+      "https://www.euronews.com/2026/12/24/year-after-syria-cuts-two-zeros-new-pound-weakens-as-inflation-hits-38",
+      "https://www.aljazeera.com/economy/2026/1/5/syrias-new-currency-removes-al-assad-family-images-seeks-to-boost-economy",
+      "https://www.pbs.org/newshour/world/syria-welcomes-permanent-repeal-of-sweeping-u-s-sanctions-imposed-during-assad-regime",
+      "https://www.pbs.org/newshour/world/syrias-new-parliament-holds-first-session-since-ouster-of-ex-president-assad",
+      "https://aljazeera.com/news/2026/8/25/kurdish-led-forces-in-syria-dissolve-after-merging-with-the-army",
+      "https://aljazeera.com/news/2026/7/12/syrian-parliament-convenes-for-first-time-following-al-assads-overthrow",
+      "https://www.euronews.com/2026/08/26/syrias-main-kurdish-force-sdf-ceases-to-exist-after-army-merger",
+      "https://www.thenationalnews.com/news/mena/2025/12/20/syria-welcomes-repeal-of-sweeping-us-sanctions"
+    ],
+    "checked": "2026-12-25",
+    "next_check": "2027-01-25"
+  },
+  "analysis": {
+    "summary": "Syria scored 50.81 in 2025, ranked 41 of 45. The rise from 47.85 in 2024 comes mainly from the hospital beds figure dropping out of the health pillar, not from a proven improvement.",
+    "strengths": [
+      "Environment pillar 80.42 in 2025, helped by low CO2 emissions of 1.28 tonnes per person (2024 data).",
+      "Life expectancy was 72.56 years in 2024, up from 63.27 in 2015.",
+      "Access to electricity reached 89.3% of the population in 2024."
+    ],
+    "weaknesses": [
+      "Economy pillar 22.68 in 2025; GDP per person (PPP) was 4,905 international dollars (2022 value, carried forward).",
+      "Expected schooling was 7.42 years in 2025, down from 11.60 in 2010.",
+      "Health spending was 33.34 US dollars per person in 2023, down from 91.55 in 2010."
+    ],
+    "what_changed": [
+      "Past year: overall up from 47.85 to 50.81. Health rose from 50.49 to 59.72 because hospital beds (last real value 2021) is no longer carried forward in 2025.",
+      "Past five years: overall up from 47.17 in 2020 to 50.81. Health rose 9.42 points (largely the same data gap) and economy 7.51 points, from 15.17 to 22.68.",
+      "The safety and infrastructure pillar (61.38 in 2020) has had too little data since 2022 and is left out, which changes how the other pillars are weighted.",
+      "Education (40.46 to 40.39) and environment (80.40 to 80.42) barely moved between 2020 and 2025."
+    ],
+    "uncertain": [
+      "Several 2025 inputs are carried forward from earlier years, including GDP and income per person (2022), price level (2022), health spending (2023) and life expectancy (2024).",
+      "Comparisons across years are weak because the set of available indicators changes.",
+      "The forecast of 55.30 for 2030 (range 52.16 to 59.53) builds on this incomplete data.",
+      "Exchange rates differ: in late 2026 the official rate was about 134.5 new pounds per US dollar, while the parallel market reached about 157 to 158 on 17 December."
+    ],
+    "status": "draft",
+    "sources": [
+      "https://hdr.undp.org/sites/default/files/2026_HDR/HDR26_Composite_indices_complete_time_series.csv",
+      "https://api.worldbank.org/v2/country/SYR/indicator/SP.POP.TOTL?format=json&date=2025",
+      "https://www.euronews.com/2026/12/24/year-after-syria-cuts-two-zeros-new-pound-weakens-as-inflation-hits-38"
+    ]
+  },
+  "fun_facts": [
+    {
+      "text": "The Ugaritic alphabet, used in ancient Syria around 1400 to 1300 BCE, had 30 letters written with wedge marks pressed into clay.",
+      "source_url": "https://en.wikipedia.org/wiki/Ugaritic_alphabet",
+      "checked": "2026-12-25",
+      "status": "draft"
+    },
+    {
+      "text": "Archaeologists digging at ancient Ebla uncovered a royal archive: up to 1,800 whole clay tablets and thousands of broken pieces.",
+      "source_url": "https://en.wikipedia.org/wiki/Ebla_tablets",
+      "checked": "2026-12-25",
+      "status": "draft"
+    },
+    {
+      "text": "Damascus's Umayyad Mosque may be the longest-serving mosque that still keeps its first design.",
+      "source_url": "https://en.wikipedia.org/wiki/Umayyad_Mosque",
+      "checked": "2026-12-25",
+      "status": "draft"
+    }
+  ],
+  "places": []
+}

@@ -1,0 +1,167 @@
+{
+  "iso3": "SGP",
+  "name": "Singapore",
+  "analysis_date": "2026-12-25",
+  "facts": {
+    "capital": {
+      "value": "Singapore (city-state)",
+      "status": "draft",
+      "source_url": "https://www.wikidata.org/wiki/Q334",
+      "checked": "2026-12-25",
+      "next_check": "2027-12-25"
+    },
+    "population": {
+      "value": 6111175,
+      "status": "approved",
+      "source_url": "https://api.worldbank.org/v2/country/SGP/indicator/SP.POP.TOTL?format=json&date=2024:2025",
+      "checked": "2026-12-25",
+      "next_check": "2027-12-25"
+    },
+    "area_km2": {
+      "value": 744.3,
+      "status": "draft",
+      "source_url": "https://www.moh.gov.sg/others/resources-and-statistics/population-and-vital-statistics/",
+      "checked": "2026-12-25",
+      "next_check": "2027-12-25"
+    },
+    "languages": {
+      "value": [
+        "English",
+        "Malay",
+        "Mandarin Chinese",
+        "Tamil"
+      ],
+      "status": "draft",
+      "source_url": "https://www.wikidata.org/wiki/Q334",
+      "checked": "2026-12-25",
+      "next_check": "2027-12-25"
+    },
+    "currency": {
+      "value": "Singapore dollar (SGD)",
+      "status": "approved",
+      "source_url": "https://www.mas.gov.sg/currency/history-of-currency-in-singapore",
+      "checked": "2026-12-25",
+      "next_check": "2027-12-25"
+    },
+    "exchange_rate": {
+      "value": 1.29912935,
+      "status": "draft",
+      "source_url": "https://cdn.jsdelivr.net/npm/@fawazahmed0/currency-api@2026-12-25/v1/currencies/usd.json",
+      "checked": "2026-12-25",
+      "next_check": "2027-01-08"
+    },
+    "price_level": {
+      "value": 60.4907,
+      "status": "draft",
+      "source_url": "https://api.worldbank.org/v2/country/SGP/indicator/PA.NUS.GDP.PLI?format=json&date=2024:2025",
+      "checked": "2026-12-25",
+      "next_check": "2027-12-25"
+    },
+    "hdi": {
+      "value": 0.949,
+      "status": "draft",
+      "source_url": "https://hdr.undp.org/sites/default/files/2026_HDR/HDR26_Composite_indices_complete_time_series.csv",
+      "checked": "2026-12-25",
+      "next_check": "2027-12-25"
+    }
+  },
+  "history": {
+    "text": "Singapore's story goes back about 700 years. In 1819 Stamford Raffles landed, and a treaty let the British East India Company open a trading post. Japan occupied the island during the Second World War, and British rule returned in 1945. Singapore gained self-government in 1959, with Lee Kuan Yew as its first prime minister. It joined the Federation of Malaysia in 1963, then separated on 9 August 1965 to become an independent republic. The new state promoted a shared identity among its communities and looked outward for trade. In May 2024 Lawrence Wong succeeded Lee Hsien Loong as prime minister.",
+    "status": "draft",
+    "sources": [
+      "https://biblioasia.nlb.gov.sg/all-sections/vol-14-issue-4-jan-mar-2019-looking-back-at-700-years-singapore/",
+      "https://www.roots.gov.sg/en/stories-landing/stories/liberation-unrest-a-new-nation/story",
+      "https://www.aljazeera.com/news/2024/5/15/lawrence-wong-sworn-in-as-singapores-first-new-prime-minister-in-20-years",
+      "https://www.nbcnews.com/news/world/singapore-new-prime-minister-lawrence-wong-rcna152527"
+    ],
+    "checked": "2026-12-25",
+    "next_check": "2027-01-25"
+  },
+  "analysis": {
+    "summary": "Singapore ranked 4th of 45 scored countries in 2025, with an overall score of 84.47. Infrastructure, safety and the economy are strongest. Education and environment sit mid-table. The score slipped slightly over one and five years, mainly because of lower education and, over five years, environment scores.",
+    "strengths": [
+      "Safety and infrastructure scored 99.12 in 2025 (5th of 42): 97.4% of people used the internet. Electricity access of 100% and a homicide rate of 0.07 per 100,000 are carried forward from earlier years.",
+      "Economy scored 95.57 (3rd of 45): GDP per person at purchasing power parity was about 163,354 international dollars and unemployment 2.82% in 2025.",
+      "Health scored 86.06 (7th of 47): life expectancy was 83.35 years and infant deaths 2.2 per 1,000 births (both 2025 values carried forward)."
+    ],
+    "weaknesses": [
+      "Education scored 60.36 (24th of 46). Public education spending was 2.00% of GDP in 2025, although expected schooling was 16.75 years and mean schooling 12.12 years.",
+      "Environment scored 78.99 (24th of 47): fine-particle pollution was 15.14 micrograms per cubic metre and emissions 9.75 tonnes CO2e per person (both carried forward to 2025).",
+      "Hospital beds were 2.81 per 1,000 people in 2025 (carried forward from 2023)."
+    ],
+    "what_changed": [
+      "One year (2024 to 2025): overall score fell from 84.75 to 84.47. The largest effect was education, down from 62.60 to 60.36 as public education spending fell from 2.32% to 2.00% of GDP.",
+      "Over the same year, safety and infrastructure rose from 98.13 to 99.12 as internet use went from 94.4% to 97.4%; economy eased from 95.74 to 95.57.",
+      "Five years (2020 to 2025): overall score moved from 84.73 to 84.47 and rank from 3rd to 4th. Economy rose 92.88 to 95.57, adding the most.",
+      "Over five years education fell from 64.38 to 60.36 (spending 2.69% to 2.00% of GDP) and environment from 81.59 to 78.99 (fine particles 12.24 to 15.14 micrograms per cubic metre)."
+    ],
+    "uncertain": [
+      "Several 2025 values are carried forward from earlier years, including life expectancy, health spending, hospital beds, pollution, emissions and homicide, so the latest health and environment scores are partly estimates.",
+      "The forecast (ridge method) puts the overall score at 85.69 in 2030, with a range of 82.55 to 89.92. It is a statistical estimate, and in past tests across all countries these ranges held the actual value about 65% of the time.",
+      "Land area depends on the date and method: the Ministry of Health table shows 744.3 km2 for 2025, while Wikidata lists 719.1 km2."
+    ],
+    "status": "draft",
+    "sources": [
+      "https://hdr.undp.org/sites/default/files/2026_HDR/HDR26_Composite_indices_complete_time_series.csv",
+      "https://www.moh.gov.sg/others/resources-and-statistics/population-and-vital-statistics/",
+      "https://www.wikidata.org/wiki/Q334"
+    ]
+  },
+  "fun_facts": [
+    {
+      "text": "Sungei Buloh Wetland Reserve is Singapore's first ASEAN Heritage Park.",
+      "source_url": "https://www.nparks.gov.sg/visit/parks/park-detail/sungei-buloh-wetland-reserve",
+      "checked": "2026-12-25",
+      "status": "draft"
+    },
+    {
+      "text": "Singapore's official land area figure rose from 735.7 km2 for 2024 to 744.3 km2 for 2025.",
+      "source_url": "https://www.moh.gov.sg/others/resources-and-statistics/population-and-vital-statistics/",
+      "checked": "2026-12-25",
+      "status": "draft"
+    },
+    {
+      "text": "Singapore has issued its own dollar notes and coins since 1967, the year Malaysia and Brunei also began issuing their own currencies.",
+      "source_url": "https://www.mas.gov.sg/currency/history-of-currency-in-singapore",
+      "checked": "2026-12-25",
+      "status": "draft"
+    }
+  ],
+  "places": [
+    {
+      "name": "Singapore Botanic Gardens",
+      "description": "A large public garden open daily from 5am to midnight, with a National Orchid Garden that has its own ticket.",
+      "source_url": "https://sbg.nparks.gov.sg/visit/general-info/",
+      "checked": "2026-12-25",
+      "status": "draft",
+      "fee": "Gardens free. National Orchid Garden (standard / local rate): adults S$15 / S$5, seniors 60+ and students S$3 / S$1, under 12 free.",
+      "season": null,
+      "photo": {
+        "file": "botanic-gardens.jpg",
+        "author": "Balon Greyjoy",
+        "licence": "CC0",
+        "source_url": "https://commons.wikimedia.org/wiki/File:20190819_Singapore_Botanic_Gardens_walkway-1.jpg"
+      }
+    },
+    {
+      "name": "Sungei Buloh Wetland Reserve",
+      "description": "Mangroves and wetlands that serve as a stop for migratory birds. Open 7am to 7pm, with last entry at 6.30pm.",
+      "source_url": "https://www.nparks.gov.sg/visit/parks/park-detail/sungei-buloh-wetland-reserve",
+      "checked": "2026-12-25",
+      "status": "draft",
+      "fee": null,
+      "season": "Migratory birds: August to April",
+      "photo": null
+    },
+    {
+      "name": "Gardens by the Bay",
+      "description": "Waterfront gardens whose attractions include the Flower Dome and Cloud Forest conservatories and the Supertree Observatory.",
+      "source_url": "https://www.gardensbythebay.com.sg/",
+      "checked": "2026-12-25",
+      "status": "draft",
+      "fee": null,
+      "season": null,
+      "photo": null
+    }
+  ]
+}

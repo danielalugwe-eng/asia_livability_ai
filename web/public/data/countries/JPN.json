@@ -1,0 +1,181 @@
+{
+  "iso3": "JPN",
+  "name": "Japan",
+  "analysis_date": "2026-12-25",
+  "facts": {
+    "capital": {
+      "value": "Tokyo",
+      "status": "approved",
+      "source_url": "https://www.japan.go.jp/japan/",
+      "checked": "2026-12-25",
+      "next_check": "2027-12-25"
+    },
+    "population": {
+      "value": 123366734,
+      "status": "draft",
+      "source_url": "https://api.worldbank.org/v2/country/JPN/indicator/SP.POP.TOTL?format=json&date=2025",
+      "checked": "2026-12-25",
+      "next_check": "2027-12-25"
+    },
+    "area_km2": {
+      "value": 377974.87,
+      "status": "approved",
+      "source_url": "https://www.japan.go.jp/japan/",
+      "checked": "2026-12-25",
+      "next_check": "2027-12-25"
+    },
+    "languages": {
+      "value": [
+        "Japanese"
+      ],
+      "status": "approved",
+      "source_url": "https://www.japan.go.jp/japan/",
+      "checked": "2026-12-25",
+      "next_check": "2027-12-25"
+    },
+    "currency": {
+      "value": "Japanese yen (JPY)",
+      "status": "approved",
+      "source_url": "https://www.japan.go.jp/japan/",
+      "checked": "2026-12-25",
+      "next_check": "2027-12-25"
+    },
+    "exchange_rate": {
+      "value": 161.94077995,
+      "status": "draft",
+      "source_url": "https://cdn.jsdelivr.net/npm/@fawazahmed0/currency-api@2026-12-25/v1/currencies/usd.json",
+      "checked": "2026-12-25",
+      "next_check": "2027-01-08"
+    },
+    "price_level": {
+      "value": 64.868,
+      "status": "draft",
+      "source_url": "https://api.worldbank.org/v2/country/JPN/indicator/PA.NUS.GDP.PLI?format=json&date=2025",
+      "checked": "2026-12-25",
+      "next_check": "2027-12-25"
+    },
+    "hdi": {
+      "value": 0.93,
+      "status": "draft",
+      "source_url": "https://hdr.undp.org/sites/default/files/2026_HDR/HDR26_Composite_indices_complete_time_series.csv",
+      "checked": "2026-12-25",
+      "next_check": "2027-12-25"
+    }
+  },
+  "history": {
+    "text": "The Yamato clan, one of several early powers, founded the imperial line that still reigns. From the late twelfth century, warrior governments held real power for hundreds of years, the last being the Tokugawa shogunate. The Meiji Restoration of 1868 opened a period of modernisation and wider contact with the world. An imperial broadcast on 15 August 1945 announced the war's end, and surrender was signed on 2 September. A new constitution was promulgated in 1946 and enacted in May 1947. The Reiwa era began in 2019. On 21 October 2025, parliament chose Sanae Takaichi as prime minister, the first woman in the post.",
+    "status": "draft",
+    "sources": [
+      "https://en.wikipedia.org/wiki/History_of_Japan",
+      "https://afe.easia.columbia.edu/timelines/japan_timeline.htm",
+      "https://www.ndl.go.jp/constitution/e/etc/history.html",
+      "https://www.aljazeera.com/news/2025/10/21/japans-parliament-confirms-hardliner-takaichi-as-countrys-first-female-pm",
+      "https://www.cnbc.com/2025/10/21/japan-takaichi-first-woman-prime-minister-ldp.html"
+    ],
+    "checked": "2026-12-25",
+    "next_check": "2027-01-25"
+  },
+  "analysis": {
+    "summary": "Japan ranks first of 45 ranked countries in 2025, scoring 88.8. Its strongest pillars are health, at 99.7, and safety and infrastructure, at 95.2. Education is lowest, at 66.8.",
+    "strengths": [
+      "Health pillar 99.7, first of 47 in 2025. Life expectancy was 84.0 years and infant deaths 1.8 per 1,000 live births in 2024.",
+      "Economy pillar 89.4. GDP per person (purchasing power parity) was 55,422 international dollars and unemployment 2.45% in 2025.",
+      "Low homicide rate of 0.23 per 100,000 people (2023, carried into 2025), with electricity access for 100% of people."
+    ],
+    "weaknesses": [
+      "Education pillar 66.8, 17th of 46 in 2025, although expected schooling is 15.4 years and mean schooling 13.0 years.",
+      "Public spending on education was 3.02% of GDP in 2023 (carried into 2025), down from 3.23% in 2020.",
+      "Carbon dioxide emissions were 7.84 tonnes CO2e per person in 2024, despite falling from 8.40 in 2020."
+    ],
+    "what_changed": [
+      "One year (2024 to 2025): the score rose from 88.64 to 88.77. Only the economy pillar moved, from 88.84 to 89.39.",
+      "Five years (2020 to 2025): the score rose from 87.59 to 88.77. The economy pillar moved it most, from 84.13 to 89.39.",
+      "Over the same five years, environment rose from 83.74 to 84.85. Safety and infrastructure fell from 96.74 to 95.18, and education from 67.81 to 66.85.",
+      "Internet use was 90.2% of the population in 2020 and 85.5% in 2024.",
+      "The price level (United States = 100) fell from 94.35 in 2020 to 64.87 in 2025."
+    ],
+    "uncertain": [
+      "Many 2025 inputs are carried forward from earlier years, including all health, environment and safety values and public education spending, so the one-year change reflects only economy data.",
+      "The forecast (ridge regression) puts the 2030 score at 89.8, with a range of 86.6 to 94.0. In tests across all countries, such ranges held the real value about 65% of the time.",
+      "The cause of the fall in measured internet use was not checked."
+    ],
+    "status": "draft",
+    "sources": [
+      "https://api.worldbank.org/v2/country/JPN/indicator/SP.DYN.LE00.IN",
+      "https://api.worldbank.org/v2/country/JPN/indicator/NY.GDP.PCAP.PP.CD",
+      "https://hdr.undp.org/sites/default/files/2026_HDR/HDR26_Composite_indices_complete_time_series.csv"
+    ]
+  },
+  "fun_facts": [
+    {
+      "text": "Japan is divided into 47 prefectures.",
+      "source_url": "https://www.japan.go.jp/japan/",
+      "checked": "2026-12-25",
+      "status": "draft"
+    },
+    {
+      "text": "Japan's parliament has two houses: the House of Representatives with 465 members and the House of Councillors with 248.",
+      "source_url": "https://www.japan.go.jp/japan/",
+      "checked": "2026-12-25",
+      "status": "draft"
+    },
+    {
+      "text": "Kyoto's Kiyomizu-dera temple takes its name, which refers to pure water, from the Otowa Waterfall on its grounds.",
+      "source_url": "https://www.kiyomizudera.or.jp/en/visit/",
+      "checked": "2026-12-25",
+      "status": "draft"
+    }
+  ],
+  "places": [
+    {
+      "name": "Himeji Castle",
+      "description": "A white hilltop castle in Himeji, listed as a World Heritage site and a National Treasure.",
+      "source_url": "https://www.himejicastle.jp/en",
+      "checked": "2026-12-25",
+      "status": "draft",
+      "fee": "2,500 yen for adults; free under age 18",
+      "season": null,
+      "photo": {
+        "file": "himeji-castle.jpg",
+        "author": "Nikos Kitsakis",
+        "licence": "CC BY-SA 4.0",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Himeji_castle_in_may_2015.jpg"
+      }
+    },
+    {
+      "name": "Hiroshima Peace Memorial Museum",
+      "description": "A museum showing belongings of victims, objects from the atomic bombing and survivor accounts. The photo shows the Atomic Bomb Dome in Hiroshima.",
+      "source_url": "https://hpmmuseum.jp/?lang=eng",
+      "checked": "2026-12-25",
+      "status": "draft",
+      "fee": "200 yen for adults; 100 yen for high school students; free for younger children",
+      "season": null,
+      "photo": {
+        "file": "hiroshima-genbaku-dome.jpg",
+        "author": "Oilstreet",
+        "licence": "CC BY 2.5",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Genbaku_Dome04-r.JPG"
+      }
+    },
+    {
+      "name": "Kiyomizu-dera, Kyoto",
+      "description": "A temple on Mount Otowa. Its main hall, rebuilt in 1633, stands on a steep cliff.",
+      "source_url": "https://www.kiyomizudera.or.jp/en/visit/",
+      "checked": "2026-12-25",
+      "status": "draft",
+      "fee": null,
+      "season": null,
+      "photo": null
+    },
+    {
+      "name": "Yakushima",
+      "description": "A rainy, mountainous island south of Kyushu, known for ancient Japanese cedars called yakusugi. Part of it is a natural World Heritage site.",
+      "source_url": "https://www.env.go.jp/nature/isan/worldheritage/english/yakushima/about.html",
+      "checked": "2026-12-25",
+      "status": "draft",
+      "fee": null,
+      "season": null,
+      "photo": null
+    }
+  ]
+}
