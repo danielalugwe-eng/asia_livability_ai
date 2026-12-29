@@ -1,0 +1,101 @@
+countries 47 latest 2025 rows scores 1222 ind 22222 fc 235 years 2000 2025
+scores duplicate keys 0 unknown countries set()
+ind duplicate keys 0 unknown countries set()
+fc duplicate keys 0 unknown countries set()
+status all Counter({'real': 21106, 'carried': 823, 'interpolated': 293})
+status latest Counter({'carried': 432, 'real': 395})
+indicator | n | countries | real range yrs | min | max | <=0 | max |z| of yearly change (country year)
+EG.ELC.ACCS.ZS 1213 47 2000-2024 4.4 100.0 0 8.9 AFG 2016 26.2 missing: []
+EN.ATM.PM25.MC.M3 1222 47 2000-2023 6.42 124.657 0 9.1 QAT 2003 30.6 missing: []
+EN.GHG.CO2.PC.CE.AR5 1196 46 2000-2024 0.038 53.609 0 10.7 BRN 2006 6.88 missing: ['PSE']
+IT.NET.USER.ZS 1182 47 2000-2025 0.0 100.0 9 8.5 KHM 2018 32.1 missing: []
+NY.GDP.PCAP.PP.CD 1170 46 2000-2025 747.688 170034.608 0 14.2 QAT 2015 -4.55e+04 missing: ['PRK']
+NY.GNP.PCAP.PP.CD 1170 46 2000-2025 750.0 159000.0 0 13.1 QAT 2015 -4.11e+04 missing: ['PRK']
+PA.NUS.GDP.PLI 1170 46 2000-2025 11.109 143.541 0 7.0 JPN 2013 -26.9 missing: ['PRK']
+SE.XPD.TOTL.GD.ZS 950 45 2000-2025 0.0 12.902 1 7.9 TLS 2009 4.23 missing: ['IRQ', 'PRK']
+SH.MED.BEDS.ZS 1120 47 2000-2023 0.2 14.67 0 10.2 MNG 2021 2.34 missing: []
+SH.XPD.CHEX.PC.CD 1188 46 2000-2024 4.472 5232.363 0 11.5 JPN 2011 1.03e+03 missing: ['PRK']
+SH_UHC_SCI 1222 47 2000-2023 18.0 88.0 0 4.2 BTN 2014 4 missing: []
+SL.UEM.TOTL.ZS 1222 47 2000-2025 0.1 27.465 0 12.5 PSE 2001 10.9 missing: []
+SP.DYN.IMRT.IN 1222 47 2000-2024 1.8 110.6 0 20.4 PRK 2003 -30.4 missing: []
+SP.DYN.LE00.IN 1222 47 2000-2024 55.005 84.581 0 12.9 PSE 2023 -11.5 missing: []
+SP.POP.TOTL 1222 47 2000-2025 282019.0 1463865525.0 0 7.7 IND 2001 2e+07 missing: []
+UNDP.EYS 1212 47 2000-2025 4.599 19.831 0 13.5 SYR 2013 -3.82 missing: []
+UNDP.HDI 1172 46 2000-2025 0.349 0.95 0 8.1 SYR 2013 -0.06 missing: ['PRK']
+UNDP.MYS 1177 46 2000-2025 1.264 13.356 0 6.7 BHR 2018 1.01 missing: ['PRK']
+VC.IHR.PSRC.P5 970 45 2000-2023 0.067 28.657 0 18.4 MMR 2021 25.7 missing: ['LAO', 'PRK']
+unranked latest ['PRK', 'YEM']
+score out of range 0
+forecast middle outside own range 0 []
+goalposts {
+  "version": "2026-12-25",
+  "limits": {
+    "SP.DYN.LE00.IN": [
+      20.0,
+      85.0
+    ],
+    "SP.DYN.IMRT.IN": [
+      2.9,
+      64.55999999999995
+    ],
+    "SH.XPD.CHEX.PC.CD": [
+      18.949800970000002,
+      2253.8488159175
+    ],
+    "SH.MED.BEDS.ZS": [
+      0.46,
+      7.6175
+    ],
+    "SH_UHC_SCI": [
+      37.0,
+      84.0
+    ],
+    "NY.GDP.PCAP.PP.CD": [
+      1861.7773385068376,
+      84611.49915109546
+    ],
+    "NY.GNP.PCAP.PP.CD": [
+      2045.0,
+      84935.0
+    ],
+    "SL.UEM.TOTL.ZS": [
+      0.7024,
+      16.6152
+    ],
+    "UNDP.MYS": [
+      0.0,
+      15.0
+    ],
+    "UNDP.EYS": [
+      0.0,
+      18.0
+    ],
+    "SE.XPD.TOTL.GD.ZS": [
+      1.650991964340212,
+      6.4714399337768596
+    ],
+    "EN.ATM.PM25.MC.M3": [
+      12.908767577910226,
+      67.50389425153386
+    ],
+    "EN.GHG.CO2.PC.CE.AR5": [
+      0.2524711106103666,
+      25.299951377760177
+    ],
+    "EG.ELC.ACCS.ZS": [
+      0.0,
+      100.0
+    ],
+    "IT.NET.USER.ZS": [
+      0.0,
+      100.0
+    ],
+    "VC.IHR.PSRC.P5": [
+      0.28481242956206876,
+      8.316831285486845
+    ]
+  }
+}
+
+forecast_test {'method': 'ridge', 'range_coverage': 0.6479894528675016, 'average_error': {'damped_trend': 2.1830768720800497, 'no_change': 2.7174784819493945, 'ridge': 1.9452862790195449}}
+top5 [('JPN', 88.8), ('KOR', 88.3), ('ISR', 86.2), ('SGP', 84.5), ('MDV', 81.5)]

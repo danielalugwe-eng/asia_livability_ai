@@ -1,0 +1,6 @@
+Latest ranked year 2025: 45 of 47 countries
+Forecast test: {"average_error": {"damped_trend": 2.1830768720800497, "no_change": 2.7174784819493945, "ridge": 1.9452862790195449}, "chosen": "ridge", "range_coverage": 0.6479894528675016, "range_tests": 1517}
+
+real	1m9.492s
+user	0m0.062s
+sys	0m0.030s

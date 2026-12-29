@@ -14,3 +14,7 @@ Settled on 2026-12-25. Change one only with the owner's agreement.
 | Yale EPI | Not used in the score. |
 | Chat feature | Not part of the plan |
 | Price level | World Bank `PA.NUS.GDP.PLI` (United States = 100). It replaces `PA.NUS.PPPC.RF`, which the API no longer serves. |
+| Health coverage | World Bank `SH_UHC_SCI`. It replaces `SH.UHC.SRVS.CV.XD`, which the API no longer serves. |
+| UNDP edition | HDR 2026 time series |
+| Forecast range | 10th to 90th percentile of past errors (a nominal 80% range) |
+| Running the pipeline | `PYTHONPATH=src python -m livability refresh`, `... approve SYR` |

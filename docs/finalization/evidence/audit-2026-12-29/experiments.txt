@@ -1,0 +1,59 @@
+### mode: base
+MODE base ranked 45 | 2024-25 change mean 0.62 >1pt 8 >3pt [('PHL', 3.65), ('IND', 3.22)] IND 3.22
+ vs published 2025: ranks moved 0 max 0.0 {'CHN': 0.0, 'JPN': 0.0, 'KOR': 0.0, 'MNG': 0.0}
+ 2000-24 mean overall gain published 15.33 economy pillar 19.72
+ 2000-24 mean overall gain this 15.33 economy pillar 19.72
+ 2025 values 689 age max 3 older than 3y 0 older than 5y 0 older than 10y 0
+ MAE {'damped_trend': 2.183, 'no_change': 2.717, 'ridge': 1.945}
+ coverage (0.6479894528675016, 1517)  bias (actual-forecast) by horizon {1: 0.22, 2: 0.43, 3: 0.41, 4: 0.4, 5: 0.27}
+ coverage by target year {2014: (0.87, 46), 2015: (0.59, 46), 2016: (0.74, 92), 2017: (0.75, 92), 2018: (0.72, 138), 2019: (0.7, 138), 2020: (0.74, 180), 2021: (0.76, 180), 2022: (0.66, 225), 2023: (0.59, 220), 2024: (0.22, 160)}
+
+### mode: carry
+MODE carry ranked 46 | 2024-25 change mean 0.23 >1pt 1 >3pt [] IND 0.46
+ vs published 2025: ranks moved 29 max 6.0 {'KWT': 6.0, 'PHL': 5.0, 'VNM': 5.0, 'IRN': 4.0}
+ 2025 values 743 age max 21 older than 3y 54 older than 5y 31 older than 10y 13
+ MAE {'damped_trend': 2.254, 'no_change': 2.782, 'ridge': 2.028}
+ coverage (0.6473302570863546, 1517)  bias (actual-forecast) by horizon {1: 0.29, 2: 0.49, 3: 0.42, 4: 0.39, 5: 0.25}
+ coverage by target year {2014: (0.89, 46), 2015: (0.57, 46), 2016: (0.72, 92), 2017: (0.79, 92), 2018: (0.72, 138), 2019: (0.72, 138), 2020: (0.76, 180), 2021: (0.73, 180), 2022: (0.66, 225), 2023: (0.59, 220), 2024: (0.19, 160)}
+
+### mode: drop
+country/indicator pairs dropped 54
+MODE drop ranked 45 | 2024-25 change mean 0.23 >1pt 1 >3pt [] IND 0.46
+ vs published 2025: ranks moved 0 max 0.0 {'CHN': 0.0, 'JPN': 0.0, 'KOR': 0.0, 'MNG': 0.0}
+ 2025 values 689 age max 3 older than 3y 0 older than 5y 0 older than 10y 0
+ MAE {'damped_trend': 1.81, 'no_change': 2.344, 'ridge': 1.582}
+ coverage (0.6858108108108109, 1480)  bias (actual-forecast) by horizon {1: 0.02, 2: 0.1, 3: 0.0, 4: -0.08, 5: -0.26}
+ coverage by target year {2014: (0.86, 44), 2015: (0.55, 44), 2016: (0.69, 88), 2017: (0.77, 88), 2018: (0.76, 132), 2019: (0.74, 132), 2020: (0.8, 176), 2021: (0.8, 176), 2022: (0.7, 220), 2023: (0.69, 220), 2024: (0.25, 160)}
+
+### mode: real
+NY.GDP.PCAP.PP.KD 1166 rows 45 countries; was 1163
+NY.GNP.PCAP.PP.KD 797 rows 45 countries; was 1162
+MODE real ranked 45 | 2024-25 change mean 0.74 >1pt 14 >3pt [('LAO', 3.42), ('MMR', 3.09), ('PHL', 3.55), ('IND', 3.14), ('TKM', 3.76)] IND 3.14
+ vs published 2025: ranks moved 27 max 4.0 {'LAO': 4.0, 'TKM': 4.0, 'MMR': 3.0, 'MYS': 3.0}
+ 2000-24 mean overall gain published 15.33 economy pillar 19.72
+ 2000-24 mean overall gain this 12.88 economy pillar 8.82
+ 2025 values 680 age max 3 older than 3y 0 older than 5y 0 older than 10y 0
+ MAE {'damped_trend': 2.032, 'no_change': 2.368, 'ridge': 1.753}
+ coverage (0.6381015161502966, 1517)  bias (actual-forecast) by horizon {1: 0.26, 2: 0.38, 3: 0.31, 4: 0.25, 5: 0.11}
+ coverage by target year {2014: (0.8, 46), 2015: (0.65, 46), 2016: (0.73, 92), 2017: (0.8, 92), 2018: (0.74, 138), 2019: (0.64, 138), 2020: (0.72, 180), 2021: (0.68, 180), 2022: (0.68, 225), 2023: (0.58, 220), 2024: (0.23, 160)}
+
+### mode: evaluation
+artefact in 2024-25 change, >1pt: {'PHL': 3.52, 'IND': 2.75, 'MDV': 1.81, 'TKM': 2.04, 'ARE': 2.15, 'LBN': 2.41, 'SYR': 3.08}
+option 2 vs published, all years: mean abs change 0.86 max 6.15 ('MMR', 2015)
+dropped by indicator {'VC.IHR.PSRC.P5': 24, 'SH.MED.BEDS.ZS': 15, 'SE.XPD.TOTL.GD.ZS': 7, 'IT.NET.USER.ZS': 6, 'NY.GDP.PCAP.PP.CD': 1, 'NY.GNP.PCAP.PP.CD': 1}
+targets up to 2025 coverage (0.6479894528675016, 1517) MAE {'damped_trend': 2.18, 'no_change': 2.72, 'ridge': 1.95}
+targets up to 2023 coverage (0.6985998526160648, 1357) MAE {'damped_trend': 1.85, 'no_change': 2.39, 'ridge': 1.66}
+targets up to 2019 coverage (0.7246376811594203, 552) MAE {'damped_trend': 1.63, 'no_change': 2.12, 'ridge': 1.47}
+2022 scored values real: 683 carried: 30 environment indicators real per country 1.98
+2023 scored values real: 667 carried: 42 environment indicators real per country 1.98
+2024 scored values real: 482 carried: 216 environment indicators real per country 0.98
+2025 scored values real: 259 carried: 430 environment indicators real per country 0.0
+
+### mode: undp
+UNDP gnipc columns 36 ['gnipc_1990'] ['gnipc_2025']
+rows 1196 countries 46 missing {'PRK'}
+economy gain 2000-24 published 19.72 constant prices 11.13
+overall gain published 15.33 constant 13.29 ranked 2025 46
+2025 ranks moved 28 max 3.0 {'TKM': 3.0, 'QAT': 3.0, 'MNG': 2.0}
+missing from constant GDP {'PRK', 'YEM'}
+

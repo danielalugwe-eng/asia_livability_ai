@@ -1,0 +1,32 @@
+# Task registry
+
+Loop for each task: research, build, independent QA, correct, re-test, close. After two failed
+corrections, stop and ask Daniel. The lead closes a task only on QA evidence.
+
+Status: DONE, READY (after plan approval), WAITING (needs the named decision or task), LATER.
+Every task that changes code also runs the full Python, web and browser test suites.
+Evidence goes in `docs/finalization/evidence/<task ID>/`.
+
+| ID | Pri | Task | Owner | Allowed files | Needs | Accepted when | Tests | Status |
+|---|---|---|---|---|---|---|---|---|
+| T00 | P1 | Independent check of this audit | QA | `docs/finalization/` | Approval | A fresh reviewer repeats the main numbers and lists errors | Evidence scripts | READY |
+| T01 | P0 | Save existing work in small local commits | Lead | Git only | D4 | Work committed, owner files left out, no secrets | Full suites first | WAITING |
+| T02 | P1 | Old-data rule and headline year | Data | `build.py`, `__main__.py`, `test_build.py`, schemas, `web/src/lib`, `web/public/data` | D1, D3, T01 | No score moves because an indicator expired; pages name the omitted indicators | New failing test first | WAITING |
+| T03 | P1 | Constant prices | Data | `build.py`, `sources.py`, `config/goalposts.json`, tests, `web/public/data` | D2, T01 | Both series constant; other limits unchanged | Parser and limit tests | WAITING |
+| T04 | P1 | Fair forecast test and honest range | Forecast | `forecast.py`, `test_forecast.py`, forecasts data | T02, T03 | Forecast and actual use the same indicators; method chosen on earlier years, reported on later ones; coverage published as measured | Leakage and coverage tests | WAITING |
+| T05 | P1 | Data checks and safe cache | Data | `sources.py`, `build.py`, `__main__.py`, tests | T01 | Zero spending, duplicates and impossible values stop the run or are listed; jumps are reported; only known cache files are deleted | One test per bad input; schema and Zod agree | WAITING |
+| T06 | P1 | Dependencies and CI | Foundation | `requirements*.txt`, `pyproject.toml`, `.github/workflows/ci.yml`, `web/package.json` | T01, D8 | Pipeline installs from its own pinned list; CI runs all tests and builds the site | Clean local environment (needs install approval) | WAITING |
+| T07 | P1 | Remove drafts from the public build | Web | `web/` except data | T01 | Built files contain no draft text; preview still shows it | Test that searches the build | WAITING |
+| T08 | P1 | README, method page, setup and test guide | Lead | `README.md`, `docs/`, `Method.tsx` | T02 to T07, D5, D6 | All 11 README points covered; steps run as written in PowerShell | Follow the guide | WAITING |
+| T09 | P2 | Scheduled refresh workflows and run record | Foundation | `.github/workflows/`, `src/livability/` | T06, D10 | Jobs open pull requests only | Dry run | LATER |
+| T10 | P2 | Smaller first download | Web | `web/src`, `__main__.py` | T02 | First visit does not load all indicator history | Measured size | LATER |
+| T11 | P1 | Update the 5 pilot analyses and re-check open claims | Analysts, then checker | Five country files | T02 to T04 | Numbers match the new data; BGD and SGP items settled | Schema, checker report | WAITING |
+| T12 | P1 | Other 42 countries | Analysts, then checker | Country files, photos | T11, D7 | Gate 3 in the plan | Schema, checker per group | WAITING |
+| T13 | P2 | Archive the old app and pipeline | Lead | `app/`, `src/*.py`, `archive/` | D8, T01 | Nothing active imports them | Full suites | WAITING |
+| T14 | P1 | Security audit | QA | `docs/finalization/SECURITY_AUDIT.md` | T06, T07 | Secrets, dependencies, links and data exposure checked | Scans | LATER |
+| T15 | P1 | Full test run with screenshots | Evidence agent | `docs/finalization/` | T02 to T11 | Every test records command, result and evidence | All, on real data | LATER |
+| T16 | P1 | Fresh-session technical review | Reviewer | Report only | T15 | No open high finding | Reviewer's choice | LATER |
+| T17 | P2 | Recruiter and job-market research, 6 reports | Research | `recruiter-intelligence/`, `RECRUITER_REVIEW.md` | None | Sources linked and dated; no LinkedIn scraping | Link check | READY |
+| T19 | P1 | 3D map on Explore: countries rise with their score; turn, zoom, tap; 2D and 3D switch | Web | `web/src`, `web/e2e`, `web/package.json` | T01, D11 | Same numbers as the ranked list; works by touch; keyboard users have the list; falls back to 2D without 3D graphics or on error; loads only when opened; respects reduced motion | Unit test for heights, browser tests at 390 and 1280 pixels, measured load size | WAITING |
+| T20 | P1 | 3D views for Country, Compare, Forecast and Travel | Web | Same as T19 | T19 seen and accepted by Daniel | Every 3D view shows its exact numbers and has a flat version; forecast range stays visible | Browser tests per screen | WAITING |
+| T18 | P1 | Final report and readiness class | Lead | `FINAL_REPORT.md` | T16, T17 | Each release gate marked with evidence | n/a | LATER |
