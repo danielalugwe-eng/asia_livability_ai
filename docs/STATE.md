@@ -17,7 +17,10 @@ Local commits only, on `living-profiles`. Nothing has been pushed since `b1da668
 - **Research strategist:** ranked features in `finalization/FEATURE_RESEARCH.md`, waiting for Daniel's choice.
 - **Names on the map:** bold, animated, on the globe and the flat map. They never overlap; zooming in shows more.
 - **Product strategist:** who the site helps, and what is possible for places and flights, in
-  `finalization/PRODUCT_USEFULNESS.md`. Waiting for Daniel's choices.
+  `finalization/PRODUCT_USEFULNESS.md`. The main user is a person choosing where to move.
+- **Find my three:** three countries for the reader's own weights and price limit, with reasons, to copy or print.
+- **Places:** 3,020 cities and 1,098 airports, a map for each country, and distance with estimated flying time.
+  `python -m livability places` updates them. No flight routes: no free and current source was found.
 - **Independent review of the first 3D map and the number fixes:** 8 findings, all handled
   (`finalization/QA_REVIEW.md`). The new design has not had its own independent review yet.
 - **Next:** Daniel looks at the new design; independent review of it (T21); new numbers in the 5 pilot

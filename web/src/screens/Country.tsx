@@ -121,7 +121,7 @@ export default function CountryScreen({ core }: { core: Core }) {
           <div className="actions">
             <Link className="button" to={withThis("/compare")}><Icon name="scale" /> Compare</Link>
             <Link className="button" to={withThis("/forecast")}><Icon name="trending-up" /> Forecast</Link>
-            <Link className="button" to={withThis("/travel")}><Icon name="plane" /> Travel</Link>
+            <Link className="button" to={withThis("/travel")}><Icon name="map-pin" /> Places</Link>
           </div>
         </div>
         <SmallGlobe ready={Boolean(written.data || written.error)} core={core} year={latest} weights={weights} codes={[iso3]} label={`Globe showing ${name}`} />

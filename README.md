@@ -14,9 +14,10 @@ portfolio project for anyone comparing countries.
 |---|---|
 | Explore | A globe with Asia raised from it. Play the years from 2000 to now, colour it by any topic, and move five sliders to say what matters to you |
 | Country | Picture, landmarks and short history; currency, exchange rate, cost of living and a money converter; score, topics, trend, and the year of every figure |
+| Find | Three countries that fit your weights and price limit, with reasons for and against, to copy or print |
 | Compare | A setting for 2, 3 or 4 countries, or one country then and now. You can also collect countries on the globe |
 | Forecast | Five years ahead, with a range and how often that range was right |
-| Travel | Landmarks in each country. All are still under review, so the public site shows none yet |
+| Places | Cities, airports and landmarks in each country, a map, and the distance between two airports. All are still under review, so the public site shows none yet |
 | Changes | Corrections to the country facts, with dates and sources |
 | Method | The rules, sources, licences, gaps and downloads |
 
@@ -53,6 +54,7 @@ py -3.11 -m venv .venv
 $env:PYTHONPATH = "src"
 .venv\Scripts\python.exe -m livability refresh
 .venv\Scripts\python.exe -m livability money         # only exchange rates and prices
+.venv\Scripts\python.exe -m livability places        # cities and airports, a few times a year
 .venv\Scripts\python.exe -m livability approve SYR   # publish the text of one country
 ```
 
@@ -108,6 +110,8 @@ flowchart LR
 | [World Bank](https://datacatalog.worldbank.org/public-licenses) | Most indicators, population, household prices, inflation, food cost | CC BY 4.0 by default |
 | [UNDP Human Development Report 2026](https://hdr.undp.org/copyright-and-terms-use) | Schooling, income, HDI | CC BY 3.0 IGO |
 | [currency-api](https://github.com/fawazahmed0/exchange-api) | Exchange rates | CC0 |
+| [OurAirports](https://ourairports.com/data/) | Airports | Public domain |
+| [GeoNames](https://www.geonames.org/) | Cities, shortened | CC BY 4.0 |
 | Wikidata | Capitals, languages, currencies | CC0 |
 | Wikipedia | Facts for the short histories and landmarks, in our own words | Linked on each page |
 | Wikimedia Commons | Photos, made smaller | Shown with each photo |
@@ -129,6 +133,7 @@ Its range is meant to hold the real value 80% of the time. In tests it did so 77
 - North Korea has too little data to rank. 52 old series are left out, 24 of them homicide rates.
 - Health spending is still in current US dollars.
 - Money figures are national averages. Rates are from one day, not live. North Korea and Yemen have no rate we can trust, so none is shown.
+- No flight routes are shown: we found no free and current source. Flying times are estimates from the distance.
 - Histories and landmarks exist for all 47 countries. They are drafts, hidden from the public build, and most rest on one source.
 - Written analyses exist for 5 of 47 countries. They are drafts, hidden from the public build, and
   their numbers predate the scoring changes of 2026-12-29.

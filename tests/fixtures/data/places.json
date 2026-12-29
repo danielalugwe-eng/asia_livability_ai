@@ -1,0 +1,51 @@
+{
+  "checked": "2026-12-25",
+  "cities": {
+    "XAA": [
+      [
+        "Alphaville",
+        10,
+        100,
+        500000
+      ]
+    ],
+    "XAB": [
+      [
+        "Betatown",
+        20,
+        110,
+        200000
+      ]
+    ]
+  },
+  "airports": {
+    "XAA": [
+      [
+        "XAQ",
+        "Alphaville International",
+        "Alphaville",
+        10.1,
+        100.1
+      ]
+    ],
+    "XAB": [
+      [
+        "XBQ",
+        "Betatown Airport",
+        "Betatown",
+        20.1,
+        110.1
+      ]
+    ]
+  },
+  "elsewhere": [
+    [
+      "XZQ",
+      "Faraway International",
+      "Faraway",
+      50,
+      0,
+      "GB"
+    ]
+  ]
+}

@@ -1,11 +1,12 @@
 import { useEffect, useRef, useState } from "react";
 import { Link, useLocation } from "react-router";
-import { Bar, Legend, PILLAR_ICONS, PillarIcon, Source } from "../components";
+import { Bar, Legend, PILLAR_ICONS, Source } from "../components";
 import Icon from "../Icon";
 import type { Core } from "../lib/data";
 import { still, useSlide } from "../lib/motion";
-import { DEFAULT_WEIGHTS, PILLARS, PILLAR_LABELS, rankRows, type Pillar } from "../lib/score";
+import { PILLARS, PILLAR_LABELS, rankRows, type Pillar } from "../lib/score";
 import { SCORE_SOURCE, nameOf, scoreLabel, show, useChoices } from "../lib/view";
+import { WeightSliders } from "../Weights";
 import AsiaMap from "./Map";
 
 const ONE_YEAR = 550; // milliseconds
@@ -63,9 +64,6 @@ export default function Explore({ core }: { core: Core }) {
   const ranked = rankRows(core.scores.filter((r) => r.year === selected), weights);
   const picked = ranked.some((r) => r.iso3 === params.get("p")) ? params.get("p") : null;
   const by = PILLARS.find((p) => p === params.get("by")) ?? null;
-  const percent = PILLARS.map((p) => Math.round(weights[p] * 100));
-  const change = (index: number, value: number) =>
-    set({ w: percent.map((v, i) => (i === index ? value : v)).join(",") });
   const compared = chosen.slice(0, 4);
   const onCompare = (codes: string[]) => set({ c: codes.join(",") || null, n: null });
   const list = useRef<HTMLTableSectionElement>(null);
@@ -110,21 +108,11 @@ export default function Explore({ core }: { core: Core }) {
       </section>
 
       <aside>
-        {percent.every((v) => v === 0) && <p className="notice" role="status">Set at least one weight above zero.</p>}
+        {PILLARS.every((p) => weights[p] === 0) && <p className="notice" role="status">Set at least one weight above zero.</p>}
         <details className="panel" open={wide}>
           <summary><Icon name="sliders-horizontal" /> What matters to you?</summary>
           <p className="hint">Slide a topic up if you care about it more. The globe and the ranking change at once.</p>
-          {PILLARS.map((p, i) => (
-            <label key={p} className="slider">
-              <PillarIcon pillar={p} />
-              <span>{PILLAR_LABELS[p]}</span>
-              <input type="range" min={0} max={100} step={5} value={percent[i]} onChange={(e) => change(i, Number(e.target.value))} />
-              <output>{percent[i]}</output>
-            </label>
-          ))}
-          <button type="button" onClick={() => set({ w: null })} disabled={PILLARS.every((p) => weights[p] === DEFAULT_WEIGHTS[p])}>
-            <Icon name="rotate-ccw" /> Reset weights
-          </button>
+          <WeightSliders weights={weights} set={set} />
         </details>
         <section className="panel" aria-labelledby="ranking">
           <h2 id="ranking"><Icon name="trophy" /> Ranking, {selected}</h2>

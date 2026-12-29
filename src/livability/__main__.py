@@ -1,4 +1,4 @@
-"""python -m livability refresh [--country SYR] | money | approve SYR   (with PYTHONPATH=src)"""
+"""python -m livability refresh [--country SYR] | money | places | approve SYR   (with PYTHONPATH=src)"""
 
 from __future__ import annotations
 
@@ -13,6 +13,7 @@ from jsonschema import Draft202012Validator, FormatChecker
 
 from livability import build, forecast, sources
 from livability import money as prices
+from livability import places as spots
 
 ROOT = Path(__file__).resolve().parents[2]
 OUT = ROOT / "web" / "public" / "data"
@@ -137,6 +138,18 @@ def money(out: Path, cache: Path) -> None:
     print(f"Rates of {data['rates_date']}. Countries with a figure: {json.dumps(known)}")
 
 
+def places(out: Path, cache: Path) -> None:
+    """Cities and airports. They change slowly, so a few times a year is enough."""
+    path = out / "places.json"
+    old = json.loads(path.read_text(encoding="utf-8")) if path.exists() else None
+    data = spots.collect(cache, old)
+    validate("places", data)
+    write_json(path, data)
+    cities, airports = (sum(map(len, data[kind].values())) for kind in ("cities", "airports"))
+    print(f"{cities} cities, {airports} airports in {len(data['airports'])} countries,")
+    print(f"and {len(data['elsewhere'])} large airports elsewhere")
+
+
 def approve(out: Path, iso3: str) -> None:
     path = out / "countries" / f"{iso3}.json"
     if not path.exists():
@@ -160,9 +173,10 @@ def main(argv: list[str] | None = None) -> int:
     run = commands.add_parser("refresh")
     run.add_argument("--country")
     cost = commands.add_parser("money")
+    where = commands.add_parser("places")
     ok = commands.add_parser("approve")
     ok.add_argument("country")
-    for command in (run, cost, ok):
+    for command in (run, cost, where, ok):
         command.add_argument("--out", type=Path, default=OUT)
         command.add_argument("--cache", type=Path, default=CACHE)
     args = parser.parse_args(argv)
@@ -171,6 +185,8 @@ def main(argv: list[str] | None = None) -> int:
             refresh(args.out, args.cache, args.country)
         elif args.command == "money":
             money(args.out, args.cache)
+        elif args.command == "places":
+            places(args.out, args.cache)
         else:
             approve(args.out, args.country)
     except (sources.SourceError, ValueError) as exc:

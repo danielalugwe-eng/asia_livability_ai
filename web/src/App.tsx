@@ -5,16 +5,17 @@ import { loadCore, useLoaded } from "./lib/data";
 import Changes from "./screens/Changes";
 import Compare from "./screens/Compare";
 import Explore from "./screens/Explore";
+import Find from "./screens/Find";
 import Method from "./screens/Method";
-import Travel from "./screens/Travel";
 
 // The chart library is large, so it loads only on the screens that draw charts.
 const CountryScreen = lazy(() => import("./screens/Country"));
+const Travel = lazy(() => import("./screens/Travel"));
 const Forecast = lazy(() => import("./screens/Forecast"));
 
 const SCREENS: [string, string, IconName][] = [
-  ["/", "Explore", "compass"], ["/compare", "Compare", "scale"], ["/forecast", "Forecast", "trending-up"],
-  ["/travel", "Travel", "plane"], ["/changes", "Changes", "history"], ["/method", "Method", "book-open"],
+  ["/", "Explore", "compass"], ["/find", "Find", "search"], ["/compare", "Compare", "scale"], ["/travel", "Places", "map-pin"],
+  ["/forecast", "Forecast", "trending-up"], ["/method", "Method", "book-open"],
 ];
 
 export function Problem({ message }: { message: string }) {
@@ -63,6 +64,7 @@ export default function App() {
             <Routes>
               <Route path="/" element={<Explore core={core} />} />
               <Route path="/country/:iso3" element={<CountryScreen core={core} />} />
+              <Route path="/find" element={<Find core={core} />} />
               <Route path="/compare" element={<Compare core={core} />} />
               <Route path="/forecast" element={<Forecast core={core} />} />
               <Route path="/travel" element={<Travel core={core} />} />

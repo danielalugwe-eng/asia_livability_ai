@@ -5,7 +5,7 @@ import { fileURLToPath } from "node:url";
 
 const FIXTURES = fileURLToPath(new URL("../../tests/fixtures/data/", import.meta.url));
 const REAL = fileURLToPath(new URL("../public/data/", import.meta.url));
-const SCREENS = ["/", "/?map=flat&p=IND", "/?p=SGP&by=health&y=2005", "/country/JPN", "/compare?c=JPN,IND", "/forecast?c=JPN", "/travel", "/changes", "/method"];
+const SCREENS = ["/", "/find", "/?map=flat&p=IND", "/?p=SGP&by=health&y=2005", "/country/JPN", "/compare?c=JPN,IND", "/forecast?c=JPN", "/travel", "/travel?c=JPN&from=DXB&to=HND", "/changes", "/method"];
 
 async function useSample(page: Page, broken?: string) {
   await page.route("**/data/**", (route) => {
@@ -347,6 +347,7 @@ test("the country page shows currency, rate and prices, and converts money", asy
 
 for (const map of ["", "map=flat"]) {
   test(`names lie over the ${map ? "flat map" : "globe"}, never touch, and the chosen one is always there`, async ({ page }) => {
+    test.setTimeout(60_000); // the globe has to come to rest six times
     await page.emulateMedia({ reducedMotion: "reduce" });
     for (const width of [390, 1280]) {
       await page.setViewportSize({ width, height: 800 });
@@ -380,4 +381,96 @@ test("the names move in letter by letter, and stand still when less motion is as
   await expect.poll(motion).toBe("wave");
   await page.emulateMedia({ reducedMotion: "reduce" });
   expect(await motion()).toBe("none");
+});
+
+test("find my three: weights, a price limit and turning a country down change the list, and it can be compared", async ({ page }) => {
+  await page.goto("/#/");
+  await page.getByRole("link", { name: "Find my three" }).click();
+  const names = page.locator(".three h2");
+  await expect(names).toHaveCount(3);
+  await expect(page.getByText("This is a starting list, not advice")).toBeVisible();
+  for (const card of await page.locator(".three article").all()) {
+    await expect(card.getByRole("heading", { name: "For", exact: true })).toBeVisible();
+    await expect(card.getByRole("heading", { name: "Against" })).toBeVisible();
+  }
+  const { countries } = JSON.parse(readFileSync(REAL + "money.json", "utf-8"));
+  const { countries: titles } = JSON.parse(readFileSync(REAL + "manifest.json", "utf-8"));
+  await page.getByLabel(/Price limit/).selectOption("40");
+  const cheap = countries.filter((c: { prices: { value: number } | null }) => c.prices && c.prices.value <= 40).map((c: { iso3: string }) => titles[c.iso3]);
+  await expect.poll(async () => (await names.allInnerTexts()).every((n) => cheap.includes(n))).toBe(true);
+  const before = await names.allInnerTexts();
+  await page.getByRole("button", { name: `${before[0]} is not for me` }).click();
+  await expect(names.first()).toHaveText(before[1]);
+  await expect(names).toHaveCount(3);
+  await page.reload();
+  await expect(names.first()).toHaveText(before[1]);
+  const wanted = await names.allInnerTexts();
+  await page.getByRole("link", { name: "Compare these 3" }).click();
+  const heads = page.getByRole("region", { name: "Comparison table" }).getByRole("columnheader");
+  for (const name of wanted) await expect(heads.filter({ hasText: name })).toHaveCount(1);
+});
+
+test("the shortlist can be copied, and prints without buttons", async ({ page, context }) => {
+  await context.grantPermissions(["clipboard-read", "clipboard-write"]);
+  await page.goto("/#/find");
+  await page.getByRole("button", { name: "Copy my list" }).click();
+  await expect(page.getByText("Copied.")).toBeVisible();
+  const text = await page.evaluate(() => navigator.clipboard.readText());
+  for (const part of ["My shortlist", "My choices", "Against", "not advice", "/find"]) expect(text).toContain(part);
+  await page.emulateMedia({ media: "print" });
+  await expect(page.getByRole("button", { name: "Print" })).toBeHidden();
+  await expect(page.locator(".three article")).toHaveCount(3);
+  await expect(page.getByText("This is a starting list, not advice")).toBeVisible();
+});
+
+test("a city and an airport can be found, seen on the map, and measured from", async ({ page }) => {
+  await page.goto("/#/travel?c=JPN");
+  const search = page.getByLabel(/Search a city/);
+  await search.fill("sapporo");
+  await page.getByRole("button", { name: /^Sapporo\s*about/ }).click();
+  await expect(page.locator(".country-map text.chosen")).toHaveText("Sapporo");
+  await search.fill("HND");
+  await page.locator(".spots").getByRole("button", { name: /HND/ }).click();
+  await page.getByRole("button", { name: "Measure to here" }).click();
+  await expect(page.getByLabel("To", { exact: true })).toHaveValue(/\(HND\)$/);
+  await search.fill("zzzz");
+  await expect(page.getByText("Nothing found")).toBeVisible();
+  await page.goto("/#/travel?c=PSE");
+  await expect(page.getByText("lists no airport with scheduled flights here")).toBeVisible();
+});
+
+test("the distance is shown with a warning, and typing Dubai never means Dublin", async ({ page }) => {
+  await page.goto("/#/travel");
+  const from = page.getByLabel("From", { exact: true });
+  await from.pressSequentially("dubai");
+  await expect(page).not.toHaveURL(/from=/);
+  await from.fill("dxb");
+  await from.press("Enter");
+  await expect(from).toHaveValue(/^Dubai International Airport, United Arab Emirates/);
+  await page.getByLabel("To", { exact: true }).fill("sin");
+  await page.getByLabel("To", { exact: true }).press("Tab");
+  await expect(page.getByText(/5,8\d\d km/)).toBeVisible();
+  await expect(page.getByText("This does not mean a direct flight exists.")).toBeVisible();
+  await from.fill("nowhere");
+  await expect(page.getByText(/5,8\d\d km/)).toHaveCount(0); // never a distance for another airport than the one typed
+});
+
+test("every place lies inside the map of its country, also for the smallest ones", async ({ page }) => {
+  for (const iso3 of ["SGP", "MDV", "BHR", "PSE", "IDN"]) {
+    await page.goto(`/#/travel?c=${iso3}`);
+    await expect(page.locator(".country-map g").first()).toBeAttached();
+    const outside = await page.locator(".country-map").evaluate((map) => {
+      const frame = map.getBoundingClientRect();
+      return [...map.querySelectorAll("g")].filter((g) => {
+        const r = g.getBoundingClientRect();
+        return r.left < frame.left || r.right > frame.right || r.top < frame.top || r.bottom > frame.bottom;
+      }).length;
+    });
+    expect(`${iso3} ${outside}`).toBe(`${iso3} 0`);
+  }
+});
+
+test("all three names show on the globe of Find my three", async ({ page }) => {
+  await page.goto("/#/find");
+  await expect(page.locator(".names [data-on]")).toHaveCount(3, { timeout: 20_000 });
 });

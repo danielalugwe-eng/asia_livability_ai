@@ -152,7 +152,7 @@ export default function AsiaMap({ core, rows, by, year, flat, onFlat, picked, on
               <p className="card-title"><i style={{ background: colourOf(chosen.overall) }} /><strong>{chosen.name}</strong></p>
               <p>{chosen.overall === null ? "Not enough data" : <><b>{show(chosen.overall)}</b> out of 100, rank {chosen.rank}</>}</p>
             </>
-          ) : <p className="hint">Tap any raised country, or choose one here.</p>}
+          ) : <><p className="hint">Tap any raised country, or choose one here.</p><Link className="button main" to={{ pathname: "/find", search }}><Icon name="search" /> Find my three</Link></>}
         </div>
         {chosen && (
           <div className="story" tabIndex={0} role="region" aria-label={`About ${chosen.name}`} key={chosen.iso3}>

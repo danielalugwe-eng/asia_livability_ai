@@ -37,6 +37,8 @@ always beside "This does not mean a direct flight exists. Check the airport or a
 
 ## Proposed features, in order
 
+Daniel approved 1 to 4 on 2026-12-29, and they are built. 5 and 6 are open.
+
 | # | Feature | Effort | New source? |
 |---|---|---|---|
 | 1 | **Find my three:** say what matters, set a price limit, get three countries with reasons for and against | Medium | No |

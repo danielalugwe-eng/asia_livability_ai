@@ -9,6 +9,7 @@ import json
 import re
 import time
 import urllib.request
+import zipfile
 from collections.abc import Callable
 from datetime import date
 from pathlib import Path
@@ -65,6 +66,16 @@ SOURCES = [
         "name": "currency-api exchange rates",
         "url": "https://github.com/fawazahmed0/exchange-api",
         "licence": "CC0 1.0",
+    },
+    {
+        "name": "OurAirports: airports",
+        "url": "https://ourairports.com/data/",
+        "licence": "public domain; no guarantee of accuracy",
+    },
+    {
+        "name": "GeoNames: cities",
+        "url": "https://www.geonames.org/",
+        "licence": "CC BY 4.0; shortened to large cities",
     },
     {
         "name": "Wikidata: capitals, languages and currencies",
@@ -126,6 +137,17 @@ def cache_files(cache: Path) -> list[Path]:
     return [cache / name for name in [*names, "undp.csv"]]
 
 
+def unpack(raw: bytes) -> bytes:
+    """The one file inside a zip, or the bytes as they came."""
+    if not raw.startswith(b"PK\x03\x04"):
+        return raw
+    try:
+        with zipfile.ZipFile(io.BytesIO(raw)) as packed:
+            return packed.read(packed.namelist()[0])
+    except (zipfile.BadZipFile, IndexError) as exc:
+        raise SourceError(f"broken zip file: {exc}") from exc
+
+
 def download(url: str, target: Path) -> str:
     """Fetch once per day. Waits a second after each request."""
     if target.exists() and date.fromtimestamp(target.stat().st_mtime) == date.today():
@@ -141,6 +163,7 @@ def download(url: str, target: Path) -> str:
                 raise SourceError(f"{url}: {exc}") from exc
         finally:
             time.sleep(attempt)
+    raw = unpack(raw)
     try:
         text = raw.decode("utf-8-sig")
     except UnicodeDecodeError:
