@@ -2,7 +2,8 @@ import react from "@vitejs/plugin-react";
 import { readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { defineConfig, type Plugin } from "vite";
-import { withoutDrafts } from "./src/lib/publish";
+import type { Country } from "./src/lib/data.ts";
+import { withoutDraftChanges, withoutDrafts } from "./src/lib/publish.ts";
 
 /** Removes unapproved text and its photos from the public build. The preview build keeps them. */
 function hideDrafts(): Plugin {
@@ -15,6 +16,9 @@ function hideDrafts(): Plugin {
     },
     closeBundle() {
       const folder = join(out, "data", "countries");
+      const countries: Country[] = readdirSync(folder).map((name) => JSON.parse(readFileSync(join(folder, name), "utf-8")));
+      const changes = join(out, "data", "changes.json");
+      writeFileSync(changes, JSON.stringify(withoutDraftChanges(JSON.parse(readFileSync(changes, "utf-8")), countries)));
       for (const name of readdirSync(folder)) {
         const country = withoutDrafts(JSON.parse(readFileSync(join(folder, name), "utf-8")));
         writeFileSync(join(folder, name), JSON.stringify(country));

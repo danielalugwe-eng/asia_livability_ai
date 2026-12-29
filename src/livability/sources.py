@@ -3,11 +3,13 @@
 from __future__ import annotations
 
 import csv
+import http.client
 import io
 import json
 import re
 import time
 import urllib.request
+from collections.abc import Callable
 from datetime import date
 from pathlib import Path
 
@@ -26,6 +28,28 @@ MAX_LOSS = 0.10
 ATTEMPTS = 3
 # Zero is a real answer for these. For any other indicator it means "missing".
 ZERO_ALLOWED = {"IT.NET.USER.ZS", "EG.ELC.ACCS.ZS", "VC.IHR.PSRC.P5", "SL.UEM.TOTL.ZS"}
+# Wide limits no country has ever passed. A value outside them is an error in the source.
+POSSIBLE = {
+    "SP.DYN.LE00.IN": (10, 100),
+    "SP.DYN.IMRT.IN": (0, 400),
+    "SH.XPD.CHEX.PC.CD": (0, 50_000),
+    "SH.MED.BEDS.ZS": (0, 50),
+    "SH_UHC_SCI": (0, 100),
+    "NY.GDP.PCAP.PP.KD": (100, 500_000),
+    "UNDP.GNIPC": (100, 500_000),
+    "SL.UEM.TOTL.ZS": (0, 100),
+    "UNDP.MYS": (0, 20),
+    "UNDP.EYS": (0, 25),
+    "SE.XPD.TOTL.GD.ZS": (0, 50),
+    "EN.ATM.PM25.MC.M3": (0, 500),
+    "EN.GHG.CO2.PC.CE.AR5": (0, 200),
+    "EG.ELC.ACCS.ZS": (0, 100),
+    "IT.NET.USER.ZS": (0, 100),
+    "VC.IHR.PSRC.P5": (0, 500),
+    "UNDP.HDI": (0, 1),
+    "SP.POP.TOTL": (1_000, 3_000_000_000),
+    "PA.NUS.GDP.PLI": (1, 500),
+}
 SOURCES = [
     {
         "name": "World Bank open data",
@@ -72,7 +96,13 @@ def check_values(obs: pd.DataFrame, countries: list[str]) -> tuple[pd.DataFrame,
         {"iso3": r.iso3, "indicator": r.indicator, "year": int(r.year), "value": float(r.value)}
         for r in obs[zero].itertuples()
     ]
-    return obs[~zero], rejected
+    clean = obs[~zero]
+    low = clean["indicator"].map(lambda code: POSSIBLE[code][0]).astype(float)
+    high = clean["indicator"].map(lambda code: POSSIBLE[code][1]).astype(float)
+    outside = clean[(clean["value"] < low) | (clean["value"] > high)]
+    if len(outside):
+        raise SourceError(f"impossible value: {outside.iloc[0].to_dict()}")
+    return clean, rejected
 
 
 def cache_files(cache: Path) -> list[Path]:
@@ -91,7 +121,7 @@ def download(url: str, target: Path) -> str:
             with urllib.request.urlopen(request, timeout=90) as response:
                 raw = response.read()
             break
-        except OSError as exc:
+        except (OSError, http.client.HTTPException) as exc:
             if attempt == ATTEMPTS:
                 raise SourceError(f"{url}: {exc}") from exc
         finally:
@@ -103,6 +133,16 @@ def download(url: str, target: Path) -> str:
     target.parent.mkdir(parents=True, exist_ok=True)
     target.write_text(text, encoding="utf-8")
     return text
+
+
+def fetch(url: str, target: Path, parse: Callable):
+    """Download and read a file. An unusable reply is not kept, so the next run asks again."""
+    text = download(url, target)
+    try:
+        return parse(text)
+    except (SourceError, ValueError):
+        target.unlink(missing_ok=True)
+        raise
 
 
 def parse_world_bank(payload: list, code: str) -> list[tuple]:
@@ -154,13 +194,23 @@ def collect(countries: list[str], cache: Path) -> tuple[pd.DataFrame, dict[str, 
             continue
         url = WORLD_BANK.format(codes=codes, code=code)
         url += f"?format=json&per_page=20000&date={FIRST_YEAR}:{date.today().year}"
-        reply = download(url, cache / f"{code}.json")
-        found = parse_world_bank(json.loads(reply), code)
-        check_rows(code, len(found), previous)
+
+        def world_bank(text: str, code: str = code) -> list[tuple]:
+            found = parse_world_bank(json.loads(text), code)
+            check_rows(code, len(found), previous)
+            return found
+
+        found = fetch(url, cache / f"{code}.json", world_bank)
         counts[code] = len(found)
         rows += found
-    for code, found in parse_undp(download(UNDP, cache / "undp.csv"), countries).items():
-        check_rows(code, len(found), previous)
+
+    def undp(text: str) -> dict[str, list[tuple]]:
+        series = parse_undp(text, countries)
+        for code, found in series.items():
+            check_rows(code, len(found), previous)
+        return series
+
+    for code, found in fetch(UNDP, cache / "undp.csv", undp).items():
         counts[code] = len(found)
         rows += found
     return pd.DataFrame(rows, columns=["iso3", "indicator", "year", "value"]), counts

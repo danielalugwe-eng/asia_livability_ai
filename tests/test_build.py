@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import http.client
 import pathlib
 import sys
 
@@ -152,22 +153,6 @@ def test_expired_series_are_left_out_of_every_year_and_named():
     assert omitted[0]["name"]
 
 
-def test_headline_year_needs_mostly_real_values():
-    index = pd.MultiIndex.from_tuples(
-        [(f"C{i:02d}", y) for y in (2000, 2001) for i in range(45)], names=["iso3", "year"]
-    )
-    scored = pd.DataFrame({"overall": 50.0}, index=index)
-    code = "SP.DYN.LE00.IN"
-    filled = pd.DataFrame(
-        [(f"C{i:02d}", code, 2000, 1.0, "real") for i in range(45)]
-        + [(f"C{i:02d}", code, 2001, 1.0, "real" if i < 20 else "carried") for i in range(45)],
-        columns=["iso3", "indicator", "year", "value", "status"],
-    )
-    assert build.headline_year(scored, filled) == 2000
-    filled.loc[filled["year"] == 2001, "status"] = "real"
-    assert build.headline_year(scored, filled) == 2001
-
-
 def test_money_is_measured_in_constant_prices():
     assert not [code for code in build.INDICATORS if code.endswith("PCAP.PP.CD")]
     assert {"NY.GDP.PCAP.PP.KD", "UNDP.GNIPC"} <= set(build.INDICATORS)
@@ -255,3 +240,52 @@ def test_a_slow_reply_is_tried_again_before_the_run_stops(tmp_path, monkeypatch)
         sources.download("https://example.org/b", tmp_path / "b.json")
     assert len(calls) == sources.ATTEMPTS
     assert not (tmp_path / "b.json").exists()
+
+
+@pytest.mark.parametrize(
+    ("code", "value"),
+    [
+        ("SP.DYN.LE00.IN", 660),
+        ("SL.UEM.TOTL.ZS", 150),
+        ("SE.XPD.TOTL.GD.ZS", 400),
+        ("UNDP.HDI", 5),
+        ("UNDP.MYS", 70),
+    ],
+)
+def test_values_no_country_could_have_stop_the_run(code, value):
+    with pytest.raises(sources.SourceError, match="impossible"):
+        sources.check_values(obs([("AAA", code, 2024, value)]), ["AAA"])
+
+
+def test_every_indicator_has_possible_limits():
+    assert sources.POSSIBLE.keys() == build.INDICATORS.keys()
+
+
+def test_a_cut_off_download_is_tried_again(tmp_path, monkeypatch):
+    calls = []
+
+    class Reply:
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *_):
+            return None
+
+        def read(self):
+            calls.append(1)
+            if len(calls) == 1:
+                raise http.client.IncompleteRead(b"{")
+            return b"ok"
+
+    monkeypatch.setattr(sources.time, "sleep", lambda _: None)
+    monkeypatch.setattr(sources.urllib.request, "urlopen", lambda *_, **__: Reply())
+    assert sources.download("https://example.org", tmp_path / "a.json") == "ok"
+    assert len(calls) == 2
+
+
+def test_an_unusable_reply_is_not_kept_for_the_day(tmp_path, monkeypatch):
+    target = tmp_path / "a.json"
+    target.write_text("[]", encoding="utf-8")
+    with pytest.raises(sources.SourceError):
+        sources.fetch("https://example.org", target, lambda text: sources.check_rows("a", 0, {}))
+    assert not target.exists()

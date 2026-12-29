@@ -62,7 +62,7 @@ def refresh(out: Path, cache: Path, only: str | None) -> None:
     obs, omitted = build.drop_expired(obs, end)
     filled = build.fill(obs, end)
     scored = build.score_table(build.pillar_table(filled, goal["limits"], countries, end), weights)
-    latest = build.headline_year(scored, filled)
+    latest = build.latest_year(scored)
 
     def clean(value):
         return None if value != value else float(value)

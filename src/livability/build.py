@@ -14,7 +14,6 @@ FIRST_YEAR = 2000
 GOALPOST_YEARS = (2000, 2023)
 CARRY_YEARS = 3
 MIN_RANKED = 40
-MIN_REAL_SHARE = 0.5
 JUMP_DEVIATIONS = 8
 
 
@@ -206,14 +205,6 @@ def score_table(pillars: pd.DataFrame, weights: dict[str, float]) -> pd.DataFram
     table["overall"] = table["overall"].astype(float)
     table["rank"] = table.groupby(level="year")["overall"].rank(ascending=False, method="min")
     return table
-
-
-def headline_year(scored: pd.DataFrame, filled: pd.DataFrame) -> int:
-    """Latest year with enough ranked countries whose scores rest mostly on real values."""
-    used = filled[filled["indicator"].map(lambda code: INDICATORS[code].pillar is not None)]
-    real = (used["status"] == "real").groupby(used["year"]).mean()
-    years = scored.index.get_level_values("year")
-    return latest_year(scored[years.isin(real[real >= MIN_REAL_SHARE].index)])
 
 
 def latest_year(scored: pd.DataFrame) -> int:

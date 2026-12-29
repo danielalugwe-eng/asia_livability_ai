@@ -1,7 +1,7 @@
 import { readdirSync, readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import type { Country } from "./data";
-import { withoutDrafts } from "./publish";
+import type { Change, Country } from "./data";
+import { withoutDraftChanges, withoutDrafts } from "./publish";
 
 const read = (path: string) => JSON.parse(readFileSync(new URL(path, import.meta.url), "utf-8")) as Country;
 
@@ -35,5 +35,18 @@ describe("the public copy of a country file", () => {
         if (fact.status === "draft") expect(fact.value, `${name} ${key}`).toBeNull();
       }
     }
+  });
+});
+
+describe("the public list of changes", () => {
+  it("drops entries about parts that are still drafts", () => {
+    const country = read("../../../tests/fixtures/data/countries/XAA.json");
+    const fact = { value: "secret", status: "draft" as const, source_url: null, checked: "2026-12-25", next_check: "2027-12-25" };
+    country.facts = { capital: { ...fact, status: "approved" }, exchange_rate: fact };
+    country.analysis = { ...country.analysis, status: "draft" };
+    const entry = (section: string, iso3 = "XAA"): Change =>
+      ({ iso3, section, date: "2026-12-25", before: 1, after: 2, reason: "", source_url: "https://example.org" });
+    const all = [entry("capital"), entry("exchange_rate"), entry("analysis"), entry("unknown"), entry("capital", "ZZZ")];
+    expect(withoutDraftChanges(all, [country]).map((c) => c.section)).toEqual(["capital"]);
   });
 });

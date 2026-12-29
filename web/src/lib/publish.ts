@@ -1,4 +1,4 @@
-import type { Country } from "./data";
+import type { Change, Country } from "./data";
 
 /** The copy of a country file that anyone may download: unapproved words and values are removed. */
 export function withoutDrafts(country: Country): Country {
@@ -20,4 +20,16 @@ export function withoutDrafts(country: Country): Country {
     fun_facts: approved(country.fun_facts),
     places: approved(country.places),
   };
+}
+
+/** The public list of changes. An entry about an unapproved part of a country file would give its value away. */
+export function withoutDraftChanges(changes: Change[], countries: Country[]): Change[] {
+  const files = new Map(countries.map((c) => [c.iso3, c]));
+  return changes.filter(({ iso3, section }) => {
+    const country = files.get(iso3);
+    if (!country) return false; // nothing says it was approved
+    const facts = country.facts as Record<string, { status: string } | undefined>;
+    const part = facts[section] ?? (section === "history" || section === "analysis" ? country[section] : undefined);
+    return part?.status === "approved";
+  });
 }
