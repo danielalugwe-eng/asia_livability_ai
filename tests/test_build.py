@@ -110,14 +110,15 @@ def test_failed_refresh_keeps_the_last_good_files(tmp_path, monkeypatch):
 
 def test_undp_reads_only_the_total_columns():
     text = (
-        "iso3,hdi_2000,hdi_rank_2000,hdi_f_2000,mys_2000,mys_f_2000,eys_2000,eys_m_2000\n"
-        "AAA,0.5,90,0.4,6.0,5.0,10.0,11.0\n"
+        "iso3,hdi_2000,hdi_rank_2000,hdi_f_2000,mys_2000,mys_f_2000,eys_2000,eys_m_2000,gnipc_2000,gnipc_f_2000\n"
+        "AAA,0.5,90,0.4,6.0,5.0,10.0,11.0,900.0,800.0\n"
     )
     got = sources.parse_undp(text, ["AAA"])
     assert {code: [row[3] for row in rows] for code, rows in got.items()} == {
         "UNDP.HDI": [0.5],
         "UNDP.MYS": [6.0],
         "UNDP.EYS": [10.0],
+        "UNDP.GNIPC": [900.0],
     }
 
 
@@ -134,3 +135,123 @@ def test_approve_marks_draft_text_as_approved(tmp_path):
     country = json.loads((tmp_path / "countries" / "XAA.json").read_text(encoding="utf-8"))
     parts = [country["history"], country["analysis"], *country["fun_facts"], *country["places"]]
     assert {part["status"] for part in parts} == {"approved"}
+
+
+def test_expired_series_are_left_out_of_every_year_and_named():
+    rows = [("AAA", "SH.MED.BEDS.ZS", 2005, 2.0), ("AAA", "SP.DYN.LE00.IN", 2009, 70.0)]
+    rows += [("BBB", "SH.MED.BEDS.ZS", 2007, 3.0), ("AAA", "SP.POP.TOTL", 2001, 5.0)]
+    kept, omitted = build.drop_expired(obs(rows), 2010)
+    assert set(zip(kept["iso3"], kept["indicator"], strict=True)) == {
+        ("AAA", "SP.DYN.LE00.IN"),
+        ("BBB", "SH.MED.BEDS.ZS"),  # 2007 is still inside the three-year limit
+        ("AAA", "SP.POP.TOTL"),  # not scored, so never dropped
+    }
+    assert [(o["iso3"], o["indicator"], o["last_year"]) for o in omitted] == [
+        ("AAA", "SH.MED.BEDS.ZS", 2005)
+    ]
+    assert omitted[0]["name"]
+
+
+def test_headline_year_needs_mostly_real_values():
+    index = pd.MultiIndex.from_tuples(
+        [(f"C{i:02d}", y) for y in (2000, 2001) for i in range(45)], names=["iso3", "year"]
+    )
+    scored = pd.DataFrame({"overall": 50.0}, index=index)
+    code = "SP.DYN.LE00.IN"
+    filled = pd.DataFrame(
+        [(f"C{i:02d}", code, 2000, 1.0, "real") for i in range(45)]
+        + [(f"C{i:02d}", code, 2001, 1.0, "real" if i < 20 else "carried") for i in range(45)],
+        columns=["iso3", "indicator", "year", "value", "status"],
+    )
+    assert build.headline_year(scored, filled) == 2000
+    filled.loc[filled["year"] == 2001, "status"] = "real"
+    assert build.headline_year(scored, filled) == 2001
+
+
+def test_money_is_measured_in_constant_prices():
+    assert not [code for code in build.INDICATORS if code.endswith("PCAP.PP.CD")]
+    assert {"NY.GDP.PCAP.PP.KD", "UNDP.GNIPC"} <= set(build.INDICATORS)
+
+
+def test_new_limits_are_added_without_moving_the_old_ones():
+    data = obs([("AAA", "NY.GDP.PCAP.PP.KD", y, float(v)) for y, v in ((2000, 10), (2001, 20))])
+    data = pd.concat([data, obs([("AAA", "SH.MED.BEDS.ZS", 2000, 99.0)])])
+    old = {"SH.MED.BEDS.ZS": [1.0, 2.0], "GONE": [0.0, 1.0]}
+    merged = build.merge_limits(old, data)
+    assert merged["SH.MED.BEDS.ZS"] == [1.0, 2.0]
+    assert merged["NY.GDP.PCAP.PP.KD"][0] > 10
+    assert "GONE" not in merged
+
+
+def test_impossible_zeros_are_set_aside_and_listed():
+    rows = [("QAT", "SE.XPD.TOTL.GD.ZS", 2013, 0.0), ("QAT", "SE.XPD.TOTL.GD.ZS", 2012, 3.5)]
+    rows += [("MMR", "IT.NET.USER.ZS", 2000, 0.0)]  # zero internet users is possible
+    clean, rejected = sources.check_values(obs(rows), ["QAT", "MMR"])
+    assert len(clean) == 2
+    assert rejected == [
+        {"iso3": "QAT", "indicator": "SE.XPD.TOTL.GD.ZS", "year": 2013, "value": 0.0}
+    ]
+
+
+@pytest.mark.parametrize(
+    ("rows", "message"),
+    [
+        ([("AAA", "SP.DYN.LE00.IN", 2000, 1.0)] * 2, "twice"),
+        ([("ZZZ", "SP.DYN.LE00.IN", 2000, 1.0)], "unknown"),
+        ([("AAA", "EG.ELC.ACCS.ZS", 2000, 140.0)], "over 100"),
+        ([("AAA", "IT.NET.USER.ZS", 2000, -1.0)], "below zero"),
+    ],
+)
+def test_broken_source_values_stop_the_run(rows, message):
+    with pytest.raises(sources.SourceError, match=message):
+        sources.check_values(obs(rows), ["AAA"])
+
+
+def test_sudden_jumps_are_reported():
+    rows = [("AAA", "VC.IHR.PSRC.P5", y, 2.0 + (y % 2) * 0.1) for y in range(1900, 2000)]
+    rows += [("AAA", "VC.IHR.PSRC.P5", 2000, 30.0)]
+    jumps = build.sudden_jumps(obs(rows))
+    assert [(j["year"], j["before"], j["after"]) for j in jumps] == [(2000, 2.1, 30.0)]
+
+
+def test_country_refresh_deletes_only_its_own_downloads(tmp_path, monkeypatch):
+    from livability import __main__ as cli
+
+    ours, theirs = tmp_path / "SP.POP.TOTL.json", tmp_path / "my_notes.json"
+    ours.write_text("[]")
+    theirs.write_text("keep me")
+
+    def stop(*_args):
+        raise sources.SourceError("stop here")
+
+    monkeypatch.setattr(sources, "collect", stop)
+    assert cli.main(["refresh", "--country", "SYR", "--cache", str(tmp_path)]) == 1
+    assert not ours.exists()
+    assert theirs.read_text() == "keep me"
+
+
+def test_a_slow_reply_is_tried_again_before_the_run_stops(tmp_path, monkeypatch):
+    import io
+
+    monkeypatch.setattr(sources.time, "sleep", lambda _seconds: None)
+    calls = []
+
+    def flaky(*_args, **_kwargs):
+        calls.append(1)
+        if len(calls) < 3:
+            raise TimeoutError("The read operation timed out")
+        return io.BytesIO(b"[]")
+
+    monkeypatch.setattr(sources.urllib.request, "urlopen", flaky)
+    assert sources.download("https://example.org/a", tmp_path / "a.json") == "[]"
+
+    def dead(*_args, **_kwargs):
+        calls.append(1)
+        raise TimeoutError("The read operation timed out")
+
+    calls.clear()
+    monkeypatch.setattr(sources.urllib.request, "urlopen", dead)
+    with pytest.raises(sources.SourceError, match="timed out"):
+        sources.download("https://example.org/b", tmp_path / "b.json")
+    assert len(calls) == sources.ATTEMPTS
+    assert not (tmp_path / "b.json").exists()

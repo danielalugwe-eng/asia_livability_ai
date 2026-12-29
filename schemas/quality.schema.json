@@ -1,0 +1,116 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "quality",
+  "type": "object",
+  "properties": {
+    "omitted": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "iso3": {
+            "type": "string",
+            "pattern": "^[A-Z]{3}$"
+          },
+          "indicator": {
+            "type": "string",
+            "minLength": 1
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1
+          },
+          "last_year": {
+            "type": "integer",
+            "minimum": 1960,
+            "maximum": 2100
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "iso3",
+          "indicator",
+          "name",
+          "last_year"
+        ]
+      }
+    },
+    "rejected": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "iso3": {
+            "type": "string",
+            "pattern": "^[A-Z]{3}$"
+          },
+          "indicator": {
+            "type": "string",
+            "minLength": 1
+          },
+          "year": {
+            "type": "integer",
+            "minimum": 1960,
+            "maximum": 2100
+          },
+          "value": {
+            "type": "number"
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "iso3",
+          "indicator",
+          "year",
+          "value"
+        ]
+      }
+    },
+    "jumps": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "iso3": {
+            "type": "string",
+            "pattern": "^[A-Z]{3}$"
+          },
+          "indicator": {
+            "type": "string",
+            "minLength": 1
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1
+          },
+          "year": {
+            "type": "integer",
+            "minimum": 1960,
+            "maximum": 2100
+          },
+          "before": {
+            "type": "number"
+          },
+          "after": {
+            "type": "number"
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "iso3",
+          "indicator",
+          "name",
+          "year",
+          "before",
+          "after"
+        ]
+      }
+    }
+  },
+  "additionalProperties": false,
+  "required": [
+    "omitted",
+    "rejected",
+    "jumps"
+  ]
+}

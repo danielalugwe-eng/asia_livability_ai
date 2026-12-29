@@ -1,0 +1,12 @@
+{
+  "omitted": [
+    {
+      "iso3": "XAA",
+      "indicator": "SH.MED.BEDS.ZS",
+      "name": "Hospital beds",
+      "last_year": 2015
+    }
+  ],
+  "rejected": [],
+  "jumps": []
+}

@@ -41,3 +41,31 @@ def test_interval_comes_from_past_errors():
     assert low == pytest.approx(48.4)
     assert high == pytest.approx(51.6)
     assert forecast.interval(50.0, []) == (None, None)
+
+
+def test_a_target_counts_only_when_it_rests_on_the_same_indicators():
+    from livability import build
+
+    rows = [
+        ("AAA", code, y, 50.0) for code in ("SP.DYN.LE00.IN", "SH_UHC_SCI") for y in (2010, 2011)
+    ]
+    rows += [("AAA", "SP.DYN.LE00.IN", 2012, 50.0)]  # the second series stops in 2011
+    data = pd.DataFrame(rows, columns=["iso3", "indicator", "year", "value"])
+    same = forecast.same_indicators(build.fill(data, 2012), build.fill(data, 2010), 2010)
+    assert same == {("AAA", 2011)}
+
+
+def test_the_method_is_chosen_on_earlier_years_than_it_is_reported_on():
+    errors = pd.DataFrame(
+        [(m, y - 1, 1, "AAA", e) for y in range(2010, 2020) for m, e in METHOD_ERRORS(y).items()],
+        columns=["method", "origin", "horizon", "iso3", "error"],
+    )
+    chosen, reported, first_test_year = forecast.select(errors)
+    assert first_test_year == 2015
+    assert chosen == "ridge"  # best before 2015
+    assert reported["ridge"] == pytest.approx(9.0)  # and its later, worse error is what we publish
+
+
+def METHOD_ERRORS(year):  # noqa: N802
+    early = year < 2015
+    return {"no_change": 5.0, "damped_trend": 4.9, "ridge": 1.0 if early else 9.0}

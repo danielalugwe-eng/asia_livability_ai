@@ -33,12 +33,11 @@ def write_json(path: Path, data) -> None:
 
 def load_goalposts(obs) -> dict:
     """Calculated once, then reused so a refresh never moves the scale."""
-    if GOALPOSTS.exists():
-        return json.loads(GOALPOSTS.read_text(encoding="utf-8"))
-    saved = {
-        "version": date.today().isoformat(),
-        "limits": build.goalposts_for(build.INDICATORS, obs),
-    }
+    old = json.loads(GOALPOSTS.read_text(encoding="utf-8")) if GOALPOSTS.exists() else {}
+    limits = build.merge_limits(old.get("limits", {}), obs)
+    if limits == old.get("limits"):
+        return old
+    saved = {"version": date.today().isoformat(), "limits": limits}
     GOALPOSTS.parent.mkdir(exist_ok=True)
     GOALPOSTS.write_text(json.dumps(saved, indent=2) + "\n", encoding="utf-8", newline="\n")
     return saved
@@ -51,17 +50,19 @@ def refresh(out: Path, cache: Path, only: str | None) -> None:
         if only not in countries:
             raise sources.SourceError(f"Unknown country code: {only}")
         # Sources are one file per indicator, so drop today's copies and fetch them again.
-        for path in cache.glob("*"):
-            if path.name != "rowcounts.json":
-                path.unlink()
+        for path in sources.cache_files(cache):
+            path.unlink(missing_ok=True)
     obs, counts = sources.collect(countries, cache)
+    obs, rejected = sources.check_values(obs, countries)
     goal = load_goalposts(obs)
+    jumps = build.sudden_jumps(obs)
     end = int(
         obs.loc[obs["indicator"].map(lambda c: build.INDICATORS[c].pillar).notna(), "year"].max()
     )
+    obs, omitted = build.drop_expired(obs, end)
     filled = build.fill(obs, end)
     scored = build.score_table(build.pillar_table(filled, goal["limits"], countries, end), weights)
-    latest = build.latest_year(scored)
+    latest = build.headline_year(scored, filled)
 
     def clean(value):
         return None if value != value else float(value)
@@ -100,12 +101,15 @@ def refresh(out: Path, cache: Path, only: str | None) -> None:
             "method": report["chosen"],
             "range_coverage": report["range_coverage"],
             "average_error": report["average_error"],
+            "tested_from": report["tested_from"],
         },
     }
+    quality = {"omitted": omitted, "rejected": rejected, "jumps": jumps}
     files = {
         "scores/scores.json": ("scores", scores),
         "scores/indicators.json": ("indicators", indicators),
         "forecasts/forecasts.json": ("forecasts", forecasts),
+        "quality.json": ("quality", quality),
         "manifest.json": ("manifest", manifest),
     }
     for name, data in files.values():  # check everything before replacing anything
@@ -114,7 +118,8 @@ def refresh(out: Path, cache: Path, only: str | None) -> None:
         write_json(out / path, data)
     write_json(cache / "rowcounts.json", counts)
     ranked = sum(1 for r in scores if r["year"] == latest and r["overall"] is not None)
-    print(f"Latest ranked year {latest}: {ranked} of {len(countries)} countries")
+    print(f"Left out {len(omitted)} old series, {len(rejected)} zeros; {len(jumps)} sudden jumps")
+    print(f"Headline year {latest}: {ranked} of {len(countries)} countries")
     print("Forecast test:", json.dumps(report))
 
 

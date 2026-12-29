@@ -21,8 +21,11 @@ UNDP = (
     "https://hdr.undp.org/sites/default/files/2026_HDR/"
     "HDR26_Composite_indices_complete_time_series.csv"
 )
-UNDP_FIELDS = {"UNDP.HDI": "hdi", "UNDP.MYS": "mys", "UNDP.EYS": "eys"}
+UNDP_FIELDS = {"UNDP.HDI": "hdi", "UNDP.MYS": "mys", "UNDP.EYS": "eys", "UNDP.GNIPC": "gnipc"}
 MAX_LOSS = 0.10
+ATTEMPTS = 3
+# Zero is a real answer for these. For any other indicator it means "missing".
+ZERO_ALLOWED = {"IT.NET.USER.ZS", "EG.ELC.ACCS.ZS", "VC.IHR.PSRC.P5", "SL.UEM.TOTL.ZS"}
 SOURCES = [
     {
         "name": "World Bank open data",
@@ -49,18 +52,50 @@ def check_rows(name: str, count: int, previous: dict[str, int]) -> None:
         raise SourceError(f"{name}: {count} rows, over 10% fewer than the last {before}")
 
 
+def check_values(obs: pd.DataFrame, countries: list[str]) -> tuple[pd.DataFrame, list[dict]]:
+    """Stop on impossible data. Set aside zeros that can only mean "missing"."""
+    unknown = set(obs["iso3"]) - set(countries)
+    if unknown:
+        raise SourceError(f"unknown country codes in the data: {sorted(unknown)}")
+    twice = obs[obs.duplicated(["iso3", "indicator", "year"])]
+    if len(twice):
+        raise SourceError(f"the same value appears twice: {twice.iloc[0].to_dict()}")
+    below = obs[obs["value"] < 0]
+    if len(below):
+        raise SourceError(f"value below zero: {below.iloc[0].to_dict()}")
+    percent = obs["indicator"].map(lambda code: INDICATORS[code].unit == "% of population")
+    over = obs[percent.astype(bool) & (obs["value"] > 100)]
+    if len(over):
+        raise SourceError(f"percentage over 100: {over.iloc[0].to_dict()}")
+    zero = (obs["value"] == 0) & ~obs["indicator"].isin(ZERO_ALLOWED)
+    rejected = [
+        {"iso3": r.iso3, "indicator": r.indicator, "year": int(r.year), "value": float(r.value)}
+        for r in obs[zero].itertuples()
+    ]
+    return obs[~zero], rejected
+
+
+def cache_files(cache: Path) -> list[Path]:
+    """The downloads this module makes, and nothing else that may be in the folder."""
+    names = [f"{code}.json" for code in INDICATORS if not code.startswith("UNDP.")]
+    return [cache / name for name in [*names, "undp.csv"]]
+
+
 def download(url: str, target: Path) -> str:
     """Fetch once per day. Waits a second after each request."""
     if target.exists() and date.fromtimestamp(target.stat().st_mtime) == date.today():
         return target.read_text(encoding="utf-8")
     request = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
-    try:
-        with urllib.request.urlopen(request, timeout=90) as response:
-            raw = response.read()
-    except OSError as exc:
-        raise SourceError(f"{url}: {exc}") from exc
-    finally:
-        time.sleep(1)
+    for attempt in range(1, ATTEMPTS + 1):
+        try:
+            with urllib.request.urlopen(request, timeout=90) as response:
+                raw = response.read()
+            break
+        except OSError as exc:
+            if attempt == ATTEMPTS:
+                raise SourceError(f"{url}: {exc}") from exc
+        finally:
+            time.sleep(attempt)
     try:
         text = raw.decode("utf-8-sig")
     except UnicodeDecodeError:

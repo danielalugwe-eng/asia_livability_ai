@@ -12,6 +12,7 @@ HORIZON = 5
 ORIGINS = range(2012, 2023)
 DAMPING = 0.8
 MIN_GAIN = 0.05
+TEST_YEARS = 5
 
 
 def no_change(series: pd.Series, horizon: int) -> list[float]:
@@ -99,18 +100,55 @@ def interval(middle: float, past_errors: list[float]) -> tuple[float | None, flo
     return float(np.clip(middle + low, 0, 100)), float(np.clip(middle + high, 0, 100))
 
 
+def same_indicators(truth: pd.DataFrame, start: pd.DataFrame, origin: int) -> set[tuple]:
+    """Country-years whose observed indicators are exactly those the forecast started from.
+
+    Otherwise the "error" would mostly measure a change of ingredients, not of the country.
+    """
+
+    def sets(frame: pd.DataFrame, by: list[str]) -> pd.Series:
+        scored = frame["indicator"].map(lambda code: build.INDICATORS[code].pillar is not None)
+        return frame[scored.astype(bool)].groupby(by)["indicator"].agg(frozenset)
+
+    at_start = sets(start[start["year"] == origin], ["iso3"])
+    seen = truth[(truth["status"] != "carried") & (truth["year"] > origin)]
+    return {
+        (iso3, int(year))
+        for (iso3, year), codes in sets(seen, ["iso3", "year"]).items()
+        if codes == at_start.get(iso3)
+    }
+
+
+def select(errors: pd.DataFrame) -> tuple[str, dict[str, float], int]:
+    """Choose the method on earlier years and report its error on the last five."""
+    year = errors["origin"] + errors["horizon"]
+    first_test_year = int(year.max()) - TEST_YEARS + 1
+    size = errors.assign(size=errors["error"].abs())
+
+    def average(rows: pd.DataFrame) -> dict[str, float]:
+        return rows.groupby("method")["size"].mean().to_dict()
+
+    chosen = choose_method(average(size[year < first_test_year]))
+    return chosen, average(size[year >= first_test_year]), first_test_year
+
+
 def backtest(obs, limits, countries, weights, last_year: int) -> pd.DataFrame:
     """Errors of every method from each past starting year."""
     truth_fill = build.fill(obs, last_year)
-    truth_fill = truth_fill[truth_fill["status"] != "carried"]  # carried values flatter no change
-    truth = build.score_table(
-        build.pillar_table(truth_fill, limits, countries, last_year), weights
-    )["overall"]
+    observed = truth_fill[truth_fill["status"] != "carried"]  # carried values flatter no change
+    truth = build.score_table(build.pillar_table(observed, limits, countries, last_year), weights)[
+        "overall"
+    ]
     rows = []
     for origin in ORIGINS:
+        fair = same_indicators(truth_fill, build.fill(obs, origin), origin)
         for name, table in predict(obs, limits, countries, weights, origin).items():
             error = (truth.reindex(table.index) - table["overall"]).dropna()
-            rows += [(name, origin, year - origin, iso3, e) for (iso3, year), e in error.items()]
+            rows += [
+                (name, origin, year - origin, iso3, e)
+                for (iso3, year), e in error.items()
+                if (iso3, year) in fair
+            ]
     return pd.DataFrame(rows, columns=["method", "origin", "horizon", "iso3", "error"])
 
 
@@ -130,8 +168,7 @@ def coverage(errors: pd.DataFrame) -> tuple[float | None, int]:
 def run(obs, limits, countries, weights, last_year: int) -> tuple[list[dict], dict]:
     """Forecast rows for export, plus a report on how the methods did."""
     errors = backtest(obs, limits, countries, weights, last_year)
-    mae = errors.assign(a=errors["error"].abs()).groupby("method")["a"].mean().to_dict()
-    chosen = choose_method(mae)
+    chosen, mae, tested_from = select(errors)
     used = errors[errors["method"] == chosen]
     share, tested = coverage(used)
     table = predict(obs, limits, countries, weights, last_year)[chosen]["overall"]
@@ -156,5 +193,6 @@ def run(obs, limits, countries, weights, last_year: int) -> tuple[list[dict], di
         "chosen": chosen,
         "range_coverage": share,
         "range_tests": tested,
+        "tested_from": tested_from,
     }
     return rows, report
