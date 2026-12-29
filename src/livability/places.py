@@ -84,6 +84,15 @@ def parse_cities(text: str) -> dict[str, list]:
     return chosen
 
 
+def check_countries(data: dict, old: dict) -> None:
+    """The totals hide one country that vanished, so each country is compared too."""
+    for kind in ("airports", "cities"):
+        for iso3, rows in old[kind].items():
+            now = len(data[kind].get(iso3, []))
+            if now < len(rows) / 2:
+                raise SourceError(f"{iso3}: {now} {kind}, but {len(rows)} before")
+
+
 def collect(cache: Path, old: dict | None) -> dict:
     airports, elsewhere = fetch(AIRPORTS, cache / "airports.csv", parse_airports)
     cities = fetch(CITIES, cache / "cities.txt", parse_cities)
@@ -99,4 +108,6 @@ def collect(cache: Path, old: dict | None) -> dict:
     before = count(old) if old else {}
     for name, size in count(data).items():
         check_rows(name, size, before)
+    if old:
+        check_countries(data, old)
     return data

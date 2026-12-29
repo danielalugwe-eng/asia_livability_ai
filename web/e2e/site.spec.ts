@@ -482,6 +482,7 @@ test("a country without a written analysis is explained from its figures", async
   await expect(page.getByRole("heading", { name: "Weaknesses" })).toBeVisible();
   await page.goto("/#/country/PRK");
   await expect(page.getByText("No score for economy")).toBeVisible();
+  await expect(page.getByText("Too few figures for a score.")).toBeVisible();
 });
 
 test("the site ships its library licences and lets the browser refuse outside files", async ({ page, request }) => {
@@ -489,6 +490,43 @@ test("the site ships its library licences and lets the browser refuse outside fi
   for (const name of ["react", "three", "recharts", "zod"]) expect(licences).toContain(name);
   await page.goto("/#/method");
   await expect(page.locator("meta[http-equiv=Content-Security-Policy]")).toHaveAttribute("content", /default-src 'self'/);
-  const reached = await page.evaluate(() => fetch("https://example.org/").then(() => true, () => false));
-  expect(reached).toBe(false);
+  const refused = await page.evaluate(() => new Promise((done) => {
+    document.addEventListener("securitypolicyviolation", (e) => done(e.effectiveDirective));
+    fetch("https://example.org/").then(() => done("reached"), () => setTimeout(done, 2000, "failed for another reason"));
+  }));
+  expect(refused).toBe("connect-src");
+});
+
+test("the globe comes back after the flat map", async ({ page }) => {
+  await page.goto("/#/");
+  await ready(page);
+  await page.getByRole("button", { name: "Flat map" }).click();
+  await page.waitForTimeout(1000); // the old globe is cleaned up a moment later
+  await page.getByRole("button", { name: "3D globe" }).click();
+  await ready(page);
+  await expect(canvasOf(page)).toBeVisible();
+});
+
+test("a broken money file never stops the scores, and an old price limit cannot trap the reader", async ({ page }) => {
+  await page.route("**/data/money.json", (route) => route.fulfill({ json: { wrong: true } }));
+  await page.goto("/#/find?max=30");
+  await expect(page.getByRole("heading", { name: "Your three" })).toBeVisible();
+});
+
+test("the keyboard keeps its place after a country is turned down or closed", async ({ page }) => {
+  await page.goto("/#/find");
+  await page.getByRole("button", { name: /is not for me/ }).first().press("Enter");
+  await expect(page.getByRole("heading", { name: "Your three" })).toBeFocused();
+  await page.goto("/#/?p=JPN&map=flat");
+  await page.getByRole("button", { name: "Close" }).press("Enter");
+  await expect(page.getByLabel("Find a country")).toBeFocused();
+});
+
+test("each screen has its own title, and Explore fits a very narrow phone", async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 640 });
+  await page.goto("/#/?map=flat");
+  await expect(page).toHaveTitle("Explore · Asia Livability");
+  expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
+  await page.goto("/#/country/JPN");
+  await expect(page).toHaveTitle("Japan · Asia Livability");
 });

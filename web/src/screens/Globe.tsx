@@ -289,7 +289,9 @@ export default function Globe({ marks, focus = [], hovered = null, names = NONE,
         frameloop="demand"
         dpr={[1, 2]}
         camera={{ fov: LENS, near: 0.05, far: 20 }}
-        onCreated={({ gl }) => gl.domElement.addEventListener("webglcontextlost", onLost)}
+        onCreated={({ gl }) => gl.domElement.addEventListener("webglcontextlost", () => {
+          if (gl.domElement.isConnected) onLost(); // a globe that was closed on purpose also loses its context
+        })}
       >
         <color attach="background" args={["#081820"]} />
         <hemisphereLight args={["#CFE9EC", "#0B2630", 1.9]} />

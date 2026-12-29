@@ -144,12 +144,12 @@ export default function AsiaMap({ core, rows, by, year, flat, onFlat, picked, on
       <div className="card">
         <div className="find">
           <CountrySelect core={core} value={picked ?? ""} label="Find a country" onChange={(v) => onPick(v || null)} />
-          {chosen && <button type="button" className="round" aria-label="Close" title="Close" onClick={() => onPick(null)}><Icon name="x" /></button>}
+          {chosen && <button type="button" className="round" aria-label="Close" title="Close" onClick={() => { onPick(null); box.current!.querySelector("select")!.focus(); }}><Icon name="x" /></button>}
         </div>
         <div role="status">
           {chosen ? (
             <>
-              <p className="card-title"><i style={{ background: colourOf(chosen.overall) }} /><strong>{chosen.name}</strong></p>
+              <h2 className="card-title"><i style={{ background: colourOf(chosen.overall) }} />{chosen.name}</h2>
               <p>{chosen.overall === null ? "Not enough data" : <><b>{show(chosen.overall)}</b> out of 100, rank {chosen.rank}</>}</p>
             </>
           ) : <><p className="hint">Tap any raised country, or choose one here.</p><Link className="button main" to={{ pathname: "/find", search }}><Icon name="search" /> Find my three</Link></>}

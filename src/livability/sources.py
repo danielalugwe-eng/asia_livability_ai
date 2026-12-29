@@ -193,6 +193,9 @@ def fetch(url: str, target: Path, parse: Callable):
     except (SourceError, ValueError):
         target.unlink(missing_ok=True)
         raise
+    except (LookupError, TypeError, AttributeError) as exc:
+        target.unlink(missing_ok=True)
+        raise SourceError(f"{url}: unexpected reply shape ({exc!r})") from exc
 
 
 def parse_world_bank(payload: list, code: str) -> list[tuple]:

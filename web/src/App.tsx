@@ -1,4 +1,4 @@
-import { Component, lazy, Suspense, type ReactNode } from "react";
+import { Component, lazy, Suspense, useEffect, type ReactNode } from "react";
 import { NavLink, Route, Routes, useLocation } from "react-router";
 import Icon, { type IconName } from "./Icon";
 import { loadCore, useLoaded } from "./lib/data";
@@ -7,6 +7,7 @@ import Compare from "./screens/Compare";
 import Explore from "./screens/Explore";
 import Find from "./screens/Find";
 import Method from "./screens/Method";
+import { nameOf } from "./lib/view";
 
 // The chart library is large, so it loads only on the screens that draw charts.
 const CountryScreen = lazy(() => import("./screens/Country"));
@@ -42,6 +43,8 @@ export default function App() {
   const { pathname, search } = useLocation();
   // Weights and year travel with the reader from screen to screen.
   const to = (path: string) => ({ pathname: path, search });
+  const screen = SCREENS.find(([path]) => path === pathname)?.[1] ?? (pathname === "/changes" ? "Changes" : core && pathname.startsWith("/country/") ? nameOf(core, pathname.slice(9)) : null);
+  useEffect(() => { document.title = `${screen ? `${screen} · ` : ""}Asia Livability`; }, [screen]);
   return (
     <>
       <header>

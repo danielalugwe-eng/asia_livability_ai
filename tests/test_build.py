@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import http.client
 import io
+import json
 import pathlib
 import sys
 
@@ -304,6 +305,14 @@ def test_a_cut_off_download_is_tried_again(tmp_path, monkeypatch):
     monkeypatch.setattr(sources.urllib.request, "urlopen", lambda *_, **__: Reply())
     assert sources.download("https://example.org", tmp_path / "a.json") == "ok"
     assert len(calls) == 2
+
+
+def test_a_reply_without_its_usual_keys_is_a_clear_error(tmp_path):
+    target = tmp_path / "a.json"
+    target.write_text("{}", encoding="utf-8")
+    with pytest.raises(sources.SourceError, match="unexpected"):
+        sources.fetch("https://example.org", target, lambda text: json.loads(text)["usd"])
+    assert not target.exists()
 
 
 def test_an_unusable_reply_is_not_kept_for_the_day(tmp_path, monkeypatch):

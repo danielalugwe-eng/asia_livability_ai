@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { Link, useLocation } from "react-router";
 import { Dial, Panel, Source } from "../components";
 import Icon from "../Icon";
@@ -39,8 +39,9 @@ function Take({ core, picks, chosen }: { core: Core; picks: Suggestion[]; chosen
 export default function Find({ core }: { core: Core }) {
   const { params, set, weights } = useChoices(core);
   const { search } = useLocation();
-  const limit = LIMITS.find((n) => String(n) === params.get("max")) ?? null;
-  const without = (params.get("x") ?? "").split(",").filter((c) => core.scores.some((r) => r.iso3 === c));
+  const results = useRef<HTMLHeadingElement>(null);
+  const limit = (core.money && LIMITS.find((n) => String(n) === params.get("max"))) ?? null;
+  const without = [...new Set((params.get("x") ?? "").split(","))].filter((c) => core.scores.some((r) => r.iso3 === c));
   const { picks, noPrice } = shortlist(core, weights, { limit, without });
   const names = (codes: string[]) => codes.map((c) => nameOf(core, c)).join(", ");
   const about = (path: string, iso3: string) => {
@@ -76,7 +77,7 @@ export default function Find({ core }: { core: Core }) {
         <SmallGlobe core={core} year={core.manifest.latest_year} weights={weights} codes={picks.map((p) => p.iso3)} label={`Globe showing ${names(picks.map((p) => p.iso3))}`} />
       </div>
 
-      <h2 className="mine"><Icon name="trophy" /> {picks.length === 3 ? "Your three" : picks.length ? `Only ${picks.length} left` : "No match"}</h2>
+      <h2 className="mine" ref={results} tabIndex={-1}><Icon name="trophy" /> {picks.length === 3 ? "Your three" : picks.length ? `Only ${picks.length} left` : "No match"}</h2>
       <p role="status" className="unseen">{picks.length ? `Your list: ${names(picks.map((p) => p.iso3))}` : "No country fits."}</p>
       {picks.length > 0 && <p className="source">Your choices: {choices(weights, limit)}</p>}
       {!picks.length && <p className="hint">No country fits. Raise the price limit, bring countries back, or set a weight above zero.</p>}
@@ -94,7 +95,7 @@ export default function Find({ core }: { core: Core }) {
             <div className="actions">
               <Link className="button" to={{ pathname: `/country/${p.iso3}`, search }}><Icon name="book-open" /> Country page</Link>
               <Link className="button" to={about("/travel", p.iso3)}><Icon name="map-pin" /> Cities and airports</Link>
-              <button type="button" aria-label={`${nameOf(core, p.iso3)} is not for me`} onClick={() => set({ x: [...without, p.iso3].join(",") })}><Icon name="x" /> Not for me</button>
+              <button type="button" aria-label={`${nameOf(core, p.iso3)} is not for me`} onClick={() => { set({ x: [...without, p.iso3].join(",") }); results.current!.focus(); }}><Icon name="x" /> Not for me</button>
             </div>
           </article>
         ))}

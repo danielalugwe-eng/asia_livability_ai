@@ -39,7 +39,7 @@ flowchart LR
 | Privacy of drafts | The public build copies unapproved text | T07 |
 | Logging | Two printed lines and no saved run record. Enough for a manual job, but not for a scheduled one | T09 |
 
-## Compared with The owner's other project
+## Compared with the owner's other project
 
 Read from another project of the owner (its README, working agreement, architecture, test checklist,
 defect and decision registers). Nothing there was changed.

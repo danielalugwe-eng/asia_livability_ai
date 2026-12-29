@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import json
 import pathlib
+from datetime import date
 
 import pytest
 
@@ -101,3 +102,33 @@ def test_every_country_has_a_currency_entry():
     assert list(listed) == list(countries)
     for iso3, item in listed.items():
         assert len(item["code"]) == 3 and item["name"], iso3
+
+
+def test_even_a_rate_with_a_note_may_not_be_absurd():
+    noted = {**CURRENCY, "note": "This rate moves a lot."}
+    with pytest.raises(SourceError, match="AAA"):
+        money.rate_for("AAA", noted, {"aad": 1000.0}, {"AAD": 1.0})
+
+
+def test_losing_many_countries_stops_the_run():
+    def rows(filled):
+        figure = {"value": 1, "year": 2025}
+        full = {"rate": 1.0, "prices": figure, "inflation": figure, "food": figure}
+        return {"countries": [full if n < filled else {**full, "prices": None} for n in range(20)]}
+
+    money.check_counts(rows(19), rows(20))
+    with pytest.raises(SourceError, match="prices"):
+        money.check_counts(rows(1), rows(20))
+
+
+@pytest.mark.parametrize(
+    "text", ["{}", "[]", '{"date": "2020-01-01", "usd": {}}', '{"date": "2020-01-01"}']
+)
+def test_an_old_or_strange_rate_file_stops_the_run(text):
+    with pytest.raises(SourceError, match="rates"):
+        money.parse_rates(text, date(2026, 12, 29))
+
+
+def test_a_recent_rate_file_is_read():
+    feed = money.parse_rates('{"date": "2026-12-28", "usd": {"jpy": 150}}', date(2026, 12, 29))
+    assert feed["usd"]["jpy"] == 150

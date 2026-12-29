@@ -25,4 +25,5 @@ test("the flying time is a range, and there is none for a very short way", () =>
   expect(high).toBeGreaterThan(7.5);
   expect(high - low).toBeLessThan(3);
   expect(flyingTime(60)).toBeNull();
+  expect(flyingTime(19_605)).toBeNull(); // no airliner flies that far
 });

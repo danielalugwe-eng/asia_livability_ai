@@ -83,20 +83,20 @@
     "next_check": "2027-01-25"
   },
   "analysis": {
-    "summary": "Syria scored 48.3 in 2025, rank 42 of 46. The score fell by about ten points between 2010 and 2015, during the war, and has hardly moved since 2020. Low income and few years of schooling hold it back.",
+    "summary": "Syria scored 48.3 in 2025, rank 42 of 46. The score fell by about eleven points between 2010 and 2015, during the war, and has hardly moved since 2020. Low income and few years of schooling hold it back.",
     "strengths": [
       "Environment is the strongest pillar, at 80.4, helped by low carbon dioxide emissions of 1.28 tonnes per person (2024).",
-      "Life expectancy was 72.6 years in 2024, up from 63.3 in 2015.",
-      "Electricity reached 89.3% of people in 2024. The figure does not say for how many hours a day."
+      "Life expectancy was 72.6 years in 2024, up from 63.3 in 2015."
     ],
     "weaknesses": [
       "Economy is the weakest pillar, at 13.5. Output per person was 4,579 international dollars in 2022, less than half of the 9,750 in 2010.",
-      "Children can expect 7.4 years of schooling, down from 11.6 in 2010.",
-      "Health spending was 33 US dollars per person in 2023, down from 92 in 2010."
+      "Children can expect 7.4 years of schooling, down from 11.6 in 2010. The data has shown the same figure since 2020.",
+      "Health spending was 33 US dollars per person in 2023, down from 92 in 2010.",
+      "Electricity reached 89.3% of people in 2024, down from 92.7% in 2010 and one of the lowest shares in the list. The figure does not say for how many hours a day."
     ],
     "what_changed": [
       "2024 to 2025: the score stayed almost the same, 48.4 to 48.3.",
-      "2020 to 2025: from 48.0 to 48.3. Economy rose from 12.6 to 13.5, and the other pillars barely moved.",
+      "2020 to 2025: from 48.0 to 48.3. Economy rose from 12.6 to 13.5, only because unemployment fell from 15.2% to 13.6%. Output and income per person went down.",
       "2010 to 2015: from 57.9 to 47.2. Economy fell from 39.1 to 16.2."
     ],
     "uncertain": [

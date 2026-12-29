@@ -56,6 +56,7 @@ const forecasts = z.array(
     past_error: z.number().nullable(),
   }),
 );
+z.config({ jitless: true }); // the content policy allows no code made at run time
 const jump = { iso3: z.string(), indicator: z.string(), year: z.int() };
 const quality = z.strictObject({
   omitted: z.array(z.strictObject({ iso3: z.string(), indicator: z.string(), name: z.string(), last_year: z.int() })),
@@ -142,7 +143,7 @@ export interface Core {
   indicators: IndicatorRow[];
   forecasts: ForecastRow[];
   quality: Quality;
-  /** Null when the file is missing. The scores do not need it. */
+  /** Null when the file is missing or broken. The scores do not need it. */
   money: Money | null;
 }
 
@@ -179,7 +180,7 @@ export const loadCore = async (): Promise<Core> => {
     required(FILES.indicators[0], FILES.indicators[1]),
     required(FILES.forecasts[0], FILES.forecasts[1]),
     required(FILES.quality[0], FILES.quality[1]),
-    load(FILES.money[0], FILES.money[1]),
+    load(FILES.money[0], FILES.money[1]).catch(() => null),
   ]);
   return { manifest: m, scores: s, indicators: i, forecasts: f, quality: q, money };
 };

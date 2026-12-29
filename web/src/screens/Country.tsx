@@ -6,6 +6,7 @@ import Icon from "../Icon";
 import { AXIS, GRID, LINE, TIP } from "../lib/chart";
 import { loadCountry, useLoaded, type Core, type Country } from "../lib/data";
 import { newestFigures } from "../lib/indicators";
+import { moneyOf } from "../lib/money";
 import { PILLARS, PILLAR_LABELS, rankRows, type Weights } from "../lib/score";
 import { reasons } from "../lib/shortlist";
 import { SCORE_SOURCE, factLabel, nameOf, scoreLabel, show, showDrafts, useChoices } from "../lib/view";
@@ -48,11 +49,13 @@ function Portrait({ country }: { country: Country }) {
 
 /** For countries without a written analysis: the same questions, answered from the figures alone. */
 function Calculated({ core, iso3, weights }: { core: Core; iso3: string; weights: Weights }) {
-  const { good, bad, gaps } = reasons(core, weights, iso3);
+  const { overall, good, bad, gaps } = reasons(core, weights, iso3);
+  const missing = gaps.filter((g) => g !== moneyOf(core, iso3)?.note); // the money panel shows the note
   return (
     <>
-      <p>Calculated from the figures on this page. No person wrote this part. Ranks compare the countries that have a score for the topic.</p>
-      {([["Strengths", good], ["Weaknesses", bad], ["Missing", gaps]] as const).map(([title, items]) => items.length > 0 && (
+      {overall === null && <p className="notice">Too few figures for a score. The topics below do not describe life in this country as a whole.</p>}
+      <p>Calculated from the figures on this page. No person wrote this part. Ranks compare the countries that have a score for the topic. The figures do not show war, visas, jobs or how the law would treat you.</p>
+      {([["Strengths", good], ["Weaknesses", bad], ["Missing", missing]] as const).map(([title, items]) => items.length > 0 && (
         <div key={title}>
           <h3>{title}</h3>
           <ul>{items.map((t) => <li key={t}>{t}</li>)}</ul>

@@ -30,7 +30,7 @@ function PlayBar({ years, year, onYear }: { years: number[]; year: number; onYea
   return (
     <div className="play" role="group" aria-label="Move through time">
       <button type="button" className="main" onClick={press}>
-        <Icon name={playing ? "pause" : "play"} /> {playing ? "Pause" : still() ? "Next year" : `Play ${years[0]}–${last}`}
+        <Icon name={playing ? "pause" : "play"} /> {playing ? "Pause" : still() ? (year >= last ? `Back to ${years[0]}` : "Next year") : `Play ${years[0]}–${last}`}
       </button>
       <input type="range" aria-label="Year" min={years[0]} max={last} value={year} onChange={(e) => { setPlaying(false); onYear(Number(e.target.value)); }} />
       <output>{year}</output>

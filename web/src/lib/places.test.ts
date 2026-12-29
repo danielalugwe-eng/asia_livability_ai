@@ -34,6 +34,9 @@ test("a typed code or a chosen line means one airport, and other text means none
   expect(meant(all, "dxb")?.code).toBe("DXB");
   expect(meant(all, all[5].text)).toBe(all[5]);
   expect(meant(all, "Dubai")).toBeUndefined();
+  expect(meant(all, "goa")).toBeUndefined(); // Goa in India, not the code of Genoa
+  expect(meant(all, "Ise")).toBeUndefined();
+  expect(meant(all, "GOA")?.code).toBe("GOA");
   expect(all.find((s) => s.code === "LHR")!.text).toContain("United Kingdom");
   expect(new Set(all.map((s) => s.text)).size).toBe(all.length);
 });

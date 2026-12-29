@@ -53,7 +53,7 @@ test("reasons give the figure, the rank and the year", () => {
   const [a, b] = shortlist(core, DEFAULT_WEIGHTS, {}).picks;
   expect(a.good[0]).toBe("Health: 90.0 out of 100, rank 2 of 6");
   expect(a.bad.join()).toContain("Education: 40.0 out of 100, rank 5 of 5");
-  expect(a.bad.join()).toContain("High prices: what costs $100 in the US costs $90 (2025)");
+  expect(a.bad.join()).toContain("Dearer than most of this list: what costs $100 in the US costs $90 (2025), against $30 in the middle country");
   expect(b.bad.join()).toContain("Prices rose 34.9% in one year (2025)");
 });
 
@@ -83,10 +83,24 @@ test("a country with no topic at all gets no invented reasons", () => {
   expect(g.gaps).toContain("No score for health");
 });
 
+test("a topic from the lower half is never sold as a strength", () => {
+  const poor = reasons(core, DEFAULT_WEIGHTS, "EEE");
+  expect(poor.good[0]).toMatch(/^No topic is in the better half\. Closest: /);
+  expect(reasons(core, DEFAULT_WEIGHTS, "CCC").good[0]).not.toMatch(/Best topic/);
+});
+
 test("a topic is never called both the best and the weakest", () => {
   for (const { iso3 } of core.scores) {
     const { good, bad } = reasons(core, DEFAULT_WEIGHTS, iso3);
-    const topics = (list: string[]) => list.map((t) => t.replace(/^(Best|Weakest) topic: /, ""));
+    const topics = (list: string[]) => list.map((t) => t.replace(/^(Best rank|Lowest rank|No topic is in the better half. Closest): /, ""));
     expect(topics(good).filter((t) => topics(bad).includes(t))).toEqual([]);
   }
+});
+
+test("an old price is never a reason for a country, and never passes a price limit", () => {
+  const aged = { ...core, money: { ...core.money!, countries: core.money!.countries.map((r) => (r.iso3 === "CCC" ? { ...r, prices: { value: 30, year: 2021 } } : r)) } } as Core;
+  const c = reasons(aged, DEFAULT_WEIGHTS, "CCC");
+  expect(c.good.join()).not.toContain("prices");
+  expect(c.gaps).toContain("No recent price level");
+  expect(shortlist(aged, DEFAULT_WEIGHTS, { limit: 50 }).noPrice).toEqual(["CCC", "DDD"]);
 });

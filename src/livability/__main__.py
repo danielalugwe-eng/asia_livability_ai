@@ -26,6 +26,10 @@ def validate(name: str, data) -> None:
     Draft202012Validator(schema, format_checker=FormatChecker()).validate(data)
 
 
+def last_good(path: Path) -> dict | None:
+    return json.loads(path.read_text(encoding="utf-8")) if path.exists() else None
+
+
 def write_json(path: Path, data) -> None:
     text = json.dumps(data, separators=(",", ":"), allow_nan=False)
     path.parent.mkdir(parents=True, exist_ok=True)
@@ -114,7 +118,7 @@ def refresh(out: Path, cache: Path, only: str | None) -> None:
         "forecasts/forecasts.json": ("forecasts", forecasts),
         "quality.json": ("quality", quality),
         "manifest.json": ("manifest", manifest),
-        "money.json": ("money", prices.collect(cache)),
+        "money.json": ("money", prices.collect(cache, last_good(out / "money.json"))),
     }
     for name, data in files.values():  # check everything before replacing anything
         validate(name, data)
@@ -129,7 +133,7 @@ def refresh(out: Path, cache: Path, only: str | None) -> None:
 
 def money(out: Path, cache: Path) -> None:
     """Exchange rates and the cost of living. Quick, so it can run far more often than refresh."""
-    data = prices.collect(cache)
+    data = prices.collect(cache, last_good(out / "money.json"))
     validate("money", data)
     write_json(out / "money.json", data)
     known = {
@@ -142,8 +146,7 @@ def money(out: Path, cache: Path) -> None:
 def places(out: Path, cache: Path) -> None:
     """Cities and airports. They change slowly, so a few times a year is enough."""
     path = out / "places.json"
-    old = json.loads(path.read_text(encoding="utf-8")) if path.exists() else None
-    data = spots.collect(cache, old)
+    data = spots.collect(cache, last_good(path))
     validate("places", data)
     write_json(path, data)
     cities, airports = (sum(map(len, data[kind].values())) for kind in ("cities", "airports"))

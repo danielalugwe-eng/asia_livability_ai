@@ -107,6 +107,13 @@ def test_a_zip_that_grows_too_large_is_refused(monkeypatch):
         sources.unpack(packed.getvalue())
 
 
+def test_one_country_losing_most_of_its_places_stops_the_run():
+    old = {"airports": {"JPN": [1] * 80, "IND": [1] * 900}, "cities": {"JPN": [1], "IND": [1]}}
+    places.check_countries({**old, "airports": {"JPN": [1] * 70, "IND": [1] * 900}}, old)
+    with pytest.raises(SourceError, match="JPN"):
+        places.check_countries({**old, "airports": {"IND": [1] * 900}}, old)
+
+
 def test_the_real_file_covers_every_country():
     data = json.loads((ROOT / "web/public/data/places.json").read_text(encoding="utf-8"))
     money = json.loads((ROOT / "config/currencies.json").read_text(encoding="utf-8"))

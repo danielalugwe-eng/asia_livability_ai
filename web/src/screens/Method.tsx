@@ -54,7 +54,7 @@ export default function Method({ core }: { core: Core }) {
       </Panel>
       <Panel icon="map-pin" title="Places and distances" className="wide">
         <ul>
-          <li>Cities have 100,000 people or more, or are the capital. Every country shows its ten largest towns when it has fewer. Settlements in occupied land, as the source marks them, are not listed.</li>
+          <li>Cities have 100,000 people or more, or are the capital. Countries with few of these also show smaller towns of 15,000 people or more, up to ten places in all. Settlements in occupied land, as the source marks them, are not listed.</li>
           <li>Airports are the ones the source marks as open with scheduled flights. An airport can lose its flights before the source notices.</li>
           <li>The distance is a straight line over the globe. The flying time is an estimate from that line at 750 to 900 km an hour, plus time to climb and land.</li>
           <li>We show no flight routes, because we found no free and current source for all of Asia. The best-known open list stopped in 2014.</li>
@@ -63,7 +63,7 @@ export default function Method({ core }: { core: Core }) {
       <Panel icon="search" title="Find my three">
         <ul>
           <li>It takes the three highest scores with your weights, after your price limit and the countries you turned down.</li>
-          <li>“For” names topics where a country is in the best third, and prices at least 20% below the middle country. “Against” names topics in the lower half, high prices, and prices that rose 10% or more in a year.</li>
+          <li>“For” names topics where a country is in the best third, and prices at least 20% below the middle country. “Against” names topics in the lower half, prices at least 25% above the middle country, and prices that rose 10% or more in a year.</li>
           <li>It does not know about wars, visas, jobs or laws.</li>
         </ul>
       </Panel>

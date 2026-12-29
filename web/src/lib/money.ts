@@ -11,6 +11,11 @@ export const amount = (value: number) =>
 
 export const oneDollar = (row: MoneyRow) => (row.rate === null ? "No reliable rate" : `${amount(row.rate)} ${row.code}`);
 
+const FRESH = 3; // years, as in the score
+
+/** A figure up to three years old. An older one is still shown, with its year. */
+export const recent = (core: Core, year: number) => year >= Number(core.money!.checked.slice(0, 4)) - FRESH;
+
 /** The price level as money, which is easier to picture than an index. */
 export const basket = (row: MoneyRow) => (row.prices ? `$${Math.round(row.prices.value)}` : null);
 

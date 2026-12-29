@@ -24,16 +24,21 @@ export function search(spots: Spot[], text: string): Spot[] {
 export const people = (n: number) => (n > 0 ? `about ${Number(n.toPrecision(2)).toLocaleString("en")} people` : "population not known");
 
 export interface Stop { code: string; text: string; at: [number, number] }
+const isShort = (text: string) => /^\p{L}{3}$/u.test(text);
 
 /** Every airport a reader can measure from, with its town and country in words. */
 export function stops(data: Places, nameOf: (iso3: string) => string): Stop[] {
   const abroad = new Intl.DisplayNames("en", { type: "region" });
   const stop = (code: string, name: string, town: string, at: [number, number], country: string): Stop =>
     ({ code, at, text: `${town && !plain(name).includes(plain(town)) ? `${town}, ` : ""}${name}, ${country} (${code})` });
-  return [
+  const all = [
     ...Object.entries(data.airports).flatMap(([iso3, rows]) => rows.map(([code, name, town, lat, lon]) => stop(code, name, town, [lat, lon], nameOf(iso3)))),
     ...data.elsewhere.map(([code, name, town, lat, lon, country]) => stop(code, name, town, [lat, lon], abroad.of(country) ?? country)),
   ].sort((a, b) => a.text.localeCompare(b.text));
+  const airports = [...Object.values(data.airports).flat(), ...data.elsewhere];
+  const names = [...Object.values(data.cities).flat().map(([name]) => name), ...airports.flatMap(([, name, town]) => [name.split(" ")[0], town])];
+  shortNames.set(all, new Set(names.map(plain).filter(isShort)));
+  return all;
 }
 
 /** The lines to offer while someone types. All of them at once would make the page slow. */
@@ -44,9 +49,13 @@ export function offer(all: Stop[], text: string, most = 40): Stop[] {
   return [...first, ...all.filter((s) => !first.includes(s) && plain(s.text).includes(wanted))].slice(0, most);
 }
 
+/** Names of three letters, such as Goa and Ise. In small letters they mean the place, not a code. */
+const shortNames = new WeakMap<Stop[], Set<string>>();
+
 /** The airport a typed text means: a line from the list, or a code of three letters. */
 export function meant(all: Stop[], text: string): Stop | undefined {
   const typed = text.trim();
   const code = /\(([A-Z0-9]{3})\)$/.exec(typed)?.[1] ?? (typed.length === 3 ? typed.toUpperCase() : null);
+  if (typed.length === 3 && typed !== code && shortNames.get(all)?.has(plain(typed))) return undefined;
   return all.find((s) => s.code === code);
 }

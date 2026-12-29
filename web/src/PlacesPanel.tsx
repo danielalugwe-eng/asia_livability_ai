@@ -4,7 +4,7 @@ import { Panel } from "./components";
 import CountryMap from "./CountryMap";
 import Icon from "./Icon";
 import type { Core, Places } from "./lib/data";
-import { flyingTime, hours, kilometres } from "./lib/distance";
+import { flyingTime, hours, kilometres, LONGEST } from "./lib/distance";
 import { meant, offer, people, placesOf, search, stops, type Stop } from "./lib/places";
 import { factLabel, nameOf, yearAfter } from "./lib/view";
 
@@ -106,7 +106,7 @@ export function Distance({ core, data, from, to, set }: { core: Core; data: Plac
         {km === null ? <p className="hint">{a && a === b ? "Choose two different airports." : "Choose two airports to see the distance."}</p> : (
           <>
             <p className="far"><b>{Math.round(km).toLocaleString("en")} km</b> in a straight line</p>
-            <p>{time ? <>Estimated flying time without a stop: <b>{hours(time[0])} to {hours(time[1])} hours</b></> : "Too close to estimate a flying time."}</p>
+            <p>{time ? <>Estimated flying time without a stop: <b>{hours(time[0])} to {hours(time[1])} hours</b></> : km > LONGEST ? "Too far for an airliner to fly without a stop." : "Too close to estimate a flying time."}</p>
             <p className="notice"><strong>This does not mean a direct flight exists.</strong> Check the airport or an airline. Real flights can take longer, for example around closed airspace.</p>
           </>
         )}

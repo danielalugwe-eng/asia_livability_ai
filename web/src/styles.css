@@ -125,7 +125,7 @@ input[type="radio"] { accent-color: var(--accent); width: 18px; height: 18px; }
 .knobs { position: absolute; right: 24px; top: 72px; display: grid; gap: 6px; z-index: 3; }
 .tag { position: absolute; left: var(--x); top: var(--y); transform: translate(14px, 14px); z-index: 5; pointer-events: none; padding: 6px 10px; border-radius: 8px; background: var(--raised); border: 1px solid var(--control); font-size: .875rem; white-space: nowrap; }
 .card { display: grid; gap: 10px; margin: 0 16px; padding: 14px; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); }
-.card-title { font-size: 1.15rem; display: flex; gap: 8px; align-items: center; }
+.card-title { font-size: 1.15rem; margin: 0; display: flex; gap: 8px; align-items: center; }
 .card-title i { width: 14px; height: 14px; border-radius: 4px; }
 .card .actions > * { flex: 1 1 auto; padding: 0 8px; font-size: .875rem; }
 .money-lines { margin: 0; display: grid; gap: 2px; font-size: .875rem; }
@@ -342,4 +342,8 @@ input:is([type="text"], [type="search"]) { min-height: 44px; width: 100%; paddin
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+@media (max-width: 359px) {
+  .ranking :is(td, th):nth-child(4) { display: none; } /* the note under the table explains "Estimated" */
+  .story, .card { min-width: 0; }
 }

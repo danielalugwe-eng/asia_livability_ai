@@ -1,6 +1,6 @@
 // "Find my three": the best matches for a reader's own weights, with reasons on both sides.
 import type { Core } from "./data";
-import { basket, moneyOf } from "./money";
+import { basket, moneyOf, recent } from "./money";
 import { PILLARS, PILLAR_LABELS, rankRows, type Weights } from "./score";
 import { nameOf } from "./view";
 
@@ -12,7 +12,11 @@ export const WARNING = "This is a starting list, not advice. The score does not 
 const FAST_RISE = 10; // percent a year
 
 const newest = (core: Core, weights: Weights) => rankRows(core.scores.filter((r) => r.year === core.manifest.latest_year), weights);
-const priceOf = (core: Core, iso3: string) => moneyOf(core, iso3)?.prices?.value ?? null;
+const pricesOf = (core: Core, iso3: string) => {
+  const prices = moneyOf(core, iso3)?.prices;
+  return prices && recent(core, prices.year) ? prices : null;
+};
+const priceOf = (core: Core, iso3: string) => pricesOf(core, iso3)?.value ?? null;
 
 /** What the figures say for and against one country, and what is missing. */
 export function reasons(core: Core, weights: Weights, iso3: string): Reasons {
@@ -32,15 +36,16 @@ export function reasons(core: Core, weights: Weights, iso3: string): Reasons {
   const weak = topics.filter((t) => t.share > 1 / 2).reverse().slice(0, 2);
   const best = topics.find((t) => !weak.includes(t));
   const worst = topics.findLast((t) => !strong.includes(t) && (strong.length > 0 || t !== best));
-  const good = strong.length ? strong.map((t) => t.text) : best ? [`Best topic: ${best.text}`] : [];
-  const bad = weak.length ? weak.map((t) => t.text) : worst ? [`Weakest topic: ${worst.text}`] : [];
+  const good = strong.length ? strong.map((t) => t.text) : best ? [`${best.share > 1 / 2 ? "No topic is in the better half. Closest" : "Best rank"}: ${best.text}`] : [];
+  const bad = weak.length ? weak.map((t) => t.text) : worst ? [`Lowest rank: ${worst.text}`] : [];
   const gaps = PILLARS.filter((p) => row.pillars[p] === null).map((p) => `No score for ${PILLAR_LABELS[p].toLowerCase()}`);
 
   const money = moneyOf(core, iso3);
-  if (money?.prices) {
-    const text = `what costs $100 in the US costs ${basket(money)} (${money.prices.year})`;
-    if (money.prices.value >= usual * 1.25) bad.push(`High prices: ${text}`);
-    else if (money.prices.value <= usual * 0.8) good.push(`Low prices: ${text}`);
+  const prices = pricesOf(core, iso3);
+  if (prices) {
+    const text = `what costs $100 in the US costs ${basket(money!)} (${prices.year}), against $${Math.round(usual)} in the middle country`;
+    if (prices.value >= usual * 1.25) bad.push(`Dearer than most of this list: ${text}`);
+    else if (prices.value <= usual * 0.8) good.push(`Cheaper than most of this list: ${text}`);
   } else gaps.push("No recent price level");
   if (money?.inflation && money.inflation.value >= FAST_RISE) bad.push(`Prices rose ${money.inflation.value}% in one year (${money.inflation.year})`);
   if (money?.note) gaps.push(money.note);

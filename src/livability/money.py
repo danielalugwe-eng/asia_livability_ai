@@ -7,7 +7,7 @@ from collections import defaultdict
 from datetime import date
 from pathlib import Path
 
-from livability.sources import WORLD_BANK, SourceError, fetch, parse_world_bank
+from livability.sources import WORLD_BANK, SourceError, check_rows, fetch, parse_world_bank
 
 CURRENCIES = Path(__file__).resolve().parents[2] / "config" / "currencies.json"
 RATES = "https://cdn.jsdelivr.net/npm/@fawazahmed0/currency-api@latest/v1/currencies/usd.json"
@@ -21,7 +21,9 @@ PRICES, INFLATION, YEARLY_RATE = "PA.NUS.PRVT.PLI", "FP.CPI.TOTL.ZG", "PA.NUS.AT
 # Wide limits. A value outside them is an error in the source.
 POSSIBLE = {PRICES: (1, 500), INFLATION: (-50, 10_000)}
 FOOD_LIMITS = (0.5, 20)  # US dollars a day
-MAX_DRIFT = 1.5  # today's rate against the World Bank's average for the last year
+# Today's rate against the World Bank's average for the last year. A rate with a note may move more.
+MAX_DRIFT, MAX_NOTED_DRIFT = 1.5, 10
+MAX_RATE_AGE = 14  # days
 
 
 def newest(rows: list[tuple], code: str, this_year: int) -> dict[str, dict]:
@@ -48,7 +50,8 @@ def rate_for(iso3: str, currency: dict, rates: dict, averages: dict) -> float | 
     if old and rate > old["above"]:
         rate /= old["divide"]
     usual = averages.get(code)
-    if not currency["note"] and usual and not 1 / MAX_DRIFT < rate / usual < MAX_DRIFT:
+    drift = MAX_NOTED_DRIFT if currency["note"] else MAX_DRIFT
+    if usual and not 1 / drift < rate / usual < drift:
         raise SourceError(f"{iso3}: 1 dollar is {rate} {code}, but the yearly average is {usual}")
     return float(f"{rate:.6g}")
 
@@ -77,7 +80,27 @@ def food_in_dollars(food: list[tuple], codes: dict, averages: dict) -> dict[str,
     return found
 
 
-def collect(cache: Path) -> dict:
+def parse_rates(text: str, today: date) -> dict:
+    feed = json.loads(text)
+    if not isinstance(feed, dict) or not isinstance(feed.get("usd"), dict) or "date" not in feed:
+        raise SourceError("rates: unexpected reply shape")
+    age = (today - date.fromisoformat(feed["date"])).days
+    if age > MAX_RATE_AGE:
+        raise SourceError(f"rates: {age} days old")
+    return feed
+
+
+def check_counts(data: dict, old: dict) -> None:
+    """Stop when far fewer countries have a figure than in the last good file."""
+
+    def count(rows: list[dict], key: str) -> int:
+        return sum(row[key] is not None for row in rows)
+
+    for key in ("rate", "prices", "inflation", "food"):
+        check_rows(key, count(data["countries"], key), {key: count(old["countries"], key)})
+
+
+def collect(cache: Path, old: dict | None) -> dict:
     currencies = json.loads(CURRENCIES.read_text(encoding="utf-8"))
     joined, this_year = ";".join(currencies), date.today().year
     codes = {iso3: item["code"] for iso3, item in currencies.items()}
@@ -104,9 +127,9 @@ def collect(cache: Path) -> dict:
     food = fetch(
         FOOD.format(codes=joined), cache / "food.json", lambda text: parse_food(json.loads(text))
     )
-    feed = fetch(RATES, cache / "rates.json", lambda text: json.loads(text))
+    feed = fetch(RATES, cache / "rates.json", lambda text: parse_rates(text, date.today()))
     meals = food_in_dollars(food, codes, yearly)
-    return {
+    data = {
         "checked": date.today().isoformat(),
         "rates_date": feed["date"],
         "countries": [
@@ -124,3 +147,6 @@ def collect(cache: Path) -> dict:
             for iso3, item in currencies.items()
         ],
     }
+    if old:
+        check_counts(data, old)
+    return data

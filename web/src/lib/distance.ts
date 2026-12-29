@@ -2,6 +2,7 @@
 const RADIUS = 6371; // kilometres
 const FAST = 900, SLOW = 750; // kilometres an hour over the whole way
 const SHORTEST = 150;
+export const LONGEST = 16_000; // the longest flights today are a little over 15,300 km
 
 type Spot = readonly [number, number]; // latitude, longitude
 
@@ -15,7 +16,7 @@ export function kilometres([lat1, lon1]: Spot, [lat2, lon2]: Spot): number {
 
 /** From and to, in hours, rounded outwards to half hours. Take-off and landing add a little. */
 export function flyingTime(km: number): [number, number] | null {
-  if (km < SHORTEST) return null;
+  if (km < SHORTEST || km > LONGEST) return null;
   return [Math.max(0.5, Math.floor((km / FAST + 0.3) * 2) / 2), Math.ceil((km / SLOW + 0.8) * 2) / 2];
 }
 

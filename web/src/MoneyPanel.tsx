@@ -2,7 +2,7 @@
 import { useState } from "react";
 import { Panel } from "./components";
 import type { Core } from "./lib/data";
-import { amount, basket, moneyOf, oneDollar, rateLabel, type MoneyRow } from "./lib/money";
+import { amount, basket, moneyOf, oneDollar, rateLabel, recent, type MoneyRow } from "./lib/money";
 import { nameOf } from "./lib/view";
 
 /** Two lines for the card on the map. */
@@ -39,7 +39,7 @@ export function MoneyPanel({ core, iso3 }: { core: Core; iso3: string }) {
   const row = moneyOf(core, iso3);
   if (!row) return <Panel icon="coins" title="Money and cost of living" className="wide"><p>Not available for this country.</p></Panel>;
   const { rates_date: day } = core.money!;
-  const from = (year: number) => <dd className="source">Source: World Bank · {year} · <strong>Current</strong></dd>;
+  const from = (year: number) => <dd className="source">Source: World Bank · {year} · <strong>{recent(core, year) ? "Current" : "Old figure"}</strong></dd>;
   return (
     <Panel icon="coins" title="Money and cost of living" className="wide">
       <dl className="tiles">
