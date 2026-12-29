@@ -15,6 +15,9 @@ Local commits only, on `living-profiles`. Nothing has been pushed since `b1da668
   (`python -m livability money` updates them in about a minute).
 - **Compare:** a setting for 2, 3 or 4 countries, and Add to compare on the globe.
 - **Research strategist:** ranked features in `finalization/FEATURE_RESEARCH.md`, waiting for Daniel's choice.
+- **Names on the map:** bold, animated, on the globe and the flat map. They never overlap; zooming in shows more.
+- **Product strategist:** who the site helps, and what is possible for places and flights, in
+  `finalization/PRODUCT_USEFULNESS.md`. Waiting for Daniel's choices.
 - **Independent review of the first 3D map and the number fixes:** 8 findings, all handled
   (`finalization/QA_REVIEW.md`). The new design has not had its own independent review yet.
 - **Next:** Daniel looks at the new design; independent review of it (T21); new numbers in the 5 pilot

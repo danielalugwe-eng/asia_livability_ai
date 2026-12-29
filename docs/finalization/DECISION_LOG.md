@@ -15,6 +15,8 @@ Only Daniel decides. Decisions made before 2026-12-29 stay in `docs/DECISIONS.md
 | L09 | 2026-12-29 | Choosing a country shows its picture, a few landmarks and a brief history, for all 47. The texts stay drafts until Daniel approves them | "anytime a user clicks on a country, it should show the country's picture, a few landmarks, and a brief history" |
 | L10 | 2026-12-29 | Compare has a setting for 2 or 3 countries (4 stays possible) | "They can also compare countries, 2 countries, 3 countries with a setting" |
 | L11 | 2026-12-29 | Show cost of living, currencies and exchange rates, and use a research strategist for features and upgrades. Lead's reading: household price level `PA.NUS.PRVT.PLI` replaces the whole-economy `PA.NUS.GDP.PLI` on the pages, because it covers only what households buy. The score does not use either | "Make sure there's cost of living, exchange rates and their currencies ... create a research strategist" |
+| L12 | 2026-12-29 | Country names in bold, animated letters over the globe and the flat map. The map uses everyday names (South Korea, Iran, Laos); lists keep the World Bank names | "I also want on the map the names of the countries to be boldly written, and that text should be animated as well, maybe overlaying" |
+| L13 | 2026-12-29 | A product strategist answers "what can this help someone do?". Lead's reading of "storage locations": a stored, searchable list of places in each country | "find the role of what I just asked you ... full storage locations of the country ... connecting routes, through flights" |
 
 L06 ended the older "no commit yet" rule for local commits. Pushing still needs its own approval.
 

@@ -1,13 +1,15 @@
-import { useCallback, useRef, useState, type PointerEvent } from "react";
+import { useCallback, useLayoutEffect, useRef, useState, type PointerEvent } from "react";
 import { Link, useLocation } from "react-router";
 import { Bar, CountrySelect, PillarIcon } from "../components";
 import Icon, { type IconName } from "../Icon";
 import { colourOf } from "../lib/colour";
 import { loadCountry, useLoaded, type Core } from "../lib/data";
 import { PILLARS, PILLAR_LABELS, type Pillar, type Pillars } from "../lib/score";
-import { elsewhere, outlines } from "../lib/shapes";
+import { letters, mapName } from "../lib/names";
+import { areas, elsewhere, outlines, spots } from "../lib/shapes";
 import { show } from "../lib/view";
 import { MoneyLines } from "../MoneyPanel";
+import { arrange, Names, type MapName } from "../Names";
 import { Story } from "../Story";
 import { canDraw3D, Stage } from "../Stage";
 import type { Move } from "./Globe";
@@ -17,14 +19,31 @@ export interface MapRow { iso3: string; name: string; overall: number | null; ra
 const WIDE = "(min-width: 900px)";
 const CARD = 390; // the text and card on the left of a wide screen
 
-function Flat({ rows, colour, active, onPick, onHover }: {
-  rows: MapRow[]; colour: (row: MapRow) => number | null; active: string | null;
+function Flat({ rows, names, colour, active, onPick, onHover }: {
+  rows: MapRow[]; names: MapName[]; colour: (row: MapRow) => number | null; active: string | null;
   onPick: (iso3: string) => void; onHover: (iso3: string | null) => void;
 }) {
   const byCode = new Map(rows.map((r) => [r.iso3, r]));
+  const map = useRef<SVGSVGElement>(null);
+  const layer = useRef<HTMLDivElement>(null);
+  useLayoutEffect(() => {
+    const write = () => {
+      const [view, frame] = [map.current!.getScreenCTM(), layer.current!.getBoundingClientRect()];
+      if (!view) return;
+      arrange(layer.current!, names, (iso3) => {
+        const { x, y } = new DOMPoint(...spots.get(iso3)!).matrixTransform(view);
+        return [x - frame.left, y - frame.top];
+      });
+    };
+    write();
+    const watch = new ResizeObserver(write);
+    watch.observe(map.current!);
+    return () => watch.disconnect();
+  });
   return (
     // Mouse shortcut only: keyboard and screen-reader users have the country list and the ranking.
-    <svg className="flat" viewBox={matchMedia(WIDE).matches ? "-420 -50 1240 640" : "0 0 800 520"} role="img" aria-label="Map of Asia shaded by score. The ranked list gives the same numbers.">
+    <div className="flat-box">
+    <svg ref={map} className="flat" viewBox={matchMedia(WIDE).matches ? "-420 -50 1240 640" : "0 0 800 520"} role="img" aria-label="Map of Asia shaded by score. The ranked list gives the same numbers.">
       <pattern id="nodata" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
         <rect width="6" height="6" fill="#33464e" />
         <line x1="0" y1="0" x2="0" y2="6" stroke="#8C999B" strokeWidth="2" />
@@ -46,6 +65,8 @@ function Flat({ rows, colour, active, onPick, onHover }: {
         );
       })}
     </svg>
+    <Names list={names} ref={layer} />
+    </div>
   );
 }
 
@@ -77,8 +98,12 @@ export default function AsiaMap({ core, rows, by, year, flat, onFlat, picked, on
     box.current!.style.setProperty("--x", `${event.clientX - left}px`);
     box.current!.style.setProperty("--y", `${event.clientY - top}px`);
   };
-  const names = [...rows.filter((r) => r.rank !== null && r.rank <= 3), ...(chosen && !(chosen.rank !== null && chosen.rank <= 3) ? [chosen] : [])]
-    .map((r) => ({ iso3: r.iso3, text: r.rank === null ? r.name : `${r.rank} ${r.name}` }));
+  // The chosen country is written first, then the one under the pointer, then the rest by size.
+  const first = (r: MapRow) => (r === chosen ? 0 : r === near ? 1 : 2);
+  const names: MapName[] = [...rows].sort((a, b) => first(a) - first(b) || areas.get(b.iso3)! - areas.get(a.iso3)!).map((r) => ({
+    iso3: r.iso3, text: mapName(r.iso3, r.name), size: letters(areas.get(r.iso3)!), lit: r === chosen || r === near,
+    rank: r.rank !== null && r.rank <= 3 ? r.rank : undefined,
+  }));
 
   return (
     <div className="map" ref={box} onPointerMove={follow} onPointerLeave={() => onHover(null)}>
@@ -96,7 +121,7 @@ export default function AsiaMap({ core, rows, by, year, flat, onFlat, picked, on
           onLost={onLost}
           shift={matchMedia(WIDE).matches ? CARD / 2 : 0}
         />
-      ) : <Flat rows={rows} colour={colour} active={hovered ?? picked} onPick={onPick} onHover={onHover} />}
+      ) : <Flat rows={rows} names={names} colour={colour} active={hovered ?? picked} onPick={onPick} onHover={onHover} />}
 
       <p className="big-year" aria-hidden="true">{year}</p>
       <div className="views" role="group" aria-label="Map view">

@@ -1,9 +1,9 @@
 // Turns country outlines into blocks on a sphere of radius 1.
 import { ShapeUtils, Vector2 } from "three";
 import shapes from "../assets/globe.json";
+import { largestOf, middleOf, size, type Point, type Polygon } from "./area";
 
-export type Point = [number, number]; // longitude, latitude
-export type Polygon = Point[][]; // the outline, then any holes
+export type { Point, Polygon };
 
 const PIECE = 2.5; // degrees; longer edges would cut through the curve of the globe
 const DEEP = 0.92; // walls start inside the globe, so stretching a block never shows its base
@@ -22,26 +22,10 @@ export function onSphere(lon: number, lat: number, radius = 1): [number, number,
   return [radius * Math.cos(b) * Math.sin(a), radius * Math.sin(b), radius * Math.cos(b) * Math.cos(a)];
 }
 
-const size = (ring: Point[]) =>
-  Math.abs(ring.reduce((sum, [x, y], i) => { const [u, v] = ring[(i + 1) % ring.length]; return sum + x * v - u * y; }, 0)) / 2;
-
-/** The middle of the area. The average of the outline would lean towards a ragged coast. */
-function middleOf(ring: Point[]): Point {
-  let [x, y, total] = [0, 0, 0];
-  ring.forEach(([a, b], i) => {
-    const [c, d] = ring[(i + 1) % ring.length];
-    const part = a * d - c * b;
-    x += (a + c) * part;
-    y += (b + d) * part;
-    total += 3 * part;
-  });
-  return [x / total, y / total];
-}
-
 export interface CountryShape { iso3: string; polygons: Polygon[]; centre: Point; tiny: boolean }
 export const countries = new Map(
   Object.entries(shapes.asia as unknown as Record<string, Polygon[]>).map(([iso3, all]): [string, CountryShape] => {
-    const largest = [...all].sort((a, b) => size(b[0]) - size(a[0]))[0][0];
+    const largest = largestOf(all);
     const polygons = size(largest) > 2 ? all.filter((p) => size(p[0]) >= ISLET) : all;
     const centre = middleOf(largest);
     return [iso3, { iso3, polygons, centre, tiny: size(largest) < TINY }];

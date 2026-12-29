@@ -34,4 +34,7 @@ Evidence goes in `docs/finalization/evidence/<task ID>/`.
 | T23 | P1 | Setting for 2, 3 or 4 countries, and Add to compare on the globe | Lead | `Compare.tsx`, `Explore.tsx`, `Map.tsx` | L10 | Exact number of boxes; no country twice; kept in the address | Browser tests | IN QA |
 | T24 | P1 | Currency, exchange rate, prices, inflation, food cost and a converter | Lead, from the strategist's report | `money.py`, `config/currencies.json`, `money.json`, `MoneyPanel.tsx` | L11 | Year and source on every figure; doubtful rates stopped, noted or hidden | Unit and browser tests | IN QA |
 | T25 | P2 | Choose further features from the research | Daniel | `FEATURE_RESEARCH.md` | None | Yes or no for each | n/a | WAITING FOR DANIEL |
+| T26 | P1 | Bold, animated country names on both maps | Lead | `web/src/Names.tsx`, `web/src/lib/names.ts` | L12 | Names never touch each other or the buttons; the chosen name always shows; still with reduced motion | Unit and browser tests | IN QA |
+| T27 | P1 | Places finder and distance between airports | Lead | `PRODUCT_USEFULNESS.md` | L13 | Sources approved; every place dated; no route claimed | To write | WAITING FOR DANIEL (two new sources) |
+| T28 | P1 | "Find my three" and a shortlist to print | Lead | `PRODUCT_USEFULNESS.md` | L13 | Reasons for, reasons against and gaps for each country | To write | WAITING FOR DANIEL (main user) |
 | T18 | P1 | Final report and readiness class | Lead | `FINAL_REPORT.md` | T16, T17 | Each release gate marked with evidence | n/a | LATER |

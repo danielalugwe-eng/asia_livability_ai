@@ -1,8 +1,7 @@
 // The world as a globe. Asia rises from it: height shows one score, colour can show another.
 import { Line } from "@react-three/drei/core/Line";
-import { Html } from "@react-three/drei/web/Html";
 import { Canvas, useFrame, useThree, type ThreeEvent } from "@react-three/fiber";
-import { useEffect, useLayoutEffect, useMemo, useRef } from "react";
+import { useEffect, useLayoutEffect, useMemo, useRef, type RefObject } from "react";
 import {
   AdditiveBlending, BackSide, BufferGeometry, CanvasTexture, Color, Float32BufferAttribute, MeshStandardMaterial,
   Object3D, SRGBColorSpace, Vector3, type Group, type PerspectiveCamera,
@@ -11,6 +10,7 @@ import { around, clamp, eye, home, LENS, toward, type View } from "../lib/camera
 import { colourOf } from "../lib/colour";
 import { countries, lift, onSphere, outline, rest, solid, type CountryShape, type Point } from "../lib/globe";
 import { still } from "../lib/motion";
+import { arrange, Names, type MapName } from "../Names";
 
 export interface Mark { height: number | null; colour: number | null }
 export type Move = "in" | "out" | "left" | "right" | "reset";
@@ -19,7 +19,7 @@ export interface GlobeProps {
   /** Fly to these countries and dim the others. */
   focus?: string[];
   hovered?: string | null;
-  names?: { iso3: string; text: string }[];
+  names?: MapName[];
   onPick?: (iso3: string) => void;
   onHover?: (iso3: string | null) => void;
   onReady?: (move: (m: Move) => void) => void;
@@ -248,15 +248,22 @@ function Rig({ focus, shift, onReady }: { focus: string; shift: number; onReady?
   );
 }
 
-function Name({ spot, text, side }: { spot: Point; text: string; side: "west" | "east" }) {
-  const box = useRef<HTMLSpanElement>(null);
-  const place = useMemo(() => onSphere(...spot, 1.055), [spot]);
-  useFrame(({ camera }) => { // hidden once the place turns out of sight
-    const [x, y, z] = place;
-    const facing = x * (camera.position.x - x) + y * (camera.position.y - y) + z * (camera.position.z - z) > 0.25;
-    if (box.current) box.current.style.opacity = facing ? "1" : "0";
+/** Keeps the names over their countries while the globe turns. */
+function Follow({ layer, names, marks }: { layer: RefObject<HTMLDivElement | null>; names: MapName[]; marks: GlobeProps["marks"] }) {
+  const { invalidate } = useThree();
+  const spot = useMemo(() => new Vector3(), []);
+  useEffect(() => invalidate(), [names, marks, invalidate]);
+  useFrame(({ camera, size }) => {
+    camera.updateMatrixWorld();
+    arrange(layer.current!, names, (iso3) => {
+      const { centre, tiny } = countries.get(iso3)!;
+      spot.set(...onSphere(...centre, lift(marks.get(iso3)?.height ?? null)));
+      if (spot.dot(camera.position) - spot.lengthSq() < 0.25) return null; // turned out of sight
+      spot.project(camera);
+      return [((spot.x + 1) / 2) * size.width, ((1 - spot.y) / 2) * size.height - (tiny ? 16 : 0)];
+    });
   });
-  return <Html position={place} zIndexRange={[2, 0]} style={{ pointerEvents: "none" }}><span ref={box} className={`name ${side}`}>{text}</span></Html>;
+  return null;
 }
 
 const HALO = {
@@ -264,10 +271,12 @@ const HALO = {
   fragmentShader: "uniform vec3 c;varying vec3 n;varying vec3 v;void main(){float d=max(dot(normalize(n),normalize(v)),0.);float a=pow(smoothstep(0.,.48,d),3.0)*.5;gl_FragColor=vec4(c*a,a);\n#include <colorspace_fragment>\n}",
 };
 const EMPTY: Mark = { height: null, colour: null };
+const NONE: MapName[] = [];
 
-export default function Globe({ marks, focus = [], hovered = null, names = [], onPick, onHover, onReady, onLost, shift = 0 }: GlobeProps) {
+export default function Globe({ marks, focus = [], hovered = null, names = NONE, onPick, onHover, onReady, onLost, shift = 0 }: GlobeProps) {
   const texture = useMemo(() => paint(matchMedia("(max-width: 899px)").matches ? 2048 : 4096), []);
   useEffect(() => () => texture.dispose(), [texture]);
+  const layer = useRef<HTMLDivElement>(null);
   const glow = useMemo(() => ({ c: { value: new Color("#5FC3CE") } }), []);
   const sea = onPick && {
     onClick: (e: ThreeEvent<MouseEvent>) => e.stopPropagation(), // blocks the far side of the globe
@@ -308,16 +317,10 @@ export default function Globe({ marks, focus = [], hovered = null, names = [], o
             );
           })}
         </group>
-        {names.map(({ iso3, text }) => {
-          const spot = countries.get(iso3)!.centre;
-          const crowded = names.some((n) => { // a close neighbour to the east: write towards the west
-            const [lon, lat] = countries.get(n.iso3)!.centre;
-            return lon > spot[0] && lon - spot[0] < 20 && Math.abs(lat - spot[1]) < 12;
-          });
-          return <Name key={iso3} spot={spot} text={text} side={crowded ? "west" : "east"} />;
-        })}
         <Rig focus={focus.join(",")} shift={shift} onReady={onReady} />
+        {names.length > 0 && <Follow layer={layer} names={names} marks={marks} />}
       </Canvas>
+      <Names list={names} ref={layer} />
     </div>
   );
 }

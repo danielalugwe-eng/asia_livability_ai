@@ -344,3 +344,40 @@ test("the country page shows currency, rate and prices, and converts money", asy
   await page.goto("/#/compare?c=JPN,THA");
   await expect(panel).toContainText(/Prices in Japan are about \d\.\d times those in Thailand/);
 });
+
+for (const map of ["", "map=flat"]) {
+  test(`names lie over the ${map ? "flat map" : "globe"}, never touch, and the chosen one is always there`, async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    for (const width of [390, 1280]) {
+      await page.setViewportSize({ width, height: 800 });
+      await page.goto(`/?w=${width}#/?${map}`);
+      if (!map) await ready(page);
+      const shown = page.locator(".names [data-on]");
+      await expect.poll(() => shown.count()).toBeGreaterThan(width > 900 ? 15 : 5);
+      const clashes = () => shown.evaluateAll((all) => {
+        const boxes = all.map((e) => ({ id: (e as HTMLElement).dataset.iso, r: e.getBoundingClientRect() }));
+        return boxes.flatMap((a, i) => boxes.slice(i + 1).filter((b) =>
+          a.r.left < b.r.right && a.r.right > b.r.left && a.r.top < b.r.bottom && a.r.bottom > b.r.top).map((b) => `${a.id} ${b.id}`));
+      });
+      expect(await clashes()).toEqual([]);
+      for (const iso3 of ["BHR", "PRK", "IDN"]) { // the smallest, the one without a score, the widest
+        await page.getByLabel("Find a country").selectOption(iso3);
+        await expect(page.locator(`.names .lit[data-iso="${iso3}"][data-on]`)).toHaveCount(1);
+        if (!map) await settled(page);
+        await expect(page.locator(`.names .lit[data-iso="${iso3}"][data-on]`)).toHaveCount(1);
+        expect(await clashes()).toEqual([]);
+      }
+      await expect(page.locator(".map")).not.toContainText("//");
+    }
+  });
+}
+
+test("the names move in letter by letter, and stand still when less motion is asked for", async ({ page }) => {
+  const motion = () => page.locator('.names [data-iso="CHN"][data-on] b').first().evaluate((e) => getComputedStyle(e).animationName);
+  await page.goto("/#/?map=flat");
+  expect(await motion()).toBe("rise");
+  await page.getByLabel("Find a country").selectOption("CHN");
+  await expect.poll(motion).toBe("wave");
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  expect(await motion()).toBe("none");
+});

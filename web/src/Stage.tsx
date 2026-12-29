@@ -2,6 +2,9 @@
 import { Component, lazy, Suspense, useEffect, useState, type ReactNode } from "react";
 import type { Core } from "./lib/data";
 import { rankRows, type Weights } from "./lib/score";
+import { letters, mapName } from "./lib/names";
+import { areas } from "./lib/shapes";
+import { nameOf } from "./lib/view";
 import type { GlobeProps } from "./screens/Globe";
 
 const Globe = lazy(() => import("./screens/Globe"));
@@ -50,9 +53,10 @@ export function SmallGlobe({ core, year, weights, codes, label, ready = true }: 
   }, [ready, started]);
   if (!works) return null;
   const marks = new Map(rankRows(core.scores.filter((r) => r.year === year), weights).map((r) => [r.iso3, { height: r.overall, colour: r.overall }]));
+  const names = [...new Set(codes)].map((iso3) => ({ iso3, text: mapName(iso3, nameOf(core, iso3)), size: letters(areas.get(iso3)!), lit: true }));
   return (
     <div className="small-globe">
-      {started ? <Stage marks={marks} focus={codes} onLost={() => setWorks(false)} label={label} /> : WAITING}
+      {started ? <Stage marks={marks} focus={codes} names={names} onLost={() => setWorks(false)} label={label} /> : WAITING}
     </div>
   );
 }
