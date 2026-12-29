@@ -8,7 +8,7 @@ data/cache/
 models/*.pkl
 models/*.json
 models/*.txt
-app/assets/*.png
+archive/streamlit/app/assets/
 
 # ── Python ────────────────────────────────────────────────────────────────────
 __pycache__/
