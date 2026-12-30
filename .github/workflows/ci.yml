@@ -1,9 +1,9 @@
-# Every pull request to main: lint, Python tests, web tests, both builds, browser tests.
+# Every pull request to main and every release branch: lint, Python tests, web tests, both builds, browser tests.
 name: CI
 
 on:
   push:
-    branches: [main]
+    branches: [main, "version-*"]
   pull_request:
     branches: [main]
   workflow_dispatch:
