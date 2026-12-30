@@ -1,9 +1,9 @@
 {
-  "seconds": 58.567,
+  "seconds": 75.233,
   "framesPerSecond": 30,
   "beat": {
-    "tempo": null,
-    "firstBeat": 0,
+    "tempo": 110.1,
+    "firstBeat": 8.967,
     "maxShift": 0.25
   },
   "lines": [
@@ -17,21 +17,23 @@
       },
       "shot": {
         "start": 0,
-        "end": 4
-      }
+        "end": 4.067
+      },
+      "cutOnBeat": true
     },
     {
       "number": 2,
       "words": "Here are forty-seven countries and territories. So where do you start?",
       "moment": "opening question",
       "voice": {
-        "start": 4.35,
-        "end": 8.304
+        "start": 4.417,
+        "end": 8.371
       },
       "shot": {
-        "start": 4,
+        "start": 4.067,
         "end": 8.967
-      }
+      },
+      "cutOnBeat": true
     },
     {
       "number": 3,
@@ -43,138 +45,191 @@
       },
       "shot": {
         "start": 8.967,
-        "end": 13.1
-      }
+        "end": 13.333
+      },
+      "cutOnBeat": true
     },
     {
       "number": 4,
       "words": "Each one is checked against your limits, and you see why.",
       "moment": "same feature, result",
       "voice": {
-        "start": 13.45,
-        "end": 16.394
+        "start": 13.683,
+        "end": 16.627
       },
       "shot": {
-        "start": 13.1,
-        "end": 17.2
-      }
+        "start": 13.333,
+        "end": 17.433
+      },
+      "cutOnBeat": true
     },
     {
       "number": 5,
       "words": "Too many choices? Get three countries, with reasons for, and against.",
       "moment": "feature change",
       "voice": {
-        "start": 17.55,
-        "end": 21.454
+        "start": 17.783,
+        "end": 21.687
       },
       "shot": {
-        "start": 17.2,
-        "end": 22.1
-      }
+        "start": 17.433,
+        "end": 22.333
+      },
+      "cutOnBeat": false
     },
     {
       "number": 6,
       "words": "Worried about local manners? Read the culture tips before you pack.",
       "moment": "feature change",
       "voice": {
-        "start": 22.45,
-        "end": 26.287
+        "start": 22.683,
+        "end": 26.521
       },
       "shot": {
-        "start": 22.1,
-        "end": 26.8
-      }
+        "start": 22.333,
+        "end": 26.967
+      },
+      "cutOnBeat": false
     },
     {
       "number": 7,
       "words": "Curious about one city, or one island?",
       "moment": "feature change",
       "voice": {
-        "start": 27.15,
-        "end": 29.646
+        "start": 27.317,
+        "end": 29.813
       },
       "shot": {
-        "start": 26.8,
-        "end": 30.133
-      }
+        "start": 26.967,
+        "end": 30.233
+      },
+      "cutOnBeat": true
     },
     {
       "number": 8,
       "words": "See its usual weather by month, nearby airports, and travel advice.",
       "moment": "same feature, result",
       "voice": {
-        "start": 30.483,
-        "end": 34.494
+        "start": 30.583,
+        "end": 34.594
       },
       "shot": {
-        "start": 30.133,
-        "end": 35.2
-      }
+        "start": 30.233,
+        "end": 35.133
+      },
+      "cutOnBeat": true
     },
     {
       "number": 9,
-      "words": "Wondering what your dollars are worth?",
+      "words": "How far is the flight? Choose two airports, and see the distance and the time.",
       "moment": "feature change",
       "voice": {
-        "start": 35.55,
-        "end": 37.577
+        "start": 35.483,
+        "end": 39.77
       },
       "shot": {
-        "start": 35.2,
-        "end": 38.067
-      }
+        "start": 35.133,
+        "end": 40.567
+      },
+      "cutOnBeat": true
     },
     {
       "number": 10,
-      "words": "Type an amount. See it in local money, with the date of the rate.",
-      "moment": "same feature, result",
+      "words": "Wondering what your dollars are worth?",
+      "moment": "feature change",
       "voice": {
-        "start": 38.417,
-        "end": 42.251
+        "start": 40.917,
+        "end": 42.943
       },
       "shot": {
-        "start": 38.067,
-        "end": 42.9
-      }
+        "start": 40.567,
+        "end": 43.3
+      },
+      "cutOnBeat": true
     },
     {
       "number": 11,
-      "words": "No account. Nothing to pay. And every score shows its year.",
-      "moment": "lift",
+      "words": "Type an amount. See it in local money, with the date of the rate.",
+      "moment": "same feature, result",
       "voice": {
-        "start": 43.25,
-        "end": 47.367
+        "start": 43.65,
+        "end": 47.485
       },
       "shot": {
-        "start": 42.9,
-        "end": 47.867
-      }
+        "start": 43.3,
+        "end": 48.2
+      },
+      "cutOnBeat": true
     },
     {
       "number": 12,
-      "words": "Asia Livability. Know before you go.",
-      "moment": "lift",
+      "words": "What does life cost there? See prices next to the US, and the cost of healthy food.",
+      "moment": "feature change",
       "voice": {
-        "start": 48.467,
-        "end": 51.115
+        "start": 48.55,
+        "end": 53.691
       },
       "shot": {
-        "start": 47.867,
-        "end": 51.7
-      }
+        "start": 48.2,
+        "end": 54.2
+      },
+      "cutOnBeat": true
     },
     {
       "number": 13,
+      "words": "And what will you eat? See local dishes, and if the water is safe to drink.",
+      "moment": "feature change",
+      "voice": {
+        "start": 54.55,
+        "end": 58.962
+      },
+      "shot": {
+        "start": 54.2,
+        "end": 59.633
+      },
+      "cutOnBeat": true
+    },
+    {
+      "number": 14,
+      "words": "No account. Nothing to pay. And every score shows its year.",
+      "moment": "lift",
+      "voice": {
+        "start": 59.983,
+        "end": 64.101
+      },
+      "shot": {
+        "start": 59.633,
+        "end": 64.567
+      },
+      "cutOnBeat": true
+    },
+    {
+      "number": 15,
+      "words": "Asia Livability. Know before you go.",
+      "moment": "lift",
+      "voice": {
+        "start": 65.167,
+        "end": 67.815
+      },
+      "shot": {
+        "start": 64.567,
+        "end": 68.367
+      },
+      "cutOnBeat": true
+    },
+    {
+      "number": 16,
       "words": "Start at asia-livability.vercel.app.",
       "moment": "end card",
       "voice": {
-        "start": 52.9,
-        "end": 55.865
+        "start": 69.567,
+        "end": 72.532
       },
       "shot": {
-        "start": 51.7,
-        "end": 58.567
-      }
+        "start": 68.367,
+        "end": 75.233
+      },
+      "cutOnBeat": true
     }
   ]
 }

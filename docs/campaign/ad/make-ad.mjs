@@ -93,9 +93,9 @@ try {
     const small = await studio.end({
       logo: readFileSync(HERE + "../logo/logo-dark.svg", "utf8"), frames: all, voice: last.voice.start - last.shot.start, looks: pick,
       tagline: "Know before you go.", start: "Start at", address: new URL(settings.site).host,
-      print: ["Scores are country averages. Weather is estimated. Travel advice: UK government, shortened.", "Check official sources before you decide."],
+      print: ["Scores are country averages. Weather is estimated. Travel advice: UK government, shortened.", "Check official sources before you decide.", ...(music ? [settings.music.credit] : [])],
     });
-    small.forEach((picture, i) => looks.push({ label: `Shot 13, ${(last.shot.start + pick[i] / FPS).toFixed(1)} s`, picture }));
+    small.forEach((picture, i) => looks.push({ label: `Shot ${last.number}, ${(last.shot.start + pick[i] / FPS).toFixed(1)} s`, picture }));
     frames += all;
     writeFileSync(draft ? `${TEMPORARY}/draft.jpg` : HERE + "contact.jpg", bytes(await studio.sheet(looks.map((l) => l.picture), looks.map((l) => l.label), draft ? 6 : 4)));
     const done = await studio.finish();

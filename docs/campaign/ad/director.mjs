@@ -15,7 +15,7 @@ export async function openPage(browser, address, { emit, every }) {
   const errors = [];
   page.on("pageerror", (e) => errors.push(e.message));
   await page.clock.install();
-  await page.goto(address);
+  await page.goto(address, { timeout: 120_000 });
   await page.locator("h1").waitFor({ timeout: 60_000 });
 
   const d = { page, errors, time: 0, until: Infinity, still: false }; // still: the front page keeps its globe in place, so it is not scrolled

@@ -37,14 +37,14 @@ try {
     const words = () => { const d = g.getImageData(300, 914, 1320, 150).data; let n = 0; for (let i = 0; i < d.length; i += 4) if (d[i] > 215 && d[i + 1] > 215 && d[i + 2] > 215) n++; return n; };
     const captions = [];
     for (const [i, l] of lines.entries()) {
-      if (i < 12) { await show(l.voice.start - 0.2); const off = words(); await show(l.voice.start + 0.25); const on = words(); captions.push([off, on]); }
+      if (i < lines.length - 1) { await show(l.voice.start - 0.2); const off = words(); await show(l.voice.start + 0.25); const on = words(); captions.push([off, on]); }
       await show((l.shot.start + l.shot.end) / 2);
       const d = g.getImageData(0, 0, 1920, 900).data; let bright = 0; for (let k = 0; k < d.length; k += 400) if (d[k + 1] > 90) bright++;
       if (bright < 100) blank.push(i + 1);
       const b = new Uint8Array(await (await c.convertToBlob({ type: "image/jpeg", quality: 0.85 })).arrayBuffer());
       let t = ""; for (let k = 0; k < b.length; k += 32768) t += String.fromCharCode(...b.subarray(k, k + 32768)); pictures.push(btoa(t));
     }
-    const ground = [...(await show(56.5), g.getImageData(20, 20, 1, 1).data)].slice(0, 3);
+    const ground = [...(await show(lines.at(-1).voice.end), g.getImageData(20, 20, 1, 1).data)].slice(0, 3);
     return { pictures, report: { seconds: video.duration, size: [video.videoWidth, video.videoHeight], soundSeconds: sound.duration, channels: sound.numberOfChannels, peakDb: 20 * Math.log10(peak), voiceLateMs: late, whiteCaptionPointsBeforeAndAfterVoiceStart: captions, blankShots: blank, endCardColour: ground } };
   }, cues.lines);
   console.log(JSON.stringify(report), "\nMB:", readFileSync(film).length / 1e6);

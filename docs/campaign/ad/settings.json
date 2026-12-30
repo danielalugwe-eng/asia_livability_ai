@@ -6,15 +6,16 @@
     "temporary": "E:/kokoro_voice/tmp/ad"
   },
   "voice": { "name": "af_heart", "language": "en-us", "speed": 0.95, "sentencePause": 0.42 },
-  "beat": { "tempo": null, "firstBeat": 0, "maxShift": 0.25 },
+  "beat": { "tempo": 110.1, "firstBeat": 8.967, "maxShift": 0.25 },
   "music": {
-    "path": "../music",
-    "startAt": 0,
+    "path": "../music/acacia-sunbreak.mp3",
+    "startAt": 8.383,
     "volume": 0,
-    "alone": -24,
-    "underVoice": -33,
+    "alone": -22,
+    "underVoice": -30,
     "fadeIn": 1.2,
     "fadeOut": 2.5,
+    "credit": "Music: “Acacia Sunbreak” by FreeVibeVault (freevibevault.com), CC BY 4.0, shortened.",
     "stems": {}
   }
 }

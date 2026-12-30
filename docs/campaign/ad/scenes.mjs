@@ -137,17 +137,45 @@ export const SCENES = [
     },
   },
   {
-    shots: [9, 10], path: "#/money",
+    shots: [9], path: "#/travel",
+    async film(d, { shot, voice }) {
+      const { page } = d, panel = page.locator(".panel", { hasText: "How far is it?" }).first();
+      const from = page.getByLabel("From", { exact: true }), to = page.getByLabel("To", { exact: true });
+      await d.ready(".panel h2", /How far is it/);
+      await d.stopClock();
+      shot(9);
+      d.cut(await d.view(panel, { w: 1240 }));
+      d.to(await d.view(panel, { w: 1160, up: 20 }), 2.4);
+      for (const [box, code] of [[from, "LHR"], [to, "BKK"]]) {
+        await d.point(box, 0.45, { x: 0.3 });
+        await d.click();
+        await page.keyboard.press("Control+A");
+        await d.type(code, 0.4);
+        await page.keyboard.press("Enter");
+        await d.wait(0.2);
+      }
+      await d.ready(".far", /km/);
+      d.noPointer();
+      d.shown = (await panel.locator("[role=status]").innerText()).replace(/\s+/g, " ").slice(0, 110);
+      d.to(await d.view(panel, { w: 1130, up: 40 }), 0.9);
+      await d.at(voice(9) + 3);
+      await d.mark(page.locator(".far"), /[\d,]+ km/);
+      await d.at(voice(9) + 3.7);
+      await d.mark(panel, /\S+ to \S+ hours/);
+    },
+  },
+  {
+    shots: [10, 11], path: "#/money",
     async film(d, { shot, voice, end }) {
       const { page } = d, panel = page.locator(".panel", { hasText: "How much is it?" }).first(), amount = page.getByLabel("Amount").first();
       await d.stopClock();
-      shot(9);
+      shot(10);
       d.cut(await d.view(panel, { w: 1260, top: 170 }));
       d.to(await d.view(panel, { w: 1180 }), 2.2);
-      await d.at(end(9) - 0.75);
+      await d.at(end(10) - 0.75);
       await d.point(amount, 0.65, { x: 0.35 });
-      await d.at(end(9));
-      shot(10);
+      await d.at(end(10));
+      shot(11);
       await d.click();
       await page.keyboard.press("Control+A"); await page.keyboard.press("Delete");
       await d.wait(0.15);
@@ -155,37 +183,64 @@ export const SCENES = [
       d.to(await d.view(panel, { w: 1150 }), 3);
       const text = await panel.innerText();
       d.shown = text.match(/50 USD =\s+[\d,]+ IDR/)[0].replace(/\s+/g, " ") + ", " + text.match(/rates of \S+/)[0];
-      await d.at(voice(10) + 1.5);
+      await d.at(voice(11) + 1.5);
       await d.mark(panel, /[\d,]+ IDR/);
-      await d.at(voice(10) + 2.75);
+      await d.at(voice(11) + 2.75);
       d.noMarks();
       await d.mark(panel, /rates of \d{4}-\d\d-\d\d/);
     },
   },
   {
-    shots: [11], path: "#/country/VNM",
+    shots: [12, 13], path: "#/country/THA",
+    async film(d, { shot, voice, end }) {
+      const { page } = d, money = page.locator(".panel", { hasText: "Money and cost of living" }).first(), tiles = money.locator(".tiles > div"), food = page.locator(".food"), dish = food.locator(".dish");
+      await d.ready(".food .dish img");
+      await dish.locator("img").evaluate(async (i) => { i.loading = "eager"; await i.decode(); });
+      await d.stopClock(); await d.skip(2500);
+      const tile = (words) => tiles.filter({ hasText: words });
+      shot(12);
+      d.cut(await d.view(money, { w: 1240, top: 20 }));
+      d.to(await d.view(money, { w: 1180, top: 10 }), 2);
+      d.shown = (await tile("costs here").innerText()).replace(/\s+/g, " ");
+      await d.at(voice(12) + 1.75);
+      await d.mark(tile("costs here"));
+      await d.at(voice(12) + 3.6);
+      await d.mark(tile("Cheapest healthy food"));
+      await d.at(end(12));
+      shot(13);
+      d.cut(await d.view(dish, { w: 1240, top: 60 }));
+      d.to(await d.view(dish, { w: 1160, top: 40 }), 2);
+      await d.at(voice(13) + 2.9);
+      const water = food.locator(".tips > li", { hasText: /^Water/ }).first();
+      d.to(await d.view(water, { w: 1160 }), 0.9);
+      await d.wait(0.7);
+      await d.mark(water);
+    },
+  },
+  {
+    shots: [14], path: "#/country/VNM",
     async film(d, { shot, voice }) {
       const { page } = d, source = page.locator("main .source").first();
       await d.ready(".names [data-on]");
       await d.stopClock();
-      shot(11);
+      shot(14);
       d.cut({ x: 0, y: 0, w: 1280 });
       d.to({ x: 30, y: 40, w: 1180 }, 2.2);
-      await d.at(voice(11) + 2);
+      await d.at(voice(14) + 2);
       d.to(await d.view([page.locator("h1"), source], { w: 960, up: 30 }), 1.4);
-      await d.at(voice(11) + 3.2);
+      await d.at(voice(14) + 3.2);
       await d.mark(source, /20\d\d/);
     },
   },
   {
-    shots: [12], path: "",
+    shots: [15], path: "",
     async film(d, { shot }) {
       const globe = GLOBE;
       d.still = true;
       await d.ready(".names [data-on]");
       await d.stopClock(); await d.skip(2500);
       await d.spin(-30, 60);
-      shot(12);
+      shot(15);
       d.cut(await d.view(globe, { w: 1040, up: 10 }));
       d.to(await d.view(globe, { w: 700, up: -20 }), 4.2);
     },
