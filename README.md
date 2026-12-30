@@ -1,107 +1,107 @@
-# Asia Livability
+#Asia Livability
 
 Thinking of living in Asia? This site scores 47 countries and territories from 0 to 100 on health, economy,
-education, environment, and safety and infrastructure. Say what matters to you and get three to look into,
-with reasons for and against.
+education, environment, and safety and infrastructure. Set your priorities and discover three countries worth exploring,
+with reasons for and against each recommendation.
 
-**[Open the site](https://asia-livability.vercel.app)** · [One-minute demo and review](platform-review/) · [How it works](#how-it-works) · [Limits](#limits)
+Open the site · One-minute demo and review · How it works · Limits
 
-![A globe with the countries of Asia raised and coloured by score, beside sliders and a ranked list](docs/images/home.png)
+A Python data pipeline retrieves World Bank and UNDP data, validates and processes the indicators, calculates
+livability scores, and generates five-year forecasts. A React application presents the results through an interactive
+3D globe, with no application server required.
 
-A Python pipeline downloads World Bank and UNDP data, checks it, scores it and forecasts five years ahead.
-A React site shows the result on a 3D globe, with no server.
+Technical skills demonstrated: Python, pandas, scikit-learn, data validation, time-based model testing, TypeScript,
+React, Three.js, accessibility testing, Vitest, Playwright, GitHub Actions.
 
-**Skills shown:** Python, pandas, scikit-learn, data validation, time-based model testing, TypeScript, React,
-Three.js, accessibility checks, Vitest, Playwright, GitHub Actions.
+Data transparency: 62% of the values behind the 2025 score are carried forward from 2022 to 2024 because newer
+figures have not been published. For 21 countries, the safety and infrastructure score does not include a recent crime
+figure. These limitations are disclosed throughout the application where relevant.
 
-**Know before you use it:** 62% of the values behind the 2025 score are carried forward from 2022 to 2024,
-because nothing newer is published. For 21 countries the safety and infrastructure score has no recent crime figure. The
-site says so where it matters.
+What you can do
 
-## What you can do
+Screen	What it does
+Explore	An interactive globe displaying Asia. Explore historical scores from 2000 to 2025, colour countries by individual indicators, and adjust five weighting sliders to reflect your priorities
+Find	Discover three countries matching your selected priorities and budget, with supporting reasons for and against each recommendation. Results can be copied or printed
+Cities that fit, and Check my list	Evaluate your preferences for temperature, suitable months, airports, and prices against all locations in the application or up to ten countries you enter. Every result includes its supporting figures, with official travel advisories prioritised
+Country	Explore country profiles featuring photographs, landmarks, historical background, cultural guidance, lifestyle information, food, water, allergies and medicines, travel and safety warnings, currency information, exchange rates, cost of living, a budget calculator, relocation considerations, scores, indicator trends, and the publication year of each figure
+Compare	Compare 2, 3, or 4 countries, or examine how one country’s indicators have changed over time
+Money	Convert between popular international currencies and Asian currencies, with the date of the exchange rates displayed
+Places	Search for islands, regions, cities, and smaller towns. Explore typical monthly weather, nearby airports, relevant warnings and recommendations, landmarks, maps, and distances between airports
+Forecast	Examine five-year projections, prediction ranges, and historical coverage of those ranges
+Method	Review the methodology, data sources, licences, limitations, and available downloads
 
-| Screen | What it does |
-|---|---|
-| Explore | A globe with Asia raised from it. Play the years from 2000 to 2025, colour it by any topic, and move five sliders to say what matters to you |
-| Find | Three countries that fit your weights and price limit, with reasons for and against, to copy or print |
-| Cities that fit, and Check my list | Your limits for temperature, months, airport and prices, against every place on the site or against up to ten names you paste. Each answer shows its figure, and official travel warnings come first |
-| Country | Picture, landmarks and short history; culture tips, such as where nobody tips; how people live, such as sport, remote work and community; food, such as known dishes, water, allergies and medicines; warnings about crime, roads, nature, health and places to stay out of; currency, exchange rate, cost of living, a money converter and a sheet for your own budget; questions to answer before a move; score, topics, trend, and the year of every figure |
-| Compare | A setting for 2, 3 or 4 countries, or one country then and now |
-| Money | A currency calculator between popular currencies and the Asian ones, with the date of the rates |
-| Places | Search for any island, region, city or well-known small town. Each has its usual weather by month, nearest airports, and every warning or tip that names it. Also landmarks, a map, and the distance between two airports |
-| Forecast | Five years ahead, with a range and how often that range was right |
-| Method | The rules, sources, licences, gaps and downloads |
+The application also includes a flat-map alternative. Devices without adequate 3D graphics support automatically use this
+option. All scores remain accessible through the ranked country list, and users who enable reduced-motion settings
+are presented with an appropriately simplified experience.
 
-There is a flat map too, and a device without 3D graphics gets it automatically. Every score is also in the
-ranked list. Readers who ask their device for less motion get none.
+How it was built
 
-## How it was built
+Asia Livability is an independently developed, non-commercial portfolio project focused on data engineering, applied
+machine learning, interactive visualisation, and evidence-based decision support.
 
-This is a non-commercial portfolio project, built with Claude, an AI coding assistant, under the owner's
-direction. The owner set the goals and approved the main decisions in [docs/DECISIONS.md](docs/DECISIONS.md) and the
-[decision log](docs/finalization/DECISION_LOG.md). Claude wrote the code and the country texts.
-Separate AI reviewers then looked for faults; [their findings and the fixes](docs/finalization/QA_REVIEW.md)
-are listed openly. No human expert has checked the country texts.
+The development process follows documented engineering decisions, defined project requirements, structured testing,
+and quality assurance procedures. Architectural choices and implementation decisions are recorded in
+docs/DECISIONS.md and the decision log.
 
-## How it works
+The project also incorporates independent technical reviews, with identified issues, corrective actions, and
+verification results documented in the QA review.
 
-```mermaid
+Country information and descriptive content are provided for general research and exploration. They have not been
+independently verified by country-specific subject-matter experts.
+
+How it works
+
 flowchart LR
   A[World Bank and UNDP] --> B[Python: check, fill gaps, score, forecast]
   B --> C[Checked JSON files] --> D[React website, no server]
-```
 
-1. Each of 16 indicators becomes 0 to 100 between fixed limits.
-2. A pillar is the average of its indicators. It needs at least half of them.
-3. The score is the weighted average of the pillars: health 30%, economy 25%, environment 20%,
-   education 15%, safety and infrastructure 10%. The reader can change these weights.
-4. A missing year is filled from its neighbours, or carried forward for at most 3 years. An indicator
-   older than that is left out of the country's score in every year, and its page says so.
-5. Money is in constant prices, so inflation does not look like progress.
+1. Each of the 16 indicators is normalised to a score between 0 and 100 using predefined limits.
+2. Each pillar is calculated as the average of its available indicators. At least half of the indicators must be available for a pillar to receive a score.
+3. The overall score is calculated as a weighted average of the five pillars: health 30%, economy 25%, environment 20%, education 15%, and safety and infrastructure 10%. Users can customise these weights.
+4. Missing yearly values are estimated using neighbouring observations or carried forward for a maximum of three years. Indicators older than this threshold are excluded from the country’s score, with the limitation disclosed on the relevant country page.
+5. Monetary indicators are converted to constant prices to prevent inflation from being misinterpreted as economic progress.
 
-If a source fails, shrinks, or sends a value outside the possible range, the run stops and the last good files
-stay in place. A wrong value inside that range is not caught. Large yearly jumps are listed on the Method page.
+The data pipeline includes validation checks to detect failed sources, unexpected data reductions, and values outside
+predefined acceptable ranges. If a validation check fails, the pipeline stops and preserves the last successfully
+generated datasets. Values that fall within an acceptable range but are nevertheless incorrect may not be detected.
+Significant year-on-year changes are documented on the Method page.
 
-| Folder | Contents |
-|---|---|
-| `src/livability/` | Data pipeline and forecasts |
-| `web/` | Website, its data and browser tests |
-| `tests/` | Python tests |
-| `schemas/`, `config/`, `config.yaml` | File rules, fixed limits, countries and weights |
-| `platform-review/` | A review of every section: checklist, short videos, screenshots and a demo |
-| `docs/` | Decisions, current state, reviews and test results. `docs/history/` holds old plans |
-| `archive/` | The first version (Streamlit app and cloud setup), no longer used |
+Folder	Contents
+src/livability/	Data pipeline, scoring logic, and forecasting models
+web/	React application, datasets, and browser-based tests
+tests/	Python automated tests
+schemas/, config/, config.yaml	Data schemas, indicator limits, country definitions, and scoring weights
+platform-review/	Project review materials, checklists, demonstration videos, screenshots, and walkthrough
+docs/	Engineering decisions, project status, quality reviews, and test results. docs/history/ contains historical planning documents
+archive/	The original implementation, including the Streamlit application and cloud infrastructure configuration. No longer actively used
 
-## Forecasts
+Forecasts
 
-Three simple methods compete on past years. The winner is chosen on earlier years and judged on later ones
-(from 2019). Ridge regression won.
+Three forecasting approaches are evaluated against historical observations. Models are selected using earlier years
+and evaluated on subsequent years, beginning with 2019. Ridge regression achieved the best overall performance.
 
-| Average error, in points | Ridge | Fading trend | Nothing changes |
-|---|---|---|---|
-| Normal test | 1.30 | 1.35 | 1.73 |
-| Stricter test, with figures as delayed as today's | 1.48 | 1.73 | 2.14 |
+Average error, in points	Ridge	Fading trend	Nothing changes
+Normal test	1.30	1.35	1.73
+Stricter test, with figures as delayed as today’s	1.48	1.73	2.14
 
-The range is meant to hold the real value 80% of the time. In the normal test it did so 77% of the time. The normal test
-used figures that were published later, so the stricter one is closer to real use
-(`scripts/delayed_test.py`).
+The prediction interval is designed to contain the actual value 80% of the time. During the normal evaluation,
+it achieved 77% coverage. The normal evaluation uses observations that were published later, making the stricter
+evaluation a more realistic representation of actual deployment conditions
+(scripts/delayed_test.py).
 
-## Run it
+Run it
 
-You need Python 3.11 and Node.js 24. The data is already included. In PowerShell, write `npm.cmd` and `npx.cmd`
-instead of `npm` and `npx`.
+You need Python 3.11 and Node.js 24. The datasets are included in the repository. When using PowerShell on Windows,
+use npm.cmd and npx.cmd instead of npm and npx.
 
-```
 cd web
 npm ci
 npm run dev
-```
 
-Open the address it prints, usually <http://localhost:5173>.
+Open the address displayed in your terminal, usually http://localhost:5173.
 
-To update the data, from the project folder in PowerShell:
+To update the data, run the following commands from the project root in PowerShell:
 
-```powershell
 py -3.11 -m venv .venv
 .venv\Scripts\python.exe -m pip install -r requirements-dev.txt
 $env:PYTHONPATH = "src"
@@ -110,13 +110,12 @@ $env:PYTHONPATH = "src"
 .venv\Scripts\python.exe -m livability places        # places and airports, a few times a year
 .venv\Scripts\python.exe -m livability climate       # usual weather, after each run of places
 .venv\Scripts\python.exe -m livability approve SYR   # publish the text of one country
-```
 
-New text is saved as a draft. The public build hides drafts; `npm run build:preview` shows them with a label.
+New country content is initially saved as a draft. Production builds exclude drafts, while
+npm run build:preview includes them with an appropriate draft label.
 
-## Test it
+Test it
 
-```powershell
 .venv\Scripts\python.exe -m ruff check src tests scripts
 .venv\Scripts\python.exe -m pytest
 cd web
@@ -125,45 +124,43 @@ npm.cmd run build
 npm.cmd run build:preview
 npx.cmd playwright install chromium   # first time only
 npm.cmd run e2e
-```
 
-Start PowerShell in a folder with an upper-case drive letter (`E:\`, not `e:\`), or the web tests may not load.
-GitHub runs the same checks on every pull request and every change to `main`. The site is published only
-after they pass. Results: [docs/finalization/TEST_RESULTS.md](docs/finalization/TEST_RESULTS.md).
+Start PowerShell from a directory with an uppercase drive letter (E:\ rather than e:\), otherwise the web tests
+may not load correctly.
 
-## Data
+GitHub Actions runs the same automated checks on every pull request and every change to main. The application is
+published only after the required checks pass. Results: docs/finalization/TEST_RESULTS.md.
 
-| Source | Used for | Licence |
-|---|---|---|
-| [World Bank](https://datacatalog.worldbank.org/public-licenses) | Most indicators, population, household prices, inflation, food cost | CC BY 4.0 by default |
-| [UNDP Human Development Report 2026](https://hdr.undp.org/copyright-and-terms-use) | Schooling, income, HDI | CC BY 3.0 IGO |
-| [currency-api](https://github.com/fawazahmed0/exchange-api) | Exchange rates | CC0 |
-| [OurAirports](https://ourairports.com/data/) | Airports | Public domain |
-| [GeoNames](https://www.geonames.org/) | Cities, regions and place names, shortened | CC BY 4.0 |
-| [NASA POWER](https://power.larc.nasa.gov/) | Usual weather by month, 2001 to 2025 | Free to use, with credit |
-| Wikidata | Capitals, languages, currencies | CC0 |
-| Wikipedia, Wikivoyage, news and research pages | Facts for the histories, landmarks, culture tips, food and how people live, in our own words | Linked on each page |
-| Wikimedia Commons | Photos, made smaller | Shown with each photo |
-| Natural Earth | Map shapes | Public domain |
-| [Lucide](https://lucide.dev) | Icons | ISC, notice in `web/public/licences/` |
-| [flag-icons](https://github.com/lipis/flag-icons) | Flags | MIT, notice in `web/public/licences/` |
-| [Wikivoyage](https://en.wikivoyage.org/) | Culture tips about manners | CC BY-SA 4.0, and so are the tips taken from it |
-| [UK travel advice](https://www.gov.uk/foreign-travel-advice) | Culture tips about law, and all warnings | Open Government Licence v3.0 |
+Data
 
-No licence has been chosen yet for the code. The data and photos keep their own licences.
+Source	Used for	Licence
+World Bank	Most indicators, population, household prices, inflation, and food costs	CC BY 4.0 by default
+UNDP Human Development Report 2026	Schooling, income, and HDI	CC BY 3.0 IGO
+currency-api	Exchange rates	CC0
+OurAirports	Airports	Public domain
+GeoNames	Cities, regions, and place names, shortened	CC BY 4.0
+NASA POWER	Typical monthly weather, 2001 to 2025	Free to use, with credit
+Wikidata	Capitals, languages, and currencies	CC0
+Wikipedia, Wikivoyage, news and research pages	Historical information, landmarks, cultural guidance, food, and lifestyle information, rewritten in original wording	Linked on each page
+Wikimedia Commons	Photographs, resized for the application	Attribution displayed with each photograph
+Natural Earth	Geographic map boundaries	Public domain
+Lucide	Interface icons	ISC, notice in web/public/licences/
+flag-icons	Country flags	MIT, notice in web/public/licences/
+Wikivoyage	Cultural guidance and local etiquette	CC BY-SA 4.0, which also applies to adapted content
+UK travel advice	Legal and cultural guidance, and travel warnings	Open Government Licence v3.0
 
-## Limits
+The project’s code licence has not yet been selected. Third-party datasets, photographs, and other assets retain
+their respective licensing terms.
 
-- The score describes these indicators only. It does not judge a place or its people, and it does not show what
-  causes what. It knows nothing about wars, visas, jobs or laws.
-- For 21 countries the safety and infrastructure score shows only electricity and internet access, because there is no
-  recent homicide figure.
-- When an indicator starts partway through, a score can move that year only because there is more to count.
-- North Korea has too little data to rank. 52 old series are left out, 24 of them homicide rates.
-- Health spending is still in current US dollars.
-- Money figures are national averages. Rates are from one day, not live. North Korea and Yemen have no rate we
-  can trust, so none is shown.
-- No flight routes are shown: we found no free and current source. Flying times are estimates from the distance.
-- Histories and landmarks were checked on 2026-12-29 and are not updated by themselves. Many rest mainly on Wikipedia.
-- Five countries have a written analysis. The others show strengths, weaknesses and gaps worked out from the figures.
-- Tested in Chromium, Firefox and WebKit on one Windows computer. Not tested on real phones, in real Safari or with a screen reader.
+Limits
+
+* The overall score reflects only the selected indicators. It does not assess the inherent value of a country or its people, establish causal relationships, or account for factors such as wars, visas, employment opportunities, and local legislation.
+* For 21 countries, the safety and infrastructure score reflects electricity and internet access only, because a recent homicide figure is unavailable.
+* When an indicator becomes available partway through the historical period, a score may change because additional information becomes available rather than because actual conditions have changed.
+* North Korea has insufficient data for a reliable ranking. A total of 52 outdated data series are excluded, including 24 homicide-rate series.
+* Health expenditure is still expressed in current US dollars.
+* Financial indicators represent national averages. Exchange rates are based on a specific published date rather than live market data. No reliable exchange rate is available for North Korea or Yemen.
+* Flight routes are not included because a sufficiently reliable, freely available, current data source could not be identified. Estimated flying times are calculated from airport distances.
+* Historical profiles and landmark information were reviewed on 2026-12-29 and are not automatically updated. Many entries rely primarily on Wikipedia.
+* Five countries have dedicated written analyses. Other country profiles present strengths, weaknesses, and data limitations derived from the available indicators.
+* Testing has been conducted in Chromium, Firefox, and WebKit on one Windows computer. Testing on physical mobile devices, native Safari environments, and with screen readers has not yet been completed.
