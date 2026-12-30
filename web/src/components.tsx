@@ -11,6 +11,9 @@ export const PILLAR_ICONS: Record<Pillar, IconName> = {
 };
 export const PillarIcon = ({ pillar }: { pillar: Pillar }) => <span className={`badge ${pillar}`}><Icon name={PILLAR_ICONS[pillar]} size={18} /></span>;
 
+/** Decoration only: the name always stands beside it. */
+export const Flag = ({ iso3 }: { iso3: string }) => <img className="flag" src={`./flags/${iso3}.svg`} alt="" draggable={false} />;
+
 /** Every figure states its source, year and one label. */
 export function Source({ source, year, label }: { source: string; year: number | string; label: Label }) {
   return (
@@ -85,7 +88,7 @@ export function Legend({ of }: { of: string }) {
   );
 }
 
-export function Panel({ icon, title, children, className = "" }: { icon: IconName; title: string; children: ReactNode; className?: string }) {
+export function Panel({ icon, title, children, className = "" }: { icon: IconName; title: ReactNode; children: ReactNode; className?: string }) {
   return (
     <section className={`panel ${className}`}>
       <h2><Icon name={icon} /> {title}</h2>

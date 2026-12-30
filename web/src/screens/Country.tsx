@@ -1,7 +1,7 @@
 import { Fragment } from "react";
 import { Link, useLocation, useParams } from "react-router";
 import { CartesianGrid, Line, LineChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
-import { Bar, Dial, Panel, PillarIcon, Source } from "../components";
+import { Bar, Dial, Flag, Panel, PillarIcon, Source } from "../components";
 import Icon from "../Icon";
 import { AXIS, GRID, LINE, TIP } from "../lib/chart";
 import { loadCountry, useLoaded, type Core, type Country } from "../lib/data";
@@ -12,6 +12,8 @@ import { reasons } from "../lib/shortlist";
 import { SCORE_SOURCE, factLabel, nameOf, scoreLabel, show, showDrafts, useChoices } from "../lib/view";
 import { MoneyPanel } from "../MoneyPanel";
 import { SmallGlobe } from "../Stage";
+import { CarePanel } from "../Care";
+import { CulturePanel } from "../Culture";
 import { Cover, Landmarks } from "../Story";
 import { Problem } from "../App";
 import Draft from "../Draft";
@@ -31,7 +33,7 @@ function Portrait({ country }: { country: Country }) {
   const { history, places } = country;
   return (
     <>
-      <Panel icon="history" title="Short history" className="wide">
+      <Panel icon="history" title={<>Short history <Flag iso3={country.iso3} /></>} className="wide">
         <Draft status={history.status}>
           <p className="prose">{history.text}</p>
           <p className="source">Last checked on {history.checked}. Events after that day are not included.</p>
@@ -132,7 +134,7 @@ export default function CountryScreen({ core }: { core: Core }) {
       <div className="hero">
         <div>
           <p><Link to={{ pathname: "/", search }}>All countries</Link></p>
-          <h1>{name}</h1>
+          <h1><Flag iso3={iso3} /> {name}</h1>
           <div className="score">
             <Dial score={row.overall} />
             <div>
@@ -152,6 +154,8 @@ export default function CountryScreen({ core }: { core: Core }) {
 
       <div className="grid">
         {written.data && <Portrait country={written.data} />}
+        <CarePanel iso3={iso3} />
+        <CulturePanel iso3={iso3} />
         <MoneyPanel core={core} iso3={iso3} />
         <Panel icon="layers" title={`Five topics, ${latest}`}>
           <ul className="bars">

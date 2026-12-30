@@ -1,5 +1,6 @@
 // Country names in bold letters over the map. The page says the same in the list and the ranking, so readers skip them.
 import type { CSSProperties, Ref } from "react";
+import { Flag } from "./components";
 import { aside, spread, type Box } from "./lib/names";
 
 /** In order of importance: when two names would touch, the earlier one stays. */
@@ -12,6 +13,7 @@ export function Names({ list, ref }: { list: MapName[]; ref: Ref<HTMLDivElement>
       {[...list].sort((a, b) => a.iso3.localeCompare(b.iso3)).map(({ iso3, text, size, lit, rank }) => (
         <span key={iso3} data-iso={iso3} className={lit ? "lit" : undefined} style={{ "--size": `${size}px` } as CSSProperties}>
           {rank && <i>{rank}</i>}
+          <Flag iso3={iso3} />
           {[...text].map((letter, i) => <b key={i} style={{ "--i": i } as CSSProperties}>{letter}</b>)}
         </span>
       ))}

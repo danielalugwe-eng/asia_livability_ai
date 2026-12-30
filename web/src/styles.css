@@ -347,3 +347,26 @@ input:is([type="text"], [type="search"]) { min-height: 44px; width: 100%; paddin
   .ranking :is(td, th):nth-child(4) { display: none; } /* the note under the table explains "Estimated" */
   .story, .card { min-width: 0; }
 }
+
+/* Culture tips */
+.tips { list-style: none; padding: 0; margin: 0; display: grid; gap: 14px 24px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr)); }
+.tips li { display: grid; gap: 4px; align-content: start; }
+.tips li > p { margin: 0; }
+.tips li > a { font-size: .8125rem; justify-self: start; }
+.tips.short { grid-template-columns: 1fr; gap: 10px; }
+.tips.short li { display: block; font-size: .875rem; line-height: 1.45; color: var(--text-2); }
+.tips.short b { color: var(--text); margin-right: 4px; }
+.tips-beside { display: grid; gap: 20px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); }
+
+/* Warnings: always a sign and words, never colour alone */
+.care-level { display: flex; align-items: center; gap: 8px; margin: 0; font-size: .875rem; line-height: 1.35; color: var(--text-2); }
+.care-level .icon { flex: none; }
+.care-level.some .icon { color: #f2c14e; }
+.care-level.whole { color: var(--text); font-weight: 700; }
+.care-level.whole .icon { color: #ff7b6b; }
+.stay-out { margin: 0; padding-left: 1.1rem; display: grid; gap: 6px; }
+
+/* Flags. The size is fixed before the picture arrives, so the map can place the names at once. */
+.flag { display: inline-block; width: 1.3333em; height: 1em; object-fit: contain; border-radius: 2px; vertical-align: -.12em; }
+.names .flag { height: .85em; width: 1.1333em; margin-right: .35em; vertical-align: -.04em; filter: drop-shadow(0 1px 2px rgb(0 0 0 / .7)); }
+h1 .flag { height: .8em; width: 1.0667em; vertical-align: -.05em; }

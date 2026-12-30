@@ -31,10 +31,10 @@ function PlayBar({ years, year, onYear }: { years: number[]; year: number; onYea
   return (
     <div className="play" role="group" aria-label="Move through time">
       <button type="button" className="main" onClick={press}>
-        <Icon name={playing ? "pause" : "play"} /> {playing ? "Pause" : still() ? (year >= last ? `Back to ${years[0]}` : "Next year") : `Play ${years[0]}–${last}`}
+        <Icon name={playing ? "pause" : "play"} /> {playing ? "Pause" : still() ? (year >= last ? `Back to ${years[0]}` : "Next year") : "Play the years"}
       </button>
       <input type="range" aria-label="Year" min={years[0]} max={last} value={year} onChange={(e) => { setPlaying(false); onYear(Number(e.target.value)); }} />
-      <output>{year}</output>
+      <output>{year === last ? "Newest" : year}</output>
     </div>
   );
 }
@@ -117,7 +117,7 @@ export default function Explore({ core }: { core: Core }) {
           <WeightSliders core={core} weights={weights} set={set} />
         </details>
         <section className="panel" aria-labelledby="ranking">
-          <h2 id="ranking"><Icon name="trophy" /> Ranking, {selected}</h2>
+          <h2 id="ranking"><Icon name="trophy" /> Ranking{selected === latest ? "" : `, ${selected}`}</h2>
           <table className="ranking">
             <thead><tr><th>Rank</th><th>Country</th><th>Score</th><th>Label</th></tr></thead>
             <tbody ref={list}>

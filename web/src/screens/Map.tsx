@@ -1,6 +1,6 @@
 import { useCallback, useLayoutEffect, useRef, useState, type PointerEvent } from "react";
 import { Link, useLocation } from "react-router";
-import { Bar, CountrySelect, PillarIcon } from "../components";
+import { Bar, CountrySelect, Flag, PillarIcon } from "../components";
 import Icon, { type IconName } from "../Icon";
 import { colourOf } from "../lib/colour";
 import { loadCountry, useLoaded, type Core } from "../lib/data";
@@ -11,6 +11,8 @@ import { show } from "../lib/view";
 import { MoneyLines } from "../MoneyPanel";
 import { arrange, Names, type MapName } from "../Names";
 import { Story } from "../Story";
+import { CareLines } from "../Care";
+import { TipLines } from "../Culture";
 import { canDraw3D, Stage } from "../Stage";
 import type { Move } from "./Globe";
 
@@ -123,7 +125,7 @@ export default function AsiaMap({ core, rows, by, year, flat, onFlat, picked, on
         />
       ) : <Flat rows={rows} names={names} colour={colour} active={hovered ?? picked} onPick={onPick} onHover={onHover} />}
 
-      <p className="big-year" aria-hidden="true">{year}</p>
+      {year !== core.manifest.latest_year && <p className="big-year" aria-hidden="true">{year}</p>}
       <div className="views" role="group" aria-label="Map view">
         <button type="button" aria-pressed={globe} disabled={!works} onClick={() => onFlat(false)}><Icon name="globe" /> 3D globe</button>
         <button type="button" aria-pressed={!globe} onClick={() => onFlat(true)}><Icon name="map" /> Flat map</button>
@@ -149,14 +151,14 @@ export default function AsiaMap({ core, rows, by, year, flat, onFlat, picked, on
         <div role="status">
           {chosen ? (
             <>
-              <h2 className="card-title"><i style={{ background: colourOf(chosen.overall) }} />{chosen.name}</h2>
+              <h2 className="card-title"><i style={{ background: colourOf(chosen.overall) }} /><Flag iso3={chosen.iso3} />{chosen.name}</h2>
               <p>{chosen.overall === null ? "Not enough data" : <><b>{show(chosen.overall)}</b> out of 100, rank {chosen.rank}</>}</p>
             </>
           ) : <><p className="hint">Tap any raised country, or choose one here.</p><Link className="button main" to={{ pathname: "/find", search }}><Icon name="search" /> Find my three</Link></>}
         </div>
         {chosen && (
           <div className="story" tabIndex={0} role="region" aria-label={`About ${chosen.name}`} key={chosen.iso3}>
-            {story.data ? <Story country={story.data} money={<MoneyLines core={core} iso3={chosen.iso3} />} /> : <p className="hint">{story.error ?? (story.data === null ? "No story yet." : "Loading…")}</p>}
+            {story.data ? <Story country={story.data} money={<MoneyLines core={core} iso3={chosen.iso3} />} tips={<><CareLines iso3={chosen.iso3} /><TipLines iso3={chosen.iso3} /></>} /> : <p className="hint">{story.error ?? (story.data === null ? "No story yet." : "Loading…")}</p>}
             <h3><Icon name="layers" size={18} /> Five topics</h3>
             <ul className="mini">
               {PILLARS.map((p) => (

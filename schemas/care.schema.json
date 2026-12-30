@@ -1,0 +1,52 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "care",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["checked", "countries"],
+  "properties": {
+    "checked": { "type": "string", "format": "date" },
+    "countries": {
+      "type": "object",
+      "minProperties": 1,
+      "propertyNames": { "pattern": "^[A-Z]{3}$" },
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["advice_url", "stay_out", "cautions"],
+        "properties": {
+          "advice_url": { "type": "string", "pattern": "^https://" },
+          "stay_out": {
+            "description": "Places the official advice warns against. all: do not go. essential: only go if you must.",
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["advice", "where"],
+              "properties": {
+                "advice": { "enum": ["all", "essential"] },
+                "where": { "type": "string", "minLength": 5, "maxLength": 250 }
+              }
+            }
+          },
+          "cautions": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["topic", "text", "source_url"],
+              "properties": {
+                "topic": {
+                  "enum": ["Theft", "Robbery", "Scams", "Taxis", "Transport", "Airport", "At night", "Drinks", "Sexual assault", "Violence", "Kidnapping", "Arrest", "Protests", "Conflict", "Landmines", "Outdoors", "Photos", "Places", "Closed areas"]
+                },
+                "text": { "type": "string", "minLength": 10, "maxLength": 200 },
+                "source_url": { "type": "string", "pattern": "^https://" }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

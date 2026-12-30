@@ -212,7 +212,8 @@ test("play moves through the years and stops at the newest", async ({ page }) =>
   await page.getByRole("button", { name: /Play/ }).click();
   await expect(page.getByRole("button", { name: "Pause" })).toBeVisible();
   await expect(page.getByRole("heading", { name: "Ranking, 2023" })).toBeVisible();
-  await expect(page.getByRole("heading", { name: "Ranking, 2025" })).toBeVisible({ timeout: 15_000 });
+  await expect(page.locator(".big-year")).toHaveText(/20\d\d/);
+  await expect(page.getByRole("heading", { name: "Ranking", exact: true })).toBeVisible({ timeout: 15_000 });
   await expect(page.getByRole("button", { name: /Play/ })).toBeVisible();
   await expect(page).not.toHaveURL(/y=/);
 });
@@ -300,14 +301,14 @@ test("a card without published text says so and shows no picture", async ({ page
   await page.route("**/data/countries/JPN.json", (route) => route.fulfill({ json: file }));
   await page.goto("/#/?map=flat&p=JPN");
   await expect(page.locator(".card")).toContainText("under review");
-  await expect(page.locator(".card img")).toHaveCount(0);
+  await expect(page.locator(".card img:not(.flag)")).toHaveCount(0);
 });
 
 test("the public page shows the approved history with its sources and the day it was checked", async ({ page }) => {
   const file = JSON.parse(readFileSync(REAL + "countries/ISR.json", "utf-8"));
   await page.goto("/#/country/ISR");
   await expect(page.getByText(file.history.text)).toBeVisible();
-  await expect(page.getByText(`Last checked on ${file.history.checked}`)).toBeVisible();
+  await expect(page.locator(".panel", { has: page.getByRole("heading", { name: "Short history" }) }).getByText(`Last checked on ${file.history.checked}`)).toBeVisible();
   await expect(page.getByText("Under review")).toHaveCount(0);
 });
 
@@ -606,3 +607,87 @@ for (const path of ["/compare?c=JPN,IND,SGP", "/forecast?c=JPN"]) {
     expect(await covered()).toBe(0);
   });
 }
+
+const CULTURE = JSON.parse(readFileSync(`${REAL}culture.json`, "utf-8")) as { countries: Record<string, { advice_url: string; tips: { topic: string; text: string; source_url: string }[] }> };
+
+test("the country page shows every culture tip with its source, and the official advice", async ({ page }) => {
+  await page.goto("/#/country/JPN");
+  const panel = page.locator(".panel", { has: page.getByRole("heading", { name: "Culture tips" }) });
+  const { tips, advice_url } = CULTURE.countries.JPN;
+  await expect(panel.locator(".tips li")).toHaveCount(tips.length);
+  for (const [i, tip] of tips.entries()) {
+    await expect(panel.locator(".tips li").nth(i)).toContainText(tip.text);
+    await expect(panel.locator(".tips li a").nth(i)).toHaveAttribute("href", tip.source_url);
+  }
+  await expect(panel.getByRole("link", { name: "official travel advice" })).toHaveAttribute("href", advice_url);
+});
+
+test("the map card shows two tips, and Compare puts tipping side by side", async ({ page }) => {
+  await page.goto("/#/?map=flat&p=THA");
+  await expect(page.getByRole("heading", { name: "Good to know" })).toBeVisible();
+  await expect(page.locator("h3:has-text('Good to know') + .tips li")).toHaveCount(2);
+  await page.goto("/#/compare?c=JPN,OMN,TUR");
+  const sides = page.locator(".panel", { has: page.getByRole("heading", { name: "Culture tips" }) }).locator(".tips-beside > div");
+  const tipping = (iso3: string) => CULTURE.countries[iso3].tips.find((t) => t.topic === "Tipping")?.text ?? "We have no checked answer yet.";
+  for (const [i, iso3] of ["JPN", "OMN", "TUR"].entries()) await expect(sides.nth(i).locator("li").first()).toContainText(tipping(iso3));
+});
+
+test("a broken culture file hides the tips and nothing else", async ({ page }) => {
+  await page.route("**/data/culture.json", (route) => route.fulfill({ contentType: "application/json", body: '[{"wrong":1}]' }));
+  await page.goto("/#/country/JPN");
+  await expect(page.getByRole("heading", { name: "Short history" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Culture tips" })).toHaveCount(0);
+});
+
+test("flags stand beside the names on the map, on the card, and on the country page with its history", async ({ page }) => {
+  const flag = (iso3: string) => `img.flag[src$="flags/${iso3}.svg"]`;
+  const drawn = (selector: string) => expect.poll(() => page.locator(selector).first().evaluate((e) => (e as HTMLImageElement).naturalWidth)).toBeGreaterThan(0);
+  await page.goto("/#/?map=flat&p=SYR");
+  for (const iso3 of ["SYR", "CHN", "IND"]) await drawn(`.names [data-iso="${iso3}"][data-on] ${flag(iso3)}`);
+  await drawn(`.card-title ${flag("SYR")}`);
+  await page.goto("/#/country/NPL");
+  await drawn(`h1 ${flag("NPL")}`);
+  await drawn(`.panel h2:has-text("Short history") ${flag("NPL")}`);
+  await page.goto("/#/compare?c=JPN,OMN");
+  await drawn(`.tips-beside ${flag("OMN")}`);
+});
+
+const CARE = JSON.parse(readFileSync(`${REAL}care.json`, "utf-8")) as { countries: Record<string, { advice_url: string; stay_out: { advice: string; where: string }[]; cautions: { topic: string; text: string; source_url: string }[] }> };
+
+test("the country page shows where not to go and every warning with its source", async ({ page }) => {
+  await page.goto("/#/country/IND");
+  const panel = page.locator(".panel", { has: page.getByRole("heading", { name: "Take care" }) });
+  const { stay_out, cautions, advice_url } = CARE.countries.IND;
+  await expect(panel.locator(".care-level")).toHaveText("UK travel advice: do not go to some parts");
+  await expect(panel.locator(".stay-out li")).toHaveText(stay_out.map((s) => s.where));
+  await expect(panel.locator(".tips li")).toHaveCount(cautions.length);
+  for (const [i, caution] of cautions.entries()) {
+    await expect(panel.locator(".tips li").nth(i)).toContainText(caution.text);
+    await expect(panel.locator(".tips li a").nth(i)).toHaveAttribute("href", caution.source_url);
+  }
+  await expect(panel.getByRole("link", { name: "official travel advice" })).toHaveAttribute("href", advice_url);
+});
+
+test("the official travel warning stands on the map card, in the finder and in Compare", async ({ page }) => {
+  await page.goto("/#/?map=flat&p=YEM");
+  await expect(page.locator(".card .care-level")).toHaveText("UK travel advice: do not go");
+  await expect(page.locator("h3:has-text('Take care') ~ .tips").first().locator("li")).toHaveCount(2);
+  await page.goto("/#/compare?c=JPN,SAU");
+  await expect(page.locator(".care-level")).toHaveText(["UK travel advice: no warning against going", "UK travel advice: go only if you must, and not at all to some parts"]);
+  await page.goto("/#/find");
+  await expect(page.locator(".cards.three .care-level")).toHaveCount(3);
+});
+
+test("a warnings file that does not load never looks like a safe country", async ({ page }) => {
+  await page.route("**/data/care.json", (route) => route.fulfill({ contentType: "application/json", body: '[{"wrong":1}]' }));
+  await page.goto("/#/country/YEM");
+  await expect(page.getByText("The warnings could not be loaded.")).toBeVisible();
+  await expect(page.getByText("no warning against going")).toHaveCount(0);
+});
+
+test("the homepage does not show the number 2025, except as the year of the source", async ({ page }) => {
+  await page.goto("/#/?map=flat");
+  await expect(page.locator(".play output")).toHaveText("Newest");
+  const text = await page.locator("main").innerText();
+  expect(text.split("\n").filter((line) => line.includes("2025"))).toEqual([expect.stringMatching(/^Source: /)]);
+});

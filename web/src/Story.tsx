@@ -1,5 +1,6 @@
 // The picture, landmarks and short history of one country, for the map card and the country page.
 import type { ReactNode } from "react";
+import { Flag } from "./components";
 import Icon from "./Icon";
 import type { Country } from "./lib/data";
 import { showDrafts } from "./lib/view";
@@ -40,16 +41,17 @@ export function Landmarks({ country, short = false }: { country: Country; short?
 }
 
 /** Everything about a country in one short scroll. */
-export function Story({ country, money }: { country: Country; money: ReactNode }) {
+export function Story({ country, money, tips }: { country: Country; money: ReactNode; tips: ReactNode }) {
   const { history, places } = country;
-  if (!history.text && !places.length) return <><p className="hint">Pictures, landmarks and history are under review.</p>{money}</>;
+  if (!history.text && !places.length) return <><p className="hint">Pictures, landmarks and history are under review.</p>{money}{tips}</>;
   const draft = showDrafts && [history, ...places].some((part) => part.status === "draft");
   return (
     <>
       <Cover country={country} />
       {money}
+      {tips}
       {draft && <p><strong className="draft">Draft</strong></p>}
-      {history.text && <><h3><Icon name="history" size={18} /> Short history</h3><p>{history.text}</p></>}
+      {history.text && <><h3><Icon name="history" size={18} /> Short history <Flag iso3={country.iso3} /></h3><p>{history.text}</p></>}
       {places.length > 0 && <><h3><Icon name="landmark" size={18} /> Landmarks</h3><Landmarks country={country} short /></>}
     </>
   );

@@ -1,6 +1,7 @@
 import { useRef, useState } from "react";
 import { Link, useLocation } from "react-router";
 import { Dial, Panel, Source } from "../components";
+import { CareLevel } from "../Care";
 import Icon from "../Icon";
 import type { Core } from "../lib/data";
 import { asText, choices, shortlist, WARNING, type Suggestion } from "../lib/shortlist";
@@ -88,6 +89,7 @@ export default function Find({ core }: { core: Core }) {
               <Dial score={p.overall} size={104} />
               <div><h2>{nameOf(core, p.iso3)}</h2><p className="hint">Rank {p.rank} with your weights</p></div>
             </div>
+            <CareLevel iso3={p.iso3} />
             <Reasons icon="plus" title="For" items={p.good} />
             <Reasons icon="minus" title="Against" items={p.bad} />
             <Reasons icon="search" title="Missing or uncertain" items={p.gaps} />

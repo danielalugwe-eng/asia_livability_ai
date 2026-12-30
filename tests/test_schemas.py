@@ -21,6 +21,8 @@ FILES = {
     "quality.json": "quality",
     "money.json": "money",
     "places.json": "places",
+    "culture.json": "culture",
+    "care.json": "care",
     **{f"countries/XA{letter}.json": "country" for letter in "ABCDE"},
 }
 
@@ -60,3 +62,25 @@ def test_schema_rejects_an_unknown_fact():
     country = load("countries/XAA.json")
     country["facts"]["safety_risk"] = country["facts"]["capital"]
     assert not validator("country").is_valid(country)
+
+
+def test_every_culture_tip_needs_a_source():
+    culture = load("culture.json")
+    del culture["countries"]["XAA"]["tips"][0]["source_url"]
+    assert not validator("culture").is_valid(culture)
+
+
+def test_the_published_culture_tips_match_the_schema():
+    path = ROOT / "web" / "public" / "data" / "culture.json"
+    validator("culture").validate(json.loads(path.read_text(encoding="utf-8")))
+
+
+def test_every_warning_needs_a_source():
+    care = load("care.json")
+    del care["countries"]["XAA"]["cautions"][0]["source_url"]
+    assert not validator("care").is_valid(care)
+
+
+def test_the_published_warnings_match_the_schema():
+    path = ROOT / "web" / "public" / "data" / "care.json"
+    validator("care").validate(json.loads(path.read_text(encoding="utf-8")))

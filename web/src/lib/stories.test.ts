@@ -27,3 +27,8 @@ it("no photo is left in the folder without a credit", () => {
   });
   expect(spare).toEqual([]);
 });
+
+it("every country has a flag, and the flags have their licence", () => {
+  expect(codes.filter((iso3) => !existsSync(at(`flags/${iso3}.svg`)))).toEqual([]);
+  expect(existsSync(at("licences/flag-icons.txt"))).toBe(true);
+});

@@ -61,18 +61,35 @@ export default function Method({ core }: { core: Core }) {
           <li>We show no flight routes, because we found no free and current source for all of Asia. The best-known open list stopped in 2014.</li>
         </ul>
       </Panel>
+      <Panel icon="lightbulb" title="Culture tips" className="wide">
+        <ul>
+          <li>They are things that can surprise a newcomer. They never change the score.</li>
+          <li>Each tip is in our own words and links to its source. Manners come mostly from <a href="https://en.wikivoyage.org/">Wikivoyage</a>, a travel guide that volunteers write (<a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>, and so are the tips we took from it). Most rules of law come from the <a href="https://www.gov.uk/foreign-travel-advice">UK government’s travel advice</a> (Open Government Licence v3.0).</li>
+          <li>People and places differ, so a tip says what is common, not what everyone does. Where we found no source we trust, for example about tipping, we say nothing.</li>
+          <li>They are not legal advice, and laws change. Read the official advice before you travel.</li>
+        </ul>
+      </Panel>
+      <Panel icon="triangle-alert" title="Take care" className="wide">
+        <ul>
+          <li>These are warnings about theft, scams and places to stay out of. They never change the score.</li>
+          <li>All of them come from one source, the <a href="https://www.gov.uk/foreign-travel-advice">UK government’s travel advice</a> (Open Government Licence v3.0), in our own shorter words. It is written for British travellers, so check what your own government says too.</li>
+          <li>“Do not go” is where it advises against all travel. “Only go if you must” is where it advises against all but essential travel. We shorten long lists of places, so read the official page for the exact borders.</li>
+          <li>Safety can change in a day and we check by hand. When the last check is more than 30 days old, the page says so.</li>
+          <li>A country with few warnings is not proven safe, and most visits to a country with many go well.</li>
+        </ul>
+      </Panel>
       <Panel icon="search" title="Find my three">
         <ul>
           <li>It takes the three highest scores with your weights, after your price limit and the countries you turned down.</li>
           <li>“For” names topics where a country is in the best third, and prices at least 20% below the middle country. “Against” names topics in the lower half, prices at least 25% above the middle country, and prices that rose 10% or more in a year.</li>
-          <li>It does not know about wars, visas, jobs or laws.</li>
+          <li>It does not know about wars, visas, jobs or laws. The official travel warning stands under each country, but it does not change the list.</li>
         </ul>
       </Panel>
       <Panel icon="landmark" title="Sources and licences">
       <ul>{manifest.sources.map((s) => <li key={s.name}><a href={s.url}>{s.name}</a>: {s.licence}</li>)}</ul>
       <p><Link to={{ pathname: "/changes", search }}>What changed in the data</Link></p>
       <p>Data built on {manifest.build_date}. Scoring limits version {manifest.goalpost_version}.</p>
-      <p>Icons: <a href="./licences/lucide.txt">Lucide</a> (ISC licence). <a href="./licences/third-party.md">Licences of the code libraries</a>. Map shapes: Natural Earth (public domain).</p>
+      <p>Icons: <a href="./licences/lucide.txt">Lucide</a> (ISC licence). Flags: <a href="./licences/flag-icons.txt">flag-icons</a> (MIT licence); for Afghanistan it is the flag that the United Nations uses. <a href="./licences/third-party.md">Licences of the code libraries</a>. Map shapes: Natural Earth (public domain).</p>
       </Panel>
       <Panel icon="layers" title="How it was built" className="wide">
         <p>A Python program downloads the data, checks it, scores it and tests the forecasts. This site then shows the result in the browser, with no server. It is a portfolio project, built with Claude, an AI coding assistant, under the owner’s direction. Claude also wrote the country texts and checked them against the linked sources. No human expert has checked them.</p>

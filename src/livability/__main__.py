@@ -5,6 +5,7 @@ from __future__ import annotations
 import argparse
 import json
 import sys
+import time
 from datetime import date
 from pathlib import Path
 
@@ -37,7 +38,14 @@ def write_json(path: Path, data) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     temp = path.with_suffix(".tmp")
     temp.write_text(text + "\n", encoding="utf-8", newline="\n")
-    temp.replace(path)
+    for wait in (0.1, 0.5, 2, None):  # Windows can lock a new file for a moment
+        try:
+            temp.replace(path)
+            return
+        except PermissionError:
+            if wait is None:
+                raise
+            time.sleep(wait)
 
 
 def load_goalposts(obs) -> dict:

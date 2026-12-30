@@ -4,7 +4,7 @@ Thinking of living in Asia? This site scores 47 countries and territories from 0
 education, environment, and safety and infrastructure. Say what matters to you and get three to look into,
 with reasons for and against.
 
-**[Open the site](https://asia-livability.vercel.app)** · [How it works](#how-it-works) · [Limits](#limits)
+**[Open the site](https://asia-livability.vercel.app)** · [One-minute demo and review](platform-review/) · [How it works](#how-it-works) · [Limits](#limits)
 
 ![A globe with the countries of Asia raised and coloured by score, beside sliders and a ranked list](docs/images/home.png)
 
@@ -24,7 +24,7 @@ site says so where it matters.
 |---|---|
 | Explore | A globe with Asia raised from it. Play the years from 2000 to 2025, colour it by any topic, and move five sliders to say what matters to you |
 | Find | Three countries that fit your weights and price limit, with reasons for and against, to copy or print |
-| Country | Picture, landmarks and short history; currency, exchange rate, cost of living and a money converter; score, topics, trend, and the year of every figure |
+| Country | Picture, landmarks and short history; culture tips, such as where nobody tips; warnings about theft, scams and places to stay out of; currency, exchange rate, cost of living and a money converter; score, topics, trend, and the year of every figure |
 | Compare | A setting for 2, 3 or 4 countries, or one country then and now |
 | Places | Cities, airports and landmarks in each country, a map, and the distance between two airports |
 | Forecast | Five years ahead, with a range and how often that range was right |
@@ -66,6 +66,7 @@ stay in place. A wrong value inside that range is not caught. Large yearly jumps
 | `web/` | Website, its data and browser tests |
 | `tests/` | Python tests |
 | `schemas/`, `config/`, `config.yaml` | File rules, fixed limits, countries and weights |
+| `platform-review/` | A review of every section: checklist, short videos, screenshots and a demo |
 | `docs/` | Decisions, current state, reviews and test results. `docs/history/` holds old plans |
 | `archive/` | The first version (Streamlit app and cloud setup), no longer used |
 
@@ -141,6 +142,9 @@ after they pass. Results: [docs/finalization/TEST_RESULTS.md](docs/finalization/
 | Wikimedia Commons | Photos, made smaller | Shown with each photo |
 | Natural Earth | Map shapes | Public domain |
 | [Lucide](https://lucide.dev) | Icons | ISC, notice in `web/public/licences/` |
+| [flag-icons](https://github.com/lipis/flag-icons) | Flags | MIT, notice in `web/public/licences/` |
+| [Wikivoyage](https://en.wikivoyage.org/) | Culture tips about manners | CC BY-SA 4.0, and so are the tips taken from it |
+| [UK travel advice](https://www.gov.uk/foreign-travel-advice) | Culture tips about law, and all warnings | Open Government Licence v3.0 |
 
 No licence has been chosen yet for the code. The data and photos keep their own licences.
 

@@ -323,3 +323,18 @@ def test_an_unusable_reply_is_not_kept_for_the_day(tmp_path, monkeypatch):
     with pytest.raises(sources.SourceError):
         sources.fetch("https://example.org", target, lambda text: sources.check_rows("a", 0, {}))
     assert not target.exists()
+
+
+def test_a_briefly_locked_file_is_written_on_a_later_try(tmp_path, monkeypatch):
+    # On Windows a virus scanner can hold a new file for a moment.
+    real, tries = pathlib.Path.replace, []
+
+    def locked_twice(self, target):
+        tries.append(target)
+        if len(tries) < 3:
+            raise PermissionError("locked")
+        return real(self, target)
+
+    monkeypatch.setattr(pathlib.Path, "replace", locked_twice)
+    main.write_json(tmp_path / "a.json", {"ok": 1})
+    assert json.loads((tmp_path / "a.json").read_text(encoding="utf-8")) == {"ok": 1}
