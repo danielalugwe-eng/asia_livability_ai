@@ -27,7 +27,7 @@ npx.cmd --prefix web playwright install chromium
 node platform-review/review.mjs
 ```
 
-It takes about two minutes and replaces the old videos, screenshots and checklist. Give another address to review a local
+It takes about three minutes and replaces the old videos, screenshots and checklist. Give another address to review a local
 build: `node platform-review/review.mjs http://localhost:4173/`. It ends with an error if a check fails.
 
 Then ask an AI agent to follow `AGENT.md`, so that someone other than the program looks at the pictures.

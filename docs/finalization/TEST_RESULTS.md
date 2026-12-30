@@ -116,3 +116,9 @@ Run the browser suite with nothing else heavy open. Three tests at a time overlo
 124 Python tests and 171 site tests passed. Browser tests: 108 of 109 passed in the full run. One failed because the test looked at the old page during the first 80 milliseconds after a click. The test now waits for the new page, and passed five times in a row. The full run was not repeated, because only that test changed.
 
 Two separate AI reviewers checked 469 food facts against their sources: 101 were corrected and 57 removed. Not checked: the illness text by a health professional.
+
+## Fair words (2026-12-30)
+
+133 Python tests, 171 site tests and 109 of 109 browser tests passed (Chromium, two at a time, 10.5 minutes).
+
+The ethics and compliance agent read every text about the countries. Its first answer was "not accepted": some softer texts hid dangers to life. After the corrections it accepted them. Then the order of the advice changed for China, North Korea, Singapore and Georgia, as it had asked; the words stayed the same. Details and what it did not check: `../../compliance/VERDICT.md`.

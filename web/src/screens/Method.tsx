@@ -81,8 +81,8 @@ export default function Method({ core }: { core: Core }) {
       </Panel>
       <Panel icon="triangle-alert" title="Take care" className="wide">
         <ul>
-          <li>These are warnings about crime, roads, nature, health and places to stay out of. They never change the score.</li>
-          <li>All of them come from one source, the <a href="https://www.gov.uk/foreign-travel-advice">UK government’s travel advice</a> (Open Government Licence v3.0), in our own shorter words. It is written for British travellers, so check what your own government says too.</li>
+          <li>This is advice on belongings, roads, nature, health and places to stay out of. It never changes the score, and it is no judgement of a country or its people. The advice on belongings and personal safety is the same for every country.</li>
+          <li>The warnings come from one source, the <a href="https://www.gov.uk/foreign-travel-advice">UK government’s travel advice</a> (Open Government Licence v3.0), in our own shorter words. We added some general travel advice of our own, such as to keep your drink with you. The source is written for British travellers, so check what your own government says too.</li>
           <li>“Do not go” is where it advises against all travel. “Only go if you must” is where it advises against all but essential travel. We shorten long lists of places, so read the official page for the exact borders.</li>
           <li>Safety can change in a day and we check by hand. When the last check is more than 30 days old, the page says so.</li>
           <li>A country with few warnings is not proven safe, and most visits to a country with many go well.</li>
@@ -112,7 +112,12 @@ export default function Method({ core }: { core: Core }) {
         </ul>
       </Panel>
       <Panel icon="landmark" title="Sources and licences">
-      <ul>{manifest.sources.map((s) => <li key={s.name}><a href={s.url}>{s.name}</a>: {s.licence}</li>)}</ul>
+      <ul>{manifest.sources.map((s) => <li key={s.name}><a href={s.url}>{s.name}</a>: {s.licence}</li>)}
+        <li><a href="https://www.gov.uk/foreign-travel-advice">UK government travel advice</a>: contains public sector information licensed under the <a href="https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/">Open Government Licence v3.0</a></li>
+        <li><a href="https://power.larc.nasa.gov/">NASA POWER</a>: usual weather, from the NASA Langley Research Center POWER Project</li>
+        <li><a href="https://en.wikivoyage.org/">Wikivoyage</a>: culture tips and food; <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></li>
+        <li><a href="https://www.nhs.uk/">NHS</a>, <a href="https://travelhealthpro.org.uk/">TravelHealthPro</a> and other health pages: facts in our own words, each with a link beside it</li>
+      </ul>
       <p><Link to={{ pathname: "/changes", search }}>What changed in the data</Link></p>
       <p>Data built on {manifest.build_date}. Scoring limits version {manifest.goalpost_version}.</p>
       <p>Icons: <a href="./licences/lucide.txt">Lucide</a> (ISC licence). Flags: <a href="./licences/flag-icons.txt">flag-icons</a> (MIT licence); for Afghanistan it is the flag that the United Nations uses. <a href="./licences/third-party.md">Licences of the code libraries</a>. Map shapes: Natural Earth (public domain).</p>

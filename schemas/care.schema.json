@@ -38,7 +38,7 @@
               "required": ["topic", "text", "source_url"],
               "properties": {
                 "topic": {
-                  "enum": ["Theft", "Robbery", "Scams", "Taxis", "Transport", "Airport", "At night", "Drinks", "Sexual assault", "Violence", "Kidnapping", "Arrest", "Protests", "Conflict", "Landmines", "Outdoors", "Photos", "Places", "Closed areas", "Roads", "Nature", "Health"]
+                  "enum": ["Official advice", "Belongings", "Personal safety", "Payments", "Documents", "Job offers", "Local law", "Taxis", "Transport", "Airport", "Drinks", "Protests", "Conflict", "Landmines", "Outdoors", "Photos", "Places", "Closed areas", "Roads", "Nature", "Health"]
                 },
                 "text": { "type": "string", "minLength": 10, "maxLength": 200 },
                 "source_url": { "type": "string", "pattern": "^https://" }

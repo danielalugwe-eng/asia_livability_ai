@@ -1,0 +1,14 @@
+{
+  "about": "Patterns that must not appear in the texts about countries. Rules: compliance/AGENT.md. Checked by tests/test_fair_words.py.",
+  "blocked": [
+    "thie(f|ves)", "steal\\w*", "stolen", "snatch\\w*", "pickpocket\\w*", "mugg\\w*", "robb\\w*", "carjack\\w*",
+    "gangs?", "criminals", "murder\\w*", "rap(e|ist)\\w*", "scams?", "scammers?", "fraud\\w*", "extort\\w*",
+    "(street|petty|violent) crimes?", "crime (is|has) (low|high|common|rare|gone|a risk)",
+    "dirty", "filthy", "unclean", "backward", "primitive", "uncivili[sz]ed", "savages?", "third[- ]world", "uneducated", "weird",
+    "(dangerous|bad|poor|reckless) (drivers?|driving)", "driving (is|standards)", "know (little|nothing)", "jokes? at"
+  ],
+  "same_everywhere": {
+    "Belongings": "Be careful with your belongings, as in any busy place.",
+    "Personal safety": "In the evening, stay in well-lit places and arrange your way home in advance."
+  }
+}

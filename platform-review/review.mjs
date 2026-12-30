@@ -17,8 +17,8 @@ const DESK = { viewport: { width: 1600, height: 830 }, deviceScaleFactor: 1.5 };
 const PHONE = { viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true };
 
 const data = async (file) => (await fetch(`${SITE}data/${file}`)).json();
-const [manifest, scores, money, quality, forecasts, indicators, changes, japan, culture, care, life, climate] = await Promise.all(
-  ["manifest.json", "scores/scores.json", "money.json", "quality.json", "forecasts/forecasts.json", "scores/indicators.json", "changes.json", "countries/JPN.json", "culture.json", "care.json", "life.json", "climate/IDN.json"].map(data));
+const [manifest, scores, money, quality, forecasts, indicators, changes, japan, culture, care, life, climate, food, thaiWeather] = await Promise.all(
+  ["manifest.json", "scores/scores.json", "money.json", "quality.json", "forecasts/forecasts.json", "scores/indicators.json", "changes.json", "countries/JPN.json", "culture.json", "care.json", "life.json", "climate/IDN.json", "food.json", "climate/THA.json"].map(data));
 const name = (iso3) => manifest.countries[iso3];
 const LATEST = manifest.latest_year;
 const TOPICS = ["health", "economy", "education", "environment", "safety_infra"];
@@ -121,6 +121,12 @@ const SECTIONS = [
       await step("Every culture tip shows its source", { look: tips, check: () => until(culture.countries.JPN.tips.map((t) => t.source_url).join(" "), async () => (await tips.locator("a").evaluateAll((all) => all.map((a) => a.href))).join(" ")).then((r) => ({ expected: `${culture.countries.JPN.tips.length} tips with the right links`, seen: r.ok ? `${culture.countries.JPN.tips.length} tips with the right links` : r.seen, ok: r.ok })) });
       const warnings = panel(page, "Take care");
       await step("Every warning shows its source", { look: warnings, check: () => until(care.countries.JPN.cautions.map((c) => c.source_url).join(" "), async () => (await warnings.locator(".tips a").evaluateAll((all) => all.map((a) => a.href))).join(" ")).then((r) => ({ expected: `${care.countries.JPN.cautions.length} warnings with the right links`, seen: r.ok ? `${care.countries.JPN.cautions.length} warnings with the right links` : r.seen, ok: r.ok })) });
+      const kind = "Be careful with your belongings, as in any busy place.";
+      await step("The advice is calm, and the same for every country", { look: warnings, check: async () => {
+        const all = Object.values(care.countries);
+        const same = all.filter((c) => c.cautions.some((w) => w.text === kind)).length;
+        return until(`“${kind}” for ${all.length} of ${all.length} countries`, async () => ((await text(warnings)).includes(kind) ? `“${kind}” for ${same} of ${all.length} countries` : "not on the page"));
+      } });
       await step("The flag stands beside the name", { look: page.locator("h1"), check: () => until("Japan's flag, drawn", async () => (await page.locator('h1 img.flag[src$="flags/JPN.svg"]').evaluateAll((all) => all.some((i) => i.complete && i.naturalWidth > 0))) ? "Japan's flag, drawn" : "no flag") });
       const rate = money.countries.find((c) => c.iso3 === "JPN").rate;
       const box = panel(page, "Money and cost of living").locator(":scope > .converter");
@@ -132,6 +138,30 @@ const SECTIONS = [
       const life = indicators.filter((r) => r.iso3 === "JPN" && r.indicator === "SP.DYN.LE00.IN" && r.status === "real").at(-1);
       const row = page.getByRole("region", { name: "Newest figures" }).getByRole("row", { name: /Life expectancy/ });
       await step("Each figure shows its own year", { look: row, check: () => until(`${Number(life.value.toFixed(1))} years ${life.year}`, () => text(row), has) });
+    },
+  },
+  {
+    id: "food", title: "Food and water", use: "See what people eat, if the tap water is safe, and who to call when a meal makes you ill.", path: "#/country/THA",
+    async run(page, step) {
+      const box = page.locator(".food");
+      await box.waitFor();
+      const thai = food.countries.THA;
+      const facts = `${thai.facts.length} facts with the right links`;
+      const about = (topic) => thai.facts.find((f) => f.topic === topic).text;
+      const dish = box.locator(".dish");
+      const water = box.locator(":scope > .tips");
+      await step("A known dish has its picture", { look: dish, check: () => until(thai.photo.dish, () => dish.locator("img").evaluate((i) => (i.complete && i.naturalWidth > 200 ? i.alt : "no picture"))) });
+      await step("Every food fact shows its source", { look: water, check: () => until(thai.facts.map((f) => f.source_url).sort().join(" "), async () => (await box.locator(".tips a").evaluateAll((all) => all.map((a) => a.href))).sort().join(" ")).then((r) => ({ expected: facts, seen: r.ok ? facts : r.seen, ok: r.ok })) });
+      const call = water.locator("li", { hasText: "Emergency" });
+      await step("The ambulance number is shown", { look: call, check: () => until(about("Emergency"), () => text(call), has).then((r) => ({ ...r, seen: r.ok ? r.expected : r.seen })) });
+      const danger = box.locator(".danger");
+      await step("The signs of danger are open, not hidden", { look: danger, check: () => until("Get help at once, each line with a source", async () => {
+        const lines = danger.locator("li");
+        const count = await lines.count();
+        return (await danger.isVisible()) && count > 0 && (await lines.locator("a").count()) === count ? `${await text(danger.getByRole("heading"))}, each line with a source` : `${count} lines`;
+      }) });
+      const limit = box.locator("p.source").last();
+      await step("It says that it is not medical advice", { look: limit, check: () => until("General information, not medical advice.", () => text(limit), has).then((r) => ({ ...r, seen: r.ok ? r.expected : r.seen })) });
     },
   },
   {
@@ -155,6 +185,29 @@ const SECTIONS = [
       await step("The list can be copied, with its warning", {
         target: copy, look: page.locator(".take"), action: (mouse) => mouse.click(copy),
         check: () => until("copied, with the warning", async () => { const t = await page.evaluate(() => navigator.clipboard.readText()); return t.includes("not advice") && t.includes(name(before)) === false ? "copied, with the warning" : t || "nothing copied"; }),
+      });
+    },
+  },
+  {
+    id: "check", title: "Check my list", use: "Paste names from a friend or a video, and see which places stay inside your limits.", path: "#/find/check",
+    async run(page, step) {
+      const names = page.getByRole("textbox");
+      const go = page.getByRole("button", { name: "Check these places" });
+      const card = (place) => page.locator(".fit", { has: page.getByRole("heading", { name: place, exact: true }) });
+      const cards = page.locator(".cards");
+      // Chiang Mai lies at 18.79 north, 98.98 east. The weather file is read here again, apart from the site's code.
+      const [, [warm]] = Object.entries(thaiWeather.places).map(([at, w]) => [at.split(",").map(Number), w]).sort(([a], [b]) => Math.hypot(a[0] - 18.79, a[1] - 98.98) - Math.hypot(b[0] - 18.79, b[1] - 98.98))[0];
+      const tooWarm = (most) => warm.filter((t) => t > most).length;
+      await step("Three pasted places are checked", {
+        target: page.locator(".panel.paste"), look: cards, act: 1.2,
+        async action(mouse) { await mouse.click(names); await names.pressSequentially("Da Lat, Vietnam\nChiang Mai\nBandung", { delay: 25 }); await mouse.click(go); },
+        check: () => until("Da Lat, Chiang Mai, Bandung", async () => (await cards.locator("h3").allInnerTexts()).join(", ")),
+      });
+      await step("It says why Chiang Mai does not fit", { look: card("Chiang Mai"), check: () => until(`Outside your limits: too warm in ${tooWarm(24)} of 12 months`, async () => `${await text(card("Chiang Mai").locator(".verdict"))}: ${(await text(card("Chiang Mai"))).match(/too warm in \d+ of 12 months/)?.[0]}`) });
+      const limit = page.getByLabel("Never warmer than");
+      await step("A wider limit changes the answer", {
+        target: limit, look: card("Chiang Mai"), action: async (mouse) => { await mouse.point(limit); await limit.selectOption("30"); },
+        check: () => until(tooWarm(30) ? "Outside your limits" : care.countries.THA.stay_out.length ? "Within your limits, but read the travel advice first" : "Within your limits", () => text(card("Chiang Mai").locator(".verdict"))),
       });
     },
   },
@@ -246,6 +299,27 @@ const SECTIONS = [
     },
   },
   {
+    id: "money", title: "Money", use: "Change popular money into Asian money and back, with the date of the rate.", path: "#/money",
+    async run(page, step) {
+      const box = page.locator(".panel.exchange");
+      const amount = page.getByLabel("Amount");
+      const [from, to] = ["From", "To"].map((label) => page.getByRole("combobox", { name: label, exact: true }));
+      const result = box.locator(".result b");
+      const [euro, baht] = [money.popular.find((c) => c.code === "EUR").rate, money.countries.find((c) => c.code === "THB").rate];
+      const near = (seen, want) => { const n = (t) => Number(String(t).replace(/[^\d.]/g, "")); return String(seen).slice(-3) === want.slice(-3) && Math.abs(n(seen) - n(want)) < 0.01; };
+      const round = (n, code) => `${n.toLocaleString("en", { minimumFractionDigits: 2, maximumFractionDigits: 2 })} ${code}`;
+      await step("250 euros in Thai baht", {
+        target: box, look: box, act: 1,
+        async action(mouse) { await mouse.click(amount); await amount.fill(""); await amount.pressSequentially("250", { delay: 80 }); await mouse.point(from); await from.selectOption("EUR"); await mouse.point(to); await to.selectOption("THB"); },
+        check: () => until(round((250 / euro) * baht, "THB"), () => text(result), near),
+      });
+      const swap = box.getByRole("button", { name: "Swap" });
+      await step("Swap turns it round", { target: swap, look: box, action: (mouse) => mouse.click(swap), check: () => until(round((250 / baht) * euro, "EUR"), () => text(result), near) });
+      const source = box.locator(".source");
+      await step("The date of the rate is shown", { look: source, check: () => until(`rates of ${money.rates_date}`, () => text(source), has).then((r) => ({ ...r, seen: r.ok ? r.expected : r.seen })) });
+    },
+  },
+  {
     id: "forecast", title: "Forecast", use: "See where a score could go in five years, and how sure that is.", path: "#/forecast",
     async run(page, step) {
       const choose = page.getByRole("combobox", { name: "Country" });
@@ -272,6 +346,8 @@ const SECTIONS = [
       await step("Missing data is admitted", { look: gaps, check: () => until(`${quality.omitted.length} old series are left out`, () => text(gaps), has) });
       const sources = panel(page, "Sources and licences");
       await step("Every source has a link and a licence", { look: sources, check: () => until(`${manifest.sources.length} sources`, async () => { const all = await text(sources); return `${manifest.sources.filter((s) => all.includes(`${s.name}: ${s.licence}`.replace(/\s+/g, " "))).length} sources`; }) });
+      const credits = ["UK government travel advice", "Open Government Licence v3.0", "NASA POWER", "Wikivoyage", "NHS", "TravelHealthPro"];
+      await step("Advice, weather and health sources are credited too", { look: sources, check: () => until(credits.join(", "), async () => { const all = await text(sources); return credits.filter((c) => all.includes(c)).join(", "); }) });
     },
   },
   {
@@ -314,6 +390,7 @@ const reports = [];
 async function review(section) {
   const i = SECTIONS.indexOf(section);
   const log = [];
+  const begun = Date.now();
   const id = `${String(i + 1).padStart(2, "0")}-${section.id}`;
   const context = await browser.newContext({ ...(section.device ?? DESK), permissions: ["clipboard-read", "clipboard-write"] });
   const page = await context.newPage();
@@ -345,28 +422,37 @@ async function review(section) {
   checks.push({ caption: "No serious accessibility fault (axe)", expected: "none", seen: serious.length ? serious.map((v) => v.id).join(", ") : "none", ok: !serious.length });
   await context.close();
   reports[i] = { ...section, id, number: i + 1, checks, steps: recorder.steps };
-  console.log(log.join("\n"));
+  console.log(`${log.join("\n")}\n       ${section.title} took ${Math.round((Date.now() - begun) / 1000)} seconds`);
 }
-// The moving globe needs the whole computer. The lighter sections are recorded three at a time.
+// The moving globe needs the whole computer. The lighter sections are recorded four at a time, the longest first.
+const LONG = ["country", "move", "phone", "compare"];
 await review(SECTIONS[0]);
-const queue = SECTIONS.slice(1);
-await Promise.all([1, 2, 3].map(async () => { while (queue.length) await review(queue.shift()); }));
+const queue = SECTIONS.slice(1).sort((a, b) => LONG.includes(b.id) - LONG.includes(a.id));
+await Promise.all([1, 2, 3, 4].map(async () => { while (queue.length) await review(queue.shift()); }));
 
 const passed = reports.flatMap((r) => r.checks).filter((c) => c.ok).length;
 const total = reports.flatMap((r) => r.checks).length;
-const studio = await openStudio(browser);
-const clip = async (make) => { await studio.start(); await make(); return studio.finish(); };
+const recorded = Date.now();
+const clip = async (studio, make) => { await studio.start(); await make(); return studio.finish(); };
 const day = new Date().toISOString().slice(0, 10);
-const joined = [await clip(() => studio.card([["Asia Livability", 54, "#ffffff"], [`Review of ${SECTIONS.length} sections, ${day}`, 28, "#b9cbd0"], ["Speeded up. Waiting time is cut.", 22, "#b9cbd0"]], 1.4))];
-for (const report of reports) {
-  const film = await clip(async () => {
+// Every clip stands alone, so three studios make them at the same time. The order of the film does not change.
+const jobs = [
+  (studio) => studio.card([["Asia Livability", 54, "#ffffff"], [`Review of ${SECTIONS.length} sections, ${day}`, 28, "#b9cbd0"], ["Speeded up. Waiting time is cut.", 22, "#b9cbd0"]], 1.4),
+  ...reports.map((report) => async (studio) => {
     for (const [k, step] of report.steps.entries()) await studio.step({ ...step, section: `${report.number} ${report.title}` }, [k / report.steps.length, (k + 1) / report.steps.length]);
-  });
-  writeFileSync(`${HERE}videos/${report.id}.mp4`, mp4(film));
-  report.length = seconds(film.samples);
-  joined.push(film);
+  }),
+  (studio) => studio.card([[`${passed} of ${total} checks passed`, 54, passed === total ? "#7fe0a3" : "#ff8f8f"], [SITE.replace(/^https?:\/\/|\/$/g, ""), 28, "#b9cbd0"]], 1.8),
+];
+const joined = [];
+const waiting = [...jobs.keys()];
+await Promise.all([1, 2, 3].map(async () => {
+  const studio = await openStudio(browser);
+  while (waiting.length) { const n = waiting.shift(); joined[n] = await clip(studio, () => jobs[n](studio)); }
+}));
+for (const [i, report] of reports.entries()) {
+  writeFileSync(`${HERE}videos/${report.id}.mp4`, mp4(joined[i + 1]));
+  report.length = seconds(joined[i + 1].samples);
 }
-joined.push(await clip(() => studio.card([[`${passed} of ${total} checks passed`, 54, passed === total ? "#7fe0a3" : "#ff8f8f"], [SITE.replace(/^https?:\/\/|\/$/g, ""), 28, "#b9cbd0"]], 1.8)));
 if (joined.some((f) => !f.config.equals(joined[0].config))) throw new Error("The clips have different settings and cannot be joined");
 const demo = { config: joined[0].config, samples: joined.flatMap((f) => f.samples) };
 writeFileSync(HERE + "demo.mp4", mp4(demo));
@@ -388,5 +474,5 @@ ${r.checks[0].file ? `[![${r.title}](${r.checks.findLast((c) => c.file).file})](
 |---|---|---|---|---|
 ${r.checks.map((c) => `| ${c.ok ? "✅" : "❌"} | ${c.caption} | ${cell(c.expected)} | ${cell(c.seen)} | ${c.file ? `[Open](${c.file})` : "Checked by program"} |`).join("\n")}
 `).join("\n")}`);
-console.log(`\n${passed} of ${total} checks passed. Demo: ${seconds(demo.samples).toFixed(0)} seconds. Took ${Math.round((Date.now() - started) / 1000)} seconds.`);
+console.log(`\n${passed} of ${total} checks passed. Demo: ${seconds(demo.samples).toFixed(0)} seconds. Took ${Math.round((Date.now() - started) / 1000)} seconds, ${Math.round((recorded - started) / 1000)} of them for the checks.`);
 process.exitCode = passed === total ? 0 : 1;

@@ -68,6 +68,7 @@ stay in place. A wrong value inside that range is not caught. Large yearly jumps
 | `web/` | Website, its data and browser tests |
 | `tests/` | Python tests |
 | `schemas/`, `config/`, `config.yaml` | File rules, fixed limits, countries and weights |
+| `compliance/` | The ethics and compliance agent: rules for fair words about every country, and its last verdict |
 | `platform-review/` | A review of every section: checklist, short videos, screenshots and a demo |
 | `docs/` | Decisions, current state, reviews and test results. `docs/history/` holds old plans |
 | `archive/` | The first version (Streamlit app and cloud setup), no longer used |

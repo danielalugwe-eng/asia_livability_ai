@@ -100,7 +100,7 @@ const care = z.strictObject({
     advice_url: url,
     stay_out: z.array(z.strictObject({ advice: z.enum(["all", "essential"]), where: z.string() })),
     cautions: z.array(z.strictObject({
-      topic: z.enum(["Theft", "Robbery", "Scams", "Taxis", "Transport", "Airport", "At night", "Drinks", "Sexual assault", "Violence", "Kidnapping", "Arrest", "Protests", "Conflict", "Landmines", "Outdoors", "Photos", "Places", "Closed areas", "Roads", "Nature", "Health"]),
+      topic: z.enum(["Official advice", "Belongings", "Personal safety", "Payments", "Documents", "Job offers", "Local law", "Taxis", "Transport", "Airport", "Drinks", "Protests", "Conflict", "Landmines", "Outdoors", "Photos", "Places", "Closed areas", "Roads", "Nature", "Health"]),
       text: z.string(), source_url: url,
     })),
   })),

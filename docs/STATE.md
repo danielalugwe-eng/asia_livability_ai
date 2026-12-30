@@ -11,7 +11,9 @@
   Five countries have a written analysis; the others show strengths, weaknesses and gaps worked out from the figures.
 - **Culture tips:** 3 to 6 for each of the 47 countries, each with its source, in `web/public/data/culture.json`.
   A separate AI reviewer checked them. Laws change, so check the ones marked Law twice a year.
-- **Warnings ("Take care"):** crime, roads, nature, health and places to stay out of, for all 47 countries, in `web/public/data/care.json`.
+- **Fair words:** no text may speak badly of a country or its people. The rules and the ethics and compliance agent: `../compliance/AGENT.md`;
+  its last answer: `../compliance/VERDICT.md`. `tests/test_fair_words.py` blocks the words in `config/fair_words.json`. Run the agent before each release that changes a text.
+- **Advice ("Take care"):** belongings, roads, nature, health and places to stay out of, for all 47 countries, in `web/public/data/care.json`.
   One source: the UK government's travel advice. A separate AI reviewer checked them. They never change the score.
 - **Money:** currency for all 47, exchange rate for 45, price level for 45 (four of them from 2021 and marked old),
   inflation for 41, food cost for 40. The calculator adds 11 popular currencies from outside Asia.
