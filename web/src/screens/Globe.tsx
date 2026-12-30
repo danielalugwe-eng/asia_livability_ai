@@ -274,7 +274,7 @@ const EMPTY: Mark = { height: null, colour: null };
 const NONE: MapName[] = [];
 
 export default function Globe({ marks, focus = [], hovered = null, names = NONE, onPick, onHover, onReady, onLost, shift = 0 }: GlobeProps) {
-  const texture = useMemo(() => paint(matchMedia("(max-width: 899px)").matches ? 2048 : 4096), []);
+  const texture = useMemo(() => paint(2048), []); // at 4096 Firefox and WebKit drew a black sea on an Intel graphics chip
   useEffect(() => () => texture.dispose(), [texture]);
   const layer = useRef<HTMLDivElement>(null);
   const glow = useMemo(() => ({ c: { value: new Color("#5FC3CE") } }), []);

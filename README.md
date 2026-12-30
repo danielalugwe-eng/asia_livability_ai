@@ -158,4 +158,4 @@ No licence has been chosen yet for the code. The data and photos keep their own 
 - No flight routes are shown: we found no free and current source. Flying times are estimates from the distance.
 - Histories and landmarks were checked on 2026-12-29 and are not updated by themselves. Many rest mainly on Wikipedia.
 - Five countries have a written analysis. The others show strengths, weaknesses and gaps worked out from the figures.
-- Not tested on real phones, in real Safari or with a screen reader.
+- Tested in Chromium, Firefox and WebKit on one Windows computer. Not tested on real phones, in real Safari or with a screen reader.

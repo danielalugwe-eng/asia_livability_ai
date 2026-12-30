@@ -13,8 +13,8 @@
   inflation for 41, food cost for 40.
 - **Places:** 3,020 cities and 1,098 airports. No flight routes: no free and current source was found.
 - **Reviews:** `finalization/QA_REVIEW.md`. **Tests:** `finalization/TEST_RESULTS.md`.
-- **Publishing:** `.github/workflows/pages.yml` publishes `main` after CI passes. In the GitHub settings,
-  Pages must have "GitHub Actions" as its source.
+- **Publishing:** Vercel (free plan) builds the `web` folder and publishes every push to `main`. It does not wait for
+  the tests on GitHub, so run them first.
 
 ## Keeping it fresh
 
@@ -32,6 +32,7 @@
 - The site downloads `indicators.json` (2.9 MB, 197 kB compressed) on the first visit.
 - No licence chosen for the code. Only direct Python packages are pinned.
 - scikit-learn 1.4.2 has a known advisory (CVE-2024-5206) in a class this project does not use.
-- Not tested: real phones, real Safari, a screen reader, and whether five real people find it useful.
+- GitHub's checks have not run yet: on 2026-12-29 GitHub refused to start them because of a billing lock on the account.
+- Not tested: real phones, real Safari (only its engine, WebKit, on Windows), a screen reader, and whether five real people find it useful.
 
 Older plans and the first audit are in `history/`.

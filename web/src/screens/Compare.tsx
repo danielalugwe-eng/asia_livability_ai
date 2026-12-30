@@ -57,8 +57,8 @@ export default function Compare({ core }: { core: Core }) {
     <>
       <h1>Compare</h1>
       <p className="lead">Put countries side by side, or one country beside its own past.</p>
-      <fieldset className="panel choose">
-        <legend>What to compare</legend>
+      <div className="panel choose" role="group" aria-labelledby={`${id}title`}>
+        <h2 id={`${id}title`} className="choose-title">What to compare</h2>
         <label className="pill"><input type="radio" name={id} checked={!then} onChange={() => set({ mode: null })} /> Countries in the same year</label>
         <label className="pill"><input type="radio" name={id} checked={then} onChange={() => set({ mode: "then" })} /> One country, then and now</label>
         {!then && (
@@ -74,7 +74,7 @@ export default function Compare({ core }: { core: Core }) {
         ))}
         {then && <YearSelect years={years} value={earlier} label="Then" onChange={(y) => set({ y0: String(y) })} />}
         <YearSelect years={years} value={selected} label={then ? "Now" : "Year"} onChange={(y) => set({ y: String(y) })} />
-      </fieldset>
+      </div>
       {rows.length < 2 ? <p className="hint">Choose {then ? "a country" : "at least two countries"}.</p> : (
         <div className="grid">
           <Panel icon="scale" title="Side by side">

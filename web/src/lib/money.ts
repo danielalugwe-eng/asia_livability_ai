@@ -6,6 +6,13 @@ export type MoneyRow = Money["countries"][number];
 
 export const moneyOf = (core: Core, iso3: string): MoneyRow | undefined => core.money?.countries.find((r) => r.iso3 === iso3);
 
+/** "12.5", "12,5" and "1,200" are all understood. Null when it is not a number, zero or more. */
+export function parseAmount(text: string): number | null {
+  const typed = text.trim();
+  const plain = /^\d{1,3}(,\d{3})+(\.\d*)?$/.test(typed) ? typed.replaceAll(",", "") : typed.replace(",", ".");
+  return /^(\d+\.?\d*|\.\d+)$/.test(plain) ? Number(plain) : null;
+}
+
 export const amount = (value: number) =>
   value.toLocaleString("en", value >= 100_000 ? { maximumFractionDigits: 0 } : value >= 1 ? { minimumFractionDigits: Number.isInteger(value) ? 0 : 2, maximumFractionDigits: 2 } : { maximumSignificantDigits: 3 });
 

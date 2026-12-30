@@ -236,7 +236,7 @@ dd { margin: 0; }
 
 /* Other screens */
 .choose { display: flex; flex-wrap: wrap; gap: 12px 16px; align-items: end; }
-fieldset.choose legend { float: left; width: 100%; font-weight: 650; }
+.choose-title { flex: 1 1 100%; font-size: 1rem; font-weight: 650; }
 .pill { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px; border: 1px solid var(--control); border-radius: 999px; cursor: pointer; transition: background 160ms; }
 .pill:hover, .pill:has(:checked) { background: var(--raised); }
 .pill:has(:checked) { border-color: var(--accent); }

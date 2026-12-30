@@ -38,6 +38,20 @@ class Boundary extends Component<{ children: ReactNode }, { error?: string }> {
   }
 }
 
+/** A followed link disappears with its screen. The keyboard then continues from the new heading, not from the top. */
+let arrived = false;
+function Arrive() {
+  useEffect(() => {
+    const heading = document.querySelector<HTMLElement>("main h1");
+    if (arrived && heading && document.activeElement === document.body) {
+      heading.tabIndex = -1;
+      heading.focus({ preventScroll: true });
+    }
+    arrived = true;
+  }, []);
+  return null;
+}
+
 export default function App() {
   const { data: core, error } = useLoaded(loadCore, "core");
   const { pathname, search } = useLocation();
@@ -75,6 +89,7 @@ export default function App() {
               <Route path="/method" element={<Method core={core} />} />
               <Route path="*" element={<p>Page not found.</p>} />
             </Routes>
+            <Arrive />
             </Suspense>
           </Boundary>
         )}

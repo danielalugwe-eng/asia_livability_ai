@@ -3,6 +3,10 @@ import { useSearchParams } from "react-router";
 import type { Core } from "./data";
 import { DEFAULT_WEIGHTS, PILLARS, type Weights } from "./score";
 
+// Safari refuses more than 100 address changes in 10 seconds. A refused change waits here and is tried again.
+let waiting: Record<string, string | null> = {};
+let retry: ReturnType<typeof setTimeout> | undefined;
+
 export function useChoices(core: Core) {
   const [params, setParams] = useSearchParams();
   const raw = params.get("w")?.split(",").map(Number);
@@ -18,15 +22,20 @@ export function useChoices(core: Core) {
   const known = new Set(core.scores.map((r) => r.iso3));
   const chosen = [...new Set((params.get("c") ?? "").split(","))].filter((c) => known.has(c));
 
-  const set = (changes: Record<string, string | null>) =>
-    setParams(
-      (old) => {
-        const next = new URLSearchParams(old);
-        for (const [k, v] of Object.entries(changes)) v === null ? next.delete(k) : next.set(k, v);
-        return next;
-      },
-      { replace: true },
-    );
+  const set = (changes: Record<string, string | null>) => {
+    clearTimeout(retry);
+    waiting = { ...waiting, ...changes };
+    // Read the address itself: two quick changes would otherwise both start from the same old choices.
+    const [path, old] = location.hash.split("?");
+    const next = new URLSearchParams(old);
+    for (const [k, v] of Object.entries(waiting)) v === null ? next.delete(k) : next.set(k, v);
+    try {
+      if (next.toString() !== new URLSearchParams(old).toString()) setParams(next, { replace: true });
+      waiting = {};
+    } catch {
+      retry = setTimeout(() => { if (location.hash.split("?")[0] === path) set({}); else waiting = {}; }, 1000);
+    }
+  };
 
   return { params, set, weights, years, year, chosen };
 }

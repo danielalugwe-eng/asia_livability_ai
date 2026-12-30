@@ -20,7 +20,7 @@ a real screen reader, package advisories or the truth of the country texts.
 
 ## Before publishing, 2026-12-29
 
-Five separate AI agents checked the finished site. None of them could change the project. The lead made the fixes.
+Six separate AI agents checked the finished site. None of them could change the project. The lead made the fixes.
 
 | Reviewer | Verdict before the fixes | Main findings | What was done |
 |---|---|---|---|
@@ -29,3 +29,8 @@ Five separate AI agents checked the finished site. None of them could change the
 | Analyses and safety fixes | Pass after fixes | Weak topics listed as strengths. "High prices" beside prices far below the US. The publishing job had more rights than it needed | Fixed |
 | Facts in 47 histories and 144 landmarks | Publish after fixes | Few wrong dates, but 14 texts left out a war, mass killing or famine | Corrected in 34 countries, then checked again by the same reviewer |
 | Recruiter and hiring engineer (simulated, not a real recruiter) | Both would read on | The "Safety" label hid missing crime data. The use of AI was not stated. The forecast test was easier than real use | Label and notes corrected; AI use stated; stricter test added in `scripts/delayed_test.py` |
+| Browser tester (Firefox 162, WebKit 27, Chromium) | All screens open; two faults to fix first | "Play 2000–2025" stopped at once from the front page. The sea was black in Firefox, and in 2 of 8 tries in WebKit, on an Intel graphics chip. Keyboard focus was lost on opening a country page. Safari's limit on address changes could block a slider. "12,5" was read as 125 | Fixed, with browser tests for all but the black sea, which was measured again in both browsers |
+
+Still open from the browser tester: the keyboard needs 14 presses of Tab to reach the country list, changes to the
+ranking are not announced to a screen reader, and the first visit is slow on a weak phone and a slow network
+(one rough run: heading and ranking after about 7 seconds).

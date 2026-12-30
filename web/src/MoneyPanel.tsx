@@ -2,7 +2,7 @@
 import { useState } from "react";
 import { Panel } from "./components";
 import type { Core } from "./lib/data";
-import { amount, basket, moneyOf, oneDollar, rateLabel, recent, type MoneyRow } from "./lib/money";
+import { amount, basket, moneyOf, oneDollar, parseAmount, rateLabel, recent, type MoneyRow } from "./lib/money";
 import { nameOf } from "./lib/view";
 
 /** Two lines for the card on the map. */
@@ -20,13 +20,12 @@ export function MoneyLines({ core, iso3 }: { core: Core; iso3: string }) {
 
 function Converter({ row }: { row: MoneyRow }) {
   const [text, setText] = useState("100");
-  const value = Number(text);
-  const valid = text.trim() !== "" && Number.isFinite(value) && value >= 0;
+  const value = parseAmount(text);
   return (
     <div className="converter">
-      <label className="field"><span>Amount</span><input type="number" inputMode="decimal" min={0} value={text} onChange={(e) => setText(e.target.value)} /></label>
+      <label className="field"><span>Amount</span><input type="text" inputMode="decimal" autoComplete="off" value={text} onChange={(e) => setText(e.target.value)} /></label>
       <p role="status">
-        {valid ? <>
+        {value !== null ? <>
           <span><b>{amount(value)}</b> US dollars = <b>{amount(value * row.rate!)}</b> {row.code}</span>
           <span><b>{amount(value)}</b> {row.code} = <b>{amount(value / row.rate!)}</b> US dollars</span>
         </> : "Type a number, zero or more."}

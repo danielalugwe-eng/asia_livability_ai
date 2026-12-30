@@ -20,6 +20,7 @@ Only Daniel decides. Decisions made before 2026-12-29 stay in `docs/DECISIONS.md
 | L14 | 2026-12-29 | Build all four features for people choosing where to move; add OurAirports and GeoNames as sources; show distance and estimated flying time instead of routes. Lead's choices: West Bank settlements, as GeoNames marks them, are not listed; no "capital" label is taken from GeoNames; "Travel" became "Places"; "Changes" is now reached from Method | "Yes", to the question that named these features and sources |
 | L15 | 2026-12-29 | Finish version one and put it online. Lead's reading: covers correcting and approving the country texts, pushing, merging into `main` and free hosting on GitHub Pages. No money is spent, and the 42 long analyses wait for a later version | "We need to complete this as soon as possible. You have all permission", then "continue until the finished version is online" |
 | L16 | 2026-12-29 | Lead's choices after the reviews: the site and README are called "Asia Livability"; the README says that Claude wrote the code and texts; old plans moved to `docs/history/` | Recruiter's view; Daniel asked for a version ready for a portfolio |
+| L17 | 2026-12-29 | Publish on the free Vercel account instead of GitHub Pages, and update `main` after all tests pass on this computer, because a billing lock stops the checks on GitHub | "Yes", to the question that named both actions |
 
 L06 ended the older "no commit yet" rule for local commits. L15 covers the push and publication of version one only.
 

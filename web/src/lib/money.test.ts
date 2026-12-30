@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { amount, dearest, oneDollar, rateLabel, type MoneyRow } from "./money";
+import { amount, dearest, oneDollar, parseAmount, rateLabel, type MoneyRow } from "./money";
 
 const row = (prices: number | null, year = 2025, rate: number | null = 10): MoneyRow => ({
   iso3: "AAA", code: "AAD", currency: "Test dollar", also: [], note: null, rate,
@@ -7,6 +7,11 @@ const row = (prices: number | null, year = 2025, rate: number | null = 10): Mone
 });
 
 describe("money in words", () => {
+  it("reads an amount with a point, a decimal comma or thousands", () => {
+    expect(["12.5", "12,5", "1,200", "1,234,567.5", " 0 ", ".5"].map(parseAmount)).toEqual([12.5, 12.5, 1200, 1234567.5, 0, 0.5]);
+    expect(["", "-1", "abc", "1e5", "1,2,3", "."].map(parseAmount)).toEqual([null, null, null, null, null, null]);
+  });
+
   it("shows large and small rates in a readable way", () => {
     expect(amount(2032090)).toBe("2,032,090");
     expect(amount(162.355)).toBe("162.36");

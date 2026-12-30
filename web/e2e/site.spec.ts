@@ -554,3 +554,40 @@ test("the safety topic says when it holds no crime figure, and Forecast starts w
   await page.goto("/#/method");
   await expect(page.getByRole("link", { name: /on GitHub/ })).toBeVisible();
 });
+
+test("play from the front page runs through the years from the first one", async ({ page }) => {
+  await page.goto("/");
+  await page.getByRole("button", { name: /Play/ }).click();
+  for (const year of [2000, 2001, 2002, 2003]) await expect(page.getByRole("heading", { name: `Ranking, ${year}` })).toBeVisible();
+  await expect(page.getByRole("button", { name: "Pause" })).toBeVisible();
+});
+
+test("a keyboard reader who opens a country page lands on its heading", async ({ page }) => {
+  await page.goto("/#/?p=JPN");
+  await page.getByRole("link", { name: "Open country page" }).press("Enter");
+  await expect(page.getByRole("heading", { level: 1, name: "Japan" })).toBeFocused();
+});
+
+test("a choice still arrives when the browser refuses quick address changes, as Safari does", async ({ page }) => {
+  const errors: string[] = [];
+  page.on("pageerror", (e) => errors.push(e.message));
+  await page.goto("/");
+  const slider = page.getByRole("slider", { name: "Health" });
+  await expect(slider).toHaveValue("30");
+  await page.evaluate(() => {
+    const allowed = history.replaceState.bind(history);
+    history.replaceState = () => { throw new DOMException("Attempt to use history.replaceState() more than 100 times per 10 seconds", "SecurityError"); };
+    setTimeout(() => { history.replaceState = allowed; }, 1500);
+  });
+  await slider.fill("80");
+  await expect(slider).toHaveValue("80");
+  await expect(page).toHaveURL(/w=/);
+  expect(errors).toEqual([]);
+});
+
+test("a decimal comma is understood in the money converter", async ({ page }) => {
+  await page.goto("/#/country/JPN");
+  const amount = page.getByLabel("Amount");
+  await amount.fill("12,5");
+  await expect(page.getByText(/^12\.5\d* US dollars =/)).toBeVisible();
+});

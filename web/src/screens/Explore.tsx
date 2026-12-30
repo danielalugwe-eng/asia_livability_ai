@@ -16,8 +16,9 @@ function PlayBar({ years, year, onYear }: { years: number[]; year: number; onYea
   const last = years.at(-1)!;
   useEffect(() => {
     if (!playing) return;
-    if (year >= last) { setPlaying(false); return; }
-    const timer = setTimeout(() => onYear(year + 1), ONE_YEAR);
+    // At the last year it starts again, so a year that has not arrived yet cannot stop it.
+    const next = year >= last ? years[0] : year + 1;
+    const timer = setTimeout(() => { onYear(next); if (next === last) setPlaying(false); }, ONE_YEAR);
     return () => clearTimeout(timer);
   }, [playing, year]);
   const press = () => {
