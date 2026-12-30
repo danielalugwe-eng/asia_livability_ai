@@ -6,7 +6,7 @@ import type { Core } from "../lib/data";
 import { still, useSlide } from "../lib/motion";
 import { PILLARS, PILLAR_LABELS, rankRows, type Pillar } from "../lib/score";
 import { SCORE_SOURCE, nameOf, scoreLabel, show, useChoices } from "../lib/view";
-import { WeightSliders } from "../Weights";
+import { CrimeNote, WeightSliders } from "../Weights";
 import AsiaMap from "./Map";
 
 const ONE_YEAR = 550; // milliseconds
@@ -75,7 +75,7 @@ export default function Explore({ core }: { core: Core }) {
       <section className={picked ? "world busy" : "world"}>
         <div className="intro">
           <h1>How good is life across Asia?</h1>
-          <p>{new Set(core.scores.map((r) => r.iso3)).size} countries and territories, scored from 0 to 100 on health, income, schooling, clean air and safety.</p>
+          <p>{new Set(core.scores.map((r) => r.iso3)).size} countries and territories, scored from 0 to 100, for anyone thinking of living in Asia. Say what matters to you and get three to look into.</p>
         </div>
         <AsiaMap
           core={core}
@@ -97,10 +97,11 @@ export default function Explore({ core }: { core: Core }) {
           <div className="chips" role="group" aria-label="Colour shows">
             <span aria-hidden="true">Colour shows</span>
             {choices.map(([p, text]) => (
-              <button key={text} type="button" aria-pressed={by === p} onClick={() => set({ by: p })}><Icon name={p ? PILLAR_ICONS[p] : "layers"} size={18} /> {p === "safety_infra" ? "Safety" : text}</button>
+              <button key={text} type="button" aria-pressed={by === p} onClick={() => set({ by: p })}><Icon name={p ? PILLAR_ICONS[p] : "layers"} size={18} /> {text}</button>
             ))}
           </div>
           <Legend of={by ? PILLAR_LABELS[by] : "Overall"} />
+          {by === "safety_infra" && <CrimeNote core={core} />}
           <p className="source">
             Height always shows the overall score. Muted land is not scored. Borders are for illustration and imply no position on disputed areas. Shapes: Natural Earth (public domain).
           </p>
@@ -112,7 +113,7 @@ export default function Explore({ core }: { core: Core }) {
         <details className="panel" open={wide}>
           <summary><Icon name="sliders-horizontal" /> What matters to you?</summary>
           <p className="hint">Slide a topic up if you care about it more. The globe and the ranking change at once.</p>
-          <WeightSliders weights={weights} set={set} />
+          <WeightSliders core={core} weights={weights} set={set} />
         </details>
         <section className="panel" aria-labelledby="ranking">
           <h2 id="ranking"><Icon name="trophy" /> Ranking, {selected}</h2>

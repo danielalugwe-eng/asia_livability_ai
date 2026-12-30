@@ -61,7 +61,7 @@ export default function Find({ core }: { core: Core }) {
       <p className="notice">{WARNING}</p>
       <div className="grid find-grid">
         <Panel icon="sliders-horizontal" title="What matters to you?" className="wishes">
-          <WeightSliders weights={weights} set={set} />
+          <WeightSliders core={core} weights={weights} set={set} />
           {core.money && (
             <label className="field">
               <span>Price limit: what costs $100 in the US costs at most</span>

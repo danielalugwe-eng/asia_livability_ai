@@ -17,3 +17,15 @@ The lead fixed the findings below. The fixes have tests, but no independent revi
 
 The reviewer did not check live downloads, a clean Python install, CI, real phones, Safari, Firefox,
 a real screen reader, package advisories or the truth of the country texts.
+
+## Before publishing, 2026-12-29
+
+Five separate AI agents checked the finished site. None of them could change the project. The lead made the fixes.
+
+| Reviewer | Verdict before the fixes | Main findings | What was done |
+|---|---|---|---|
+| Features and design | Pass after fixes | The 3D globe could not be opened again after the flat map. "goa" became Genoa. A broken money file stopped the whole site. Prices from 2021 were called "Current". Keyboard focus was lost | Fixed, with tests that failed first |
+| Security and privacy | Safe after fixes | No secrets found. Private folder names in documents, no library licences, no content policy, non-numbers accepted from sources | Fixed, except a hashed list of all Python packages and a newer scikit-learn, which stay open |
+| Analyses and safety fixes | Pass after fixes | Weak topics listed as strengths. "High prices" beside prices far below the US. The publishing job had more rights than it needed | Fixed |
+| Facts in 47 histories and 144 landmarks | Publish after fixes | Few wrong dates, but 14 texts left out a war, mass killing or famine | Corrected in 34 countries, then checked again by the same reviewer |
+| Recruiter and hiring engineer (simulated, not a real recruiter) | Both would read on | The "Safety" label hid missing crime data. The use of AI was not stated. The forecast test was easier than real use | Label and notes corrected; AI use stated; stricter test added in `scripts/delayed_test.py` |

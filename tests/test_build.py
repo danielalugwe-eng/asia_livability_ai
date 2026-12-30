@@ -139,6 +139,8 @@ def test_approve_marks_draft_text_as_approved(tmp_path):
     country = json.loads((tmp_path / "countries" / "XAA.json").read_text(encoding="utf-8"))
     parts = [country["history"], country["analysis"], *country["fun_facts"], *country["places"]]
     assert {part["status"] for part in parts} == {"approved"}
+    shown = [fact for key, fact in country["facts"].items() if key in cli.SHOWN_FACTS]
+    assert shown and {fact["status"] for fact in shown} == {"approved"}
 
 
 def test_expired_series_are_left_out_of_every_year_and_named():

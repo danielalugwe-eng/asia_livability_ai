@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import type { Core } from "./data";
-import { INDICATORS, newestFigures } from "./indicators";
+import { INDICATORS, carriedShare, newestFigures, withoutCrime } from "./indicators";
 
 const read = (name: string) => JSON.parse(readFileSync(new URL(`../../public/data/${name}`, import.meta.url), "utf-8"));
 
@@ -24,4 +24,16 @@ describe("the newest figure", () => {
     expect([school.newest!.year, school.newest!.value, school.first]).toEqual([2005, 7, 2003]);
     expect(found.find((f) => f.code === "VC.IHR.PSRC.P5")).toMatchObject({ newest: undefined, expired: 2009 });
   });
+});
+
+describe("honest labels", () => {
+  const row = (iso3: string, indicator: string, status = "real") => ({ iso3, indicator, year: 2025, value: 1, status, unit: "", source: "x" });
+  const score = (iso3: string, safety_infra: number | null) => ({ iso3, year: 2025, pillars: { safety_infra } });
+  const core = {
+    manifest: { latest_year: 2025 },
+    scores: [score("AAA", 90), score("BBB", 90), score("CCC", null)],
+    indicators: [row("AAA", "VC.IHR.PSRC.P5"), row("BBB", "IT.NET.USER.ZS", "carried"), row("BBB", "SP.POP.TOTL", "carried")],
+  } as unknown as Core;
+  it("name the countries with a safety score but no crime figure", () => expect(withoutCrime(core)).toEqual(["BBB"]));
+  it("count only the figures that are scored", () => expect(carriedShare(core)).toBe(50));
 });

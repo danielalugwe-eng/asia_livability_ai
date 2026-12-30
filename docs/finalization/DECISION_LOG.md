@@ -18,8 +18,10 @@ Only Daniel decides. Decisions made before 2026-12-29 stay in `docs/DECISIONS.md
 | L12 | 2026-12-29 | Country names in bold, animated letters over the globe and the flat map. The map uses everyday names (South Korea, Iran, Laos); lists keep the World Bank names | "I also want on the map the names of the countries to be boldly written, and that text should be animated as well, maybe overlaying" |
 | L13 | 2026-12-29 | A product strategist answers "what can this help someone do?". Lead's reading of "storage locations": a stored, searchable list of places in each country | "find the role of what I just asked you ... full storage locations of the country ... connecting routes, through flights" |
 | L14 | 2026-12-29 | Build all four features for people choosing where to move; add OurAirports and GeoNames as sources; show distance and estimated flying time instead of routes. Lead's choices: West Bank settlements, as GeoNames marks them, are not listed; no "capital" label is taken from GeoNames; "Travel" became "Places"; "Changes" is now reached from Method | "Yes", to the question that named these features and sources |
+| L15 | 2026-12-29 | Finish version one and put it online. Lead's reading: covers correcting and approving the country texts, pushing, merging into `main` and free hosting on GitHub Pages. No money is spent, and the 42 long analyses wait for a later version | "We need to complete this as soon as possible. You have all permission", then "continue until the finished version is online" |
+| L16 | 2026-12-29 | Lead's choices after the reviews: the site and README are called "Asia Livability"; the README says that Claude wrote the code and texts; old plans moved to `docs/history/` | Recruiter's view; Daniel asked for a version ready for a portfolio |
 
-L06 ended the older "no commit yet" rule for local commits. Pushing still needs its own approval.
+L06 ended the older "no commit yet" rule for local commits. L15 covers the push and publication of version one only.
 
 ## Advice changed by the lead
 

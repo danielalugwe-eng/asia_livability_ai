@@ -1,6 +1,8 @@
 import { Link, useLocation } from "react-router";
 import { Panel, PillarIcon } from "../components";
 import { FILES, type Core } from "../lib/data";
+import { carriedShare } from "../lib/indicators";
+import { CrimeNote } from "../Weights";
 import { DEFAULT_WEIGHTS, PILLARS, PILLAR_LABELS } from "../lib/score";
 import { nameOf } from "../lib/view";
 
@@ -8,8 +10,6 @@ export default function Method({ core }: { core: Core }) {
   const { manifest } = core;
   const { search } = useLocation();
   const latest = core.scores.filter((r) => r.year === manifest.latest_year);
-  const estimated = core.indicators.filter((r) => r.year === manifest.latest_year);
-  const share = Math.round((100 * estimated.filter((r) => r.status !== "real").length) / Math.max(1, estimated.length));
   return (
     <>
       <h1>Data and method</h1>
@@ -31,9 +31,10 @@ export default function Method({ core }: { core: Core }) {
         <tbody>{PILLARS.map((p) => <tr key={p}><td><PillarIcon pillar={p} /> {PILLAR_LABELS[p]}</td><td>{Math.round(DEFAULT_WEIGHTS[p] * 100)}%</td></tr>)}</tbody>
       </table>
       </Panel>
-      <Panel icon="search" title="Missing data">
-      <p>In {manifest.latest_year}, {latest.filter((r) => r.overall === null).length} of {latest.length} countries have too little data to rank.</p>
-      <p>{share}% of the {manifest.latest_year} indicator values are estimated from earlier years.</p>
+      <Panel icon="search" title="Missing data" className="wide">
+      <p>In {manifest.latest_year}, {latest.filter((r) => r.overall === null).length} of {latest.length} countries had too little data to rank.</p>
+      <p>{carriedShare(core)}% of the values behind the {manifest.latest_year} score are carried forward from the 3 years before, because nothing newer is published.</p>
+      <CrimeNote core={core} />
       <p>
         {core.quality.omitted.length} old series are left out, and {core.quality.rejected.length} impossible zero value was set aside.
         Large yearly jumps in the source data are kept, because they may be real. They are listed here.
@@ -72,6 +73,10 @@ export default function Method({ core }: { core: Core }) {
       <p><Link to={{ pathname: "/changes", search }}>What changed in the data</Link></p>
       <p>Data built on {manifest.build_date}. Scoring limits version {manifest.goalpost_version}.</p>
       <p>Icons: <a href="./licences/lucide.txt">Lucide</a> (ISC licence). <a href="./licences/third-party.md">Licences of the code libraries</a>. Map shapes: Natural Earth (public domain).</p>
+      </Panel>
+      <Panel icon="layers" title="How it was built" className="wide">
+        <p>A Python program downloads the data, checks it, scores it and tests the forecasts. This site then shows the result in the browser, with no server. It is a portfolio project, built with Claude, an AI coding assistant, under the owner’s direction. Claude also wrote the country texts and checked them against the linked sources. No human expert has checked them.</p>
+        <p><a href="https://github.com/danielalugwe-eng/asia_livability_ai">Code, tests and decisions on GitHub</a></p>
       </Panel>
       <Panel icon="layers" title="Downloads" className="wide">
       <ul>{Object.values(FILES).map(([file]) => <li key={file}><a href={`./data/${file}`} download>{file}</a></li>)}</ul>

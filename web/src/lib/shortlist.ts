@@ -1,5 +1,6 @@
 // "Find my three": the best matches for a reader's own weights, with reasons on both sides.
 import type { Core } from "./data";
+import { withoutCrime } from "./indicators";
 import { basket, moneyOf, recent } from "./money";
 import { PILLARS, PILLAR_LABELS, rankRows, type Weights } from "./score";
 import { nameOf } from "./view";
@@ -41,6 +42,8 @@ export function reasons(core: Core, weights: Weights, iso3: string): Reasons {
   const gaps = PILLARS.filter((p) => row.pillars[p] === null).map((p) => `No score for ${PILLAR_LABELS[p].toLowerCase()}`);
 
   const money = moneyOf(core, iso3);
+  if (withoutCrime(core).includes(iso3)) gaps.push("No recent crime figure, so safety and infrastructure shows only electricity and internet access");
+
   const prices = pricesOf(core, iso3);
   if (prices) {
     const text = `what costs $100 in the US costs ${basket(money!)} (${prices.year}), against $${Math.round(usual)} in the middle country`;

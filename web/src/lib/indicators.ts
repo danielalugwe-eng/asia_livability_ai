@@ -24,6 +24,20 @@ export const INDICATORS: Record<string, { pillar: Pillar | null; name: string }>
   "PA.NUS.GDP.PLI": { pillar: null, name: "Price level" },
 };
 
+const CRIME = "VC.IHR.PSRC.P5";
+
+/** Countries whose safety and infrastructure score holds no crime figure, only electricity and internet. */
+export const withoutCrime = (core: Core): string[] => {
+  const known = new Set(core.indicators.filter((r) => r.year === core.manifest.latest_year && r.indicator === CRIME && r.value !== null).map((r) => r.iso3));
+  return core.scores.filter((r) => r.year === core.manifest.latest_year && r.pillars.safety_infra !== null && !known.has(r.iso3)).map((r) => r.iso3);
+};
+
+/** How many of the values behind the newest score come from an earlier year, in percent. */
+export const carriedShare = (core: Core): number => {
+  const used = core.indicators.filter((r) => r.year === core.manifest.latest_year && r.value !== null && INDICATORS[r.indicator]?.pillar);
+  return Math.round((100 * used.filter((r) => r.status !== "real").length) / Math.max(1, used.length));
+};
+
 /** The newest published figure for each scored indicator. Filled-in years do not count. */
 export function newestFigures(core: Core, iso3: string) {
   const mine = core.indicators.filter((r) => r.iso3 === iso3 && r.status === "real" && r.value !== null);

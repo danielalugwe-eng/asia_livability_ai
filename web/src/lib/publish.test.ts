@@ -18,22 +18,21 @@ describe("the public copy of a country file", () => {
     expect(result.fun_facts.map((f) => f.text)).toEqual(["Approved words"]);
     expect(result.history.status).toBe("draft"); // the page still says "Under review"
   });
-  it("leaves no draft wording from the real files", () => {
+  it("would hide every text of the real files if it were a draft", () => {
     const folder = new URL("../../public/data/countries/", import.meta.url);
     for (const name of readdirSync(folder)) {
       const country = read(`../../public/data/countries/${name}`);
-      const published = JSON.stringify(withoutDrafts(country));
-      const drafts = [
-        country.history.status === "draft" ? country.history.text : "",
-        country.analysis.status === "draft" ? country.analysis.summary : "",
-        ...country.fun_facts.filter((f) => f.status === "draft").map((f) => f.text),
-        ...country.places.filter((p) => p.status === "draft").map((p) => p.description),
+      const parts = [country.history, country.analysis, ...country.fun_facts, ...country.places, ...Object.values(country.facts)];
+      for (const part of parts) part.status = "draft";
+      const hidden = withoutDrafts(country);
+      const published = JSON.stringify(hidden);
+      const texts = [
+        country.history.text, country.analysis.summary,
+        ...country.fun_facts.map((f) => f.text), ...country.places.map((p) => p.description),
       ].filter(Boolean);
-      expect(drafts.length, name).toBeGreaterThan(0);
-      for (const text of drafts) expect(published, name).not.toContain(JSON.stringify(text).slice(1, -1));
-      for (const [key, fact] of Object.entries(withoutDrafts(country).facts)) {
-        if (fact.status === "draft") expect(fact.value, `${name} ${key}`).toBeNull();
-      }
+      expect(texts.length, name).toBeGreaterThan(3);
+      for (const text of texts) expect(published, name).not.toContain(JSON.stringify(text).slice(1, -1));
+      for (const [key, fact] of Object.entries(hidden.facts)) expect(fact.value, `${name} ${key}`).toBeNull();
     }
   });
 });

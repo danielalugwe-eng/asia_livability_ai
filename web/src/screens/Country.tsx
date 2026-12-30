@@ -18,7 +18,7 @@ import Draft from "../Draft";
 
 // Currency, exchange rate and price level have their own panel, with newer figures.
 const FACT_LABELS: Record<string, string> = {
-  capital: "Capital", population: "Population", area_km2: "Area (km²)", languages: "Languages",
+  capital: "Capital", population: "Population", area_km2: "Area (km²)", languages: "Official or main languages",
   hdi: "HDI",
 };
 const INDICATOR_FACTS = [
@@ -34,6 +34,7 @@ function Portrait({ country }: { country: Country }) {
       <Panel icon="history" title="Short history" className="wide">
         <Draft status={history.status}>
           <p className="prose">{history.text}</p>
+          <p className="source">Last checked on {history.checked}. Events after that day are not included.</p>
           <details>
             <summary>Sources</summary>
             <ul>{history.sources.map((s) => <li key={s}><a href={s}>{s}</a></li>)}</ul>
@@ -54,7 +55,7 @@ function Calculated({ core, iso3, weights }: { core: Core; iso3: string; weights
   return (
     <>
       {overall === null && <p className="notice">Too few figures for a score. The topics below do not describe life in this country as a whole.</p>}
-      <p>Calculated from the figures on this page. No person wrote this part. Ranks compare the countries that have a score for the topic. The figures do not show war, visas, jobs or how the law would treat you.</p>
+      <p>Calculated from the figures on this page, without anyone’s opinion. Ranks compare the countries that have a score for the topic. The figures do not show war, visas, jobs or how the law would treat you.</p>
       {([["Strengths", good], ["Weaknesses", bad], ["Missing", missing]] as const).map(([title, items]) => items.length > 0 && (
         <div key={title}>
           <h3>{title}</h3>

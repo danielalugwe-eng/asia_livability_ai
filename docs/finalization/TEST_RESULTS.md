@@ -1,14 +1,14 @@
 # Test results
 
 Run on 2026-12-29 on Windows 11 (Python 3.11.13, Node 24.11.1), in the working folder. A clean install from
-`requirements-dev.txt` is **not tested**. CI has not run, because nothing was pushed.
+`requirements-dev.txt` is tested only by the checks on GitHub.
 
 | ID | What was checked | Command | Actual | Result |
 |---|---|---|---|---|
-| R1 | Pipeline, scoring, forecast and schema rules | `pytest` | 80 passed | PASS |
-| R2 | Site logic, and Python and site scores agree on every row | `npm test` | 49 passed | PASS |
+| R1 | Pipeline, scoring, forecast and schema rules | `pytest` | 95 passed | PASS |
+| R2 | Site logic, and Python and site scores agree on every row | `npm test` | 56 passed | PASS |
 | R3 | Public and preview builds, with type check | `npm run build`, `npm run build:preview` | No errors | PASS |
-| R4 | All screens at 390 and 1280 pixels, accessibility, globe | `npm run e2e` | 58 passed | PASS |
+| R4 | All screens at 390 and 1280 pixels, accessibility, globe | `npm run e2e` | 64 of 66 passed in one run; the other 2 passed twice each after a fix to one test | PASS |
 | R5 | Archived app still works beside the new code | `pytest` on 3 of its 4 test files, commit `9b9325f` | 15 passed | PASS |
 | R6 | Live refresh from the World Bank and UNDP | `python -m livability refresh` | 46 countries ranked in 2025 | PASS on the third try; two earlier runs stopped on timeouts and kept the old files |
 | R7 | All 47 country cards in the preview build: picture loads, 3 landmarks, history, money lines | One-time browser script | 47 of 47 | PASS |
@@ -35,12 +35,12 @@ the text had loaded. The small globe now waits for the text. That run then passe
 | Requirement | Evidence |
 |---|---|
 | Weights, price limit and "Not for me" change the list; the list can be compared | Unit and browser tests |
-| Every suggestion has a reason for and against, with rank and year | Unit test |
+| Every suggestion has a reason for and against, with its rank | Unit test |
 | The warning is on the page, the copy and the print | Unit and browser tests |
 | All 47 have cities; 46 have airports; no code twice | Unit test on the real file |
 | Every place lies inside its map (5 countries, small and large) | Browser test |
 | Distances within 1% of published ones for 3 pairs | Unit test |
-| No distance is ever shown for another airport than the one typed | Browser test |
+| "Dubai" never means Dublin, and "goa" never means Genoa | Unit and browser tests |
 | Pictures | `evidence/T27-T28-find-and-places/` |
 
 Known gap: Narita airport is found by "Narita" or "NRT", not by "Tokyo", because the source lists its town as Narita.
@@ -78,3 +78,18 @@ First visit, compressed: 243 kB main script, 255 kB for the globe, 197 kB of ind
 **Not tested:** a real phone, Safari or Firefox, a real screen reader, and speed on a slow device. The keyboard can use
 the buttons, the country list and the ranking, but cannot move across the globe itself. North Korea lies flat behind
 the taller South Korea, so it is easier to choose from the list.
+
+## After the reviews before publishing
+
+The two tests that failed in the full run: the Japan page was still loading after 5 seconds while other programs used the
+computer; and one test loaded pictures in a way the new content policy refuses, so the test was changed, not the policy.
+
+| Requirement | Evidence |
+|---|---|
+| The 3D globe opens again after the flat map | Browser test that failed before the fix |
+| A broken money file never stops the scores | Browser test |
+| Keyboard focus stays in place after "Not for me" and "Close" | Browser test |
+| The browser refuses files from other sites | Browser test that listens for the refusal |
+| Every real country text would be hidden if it were a draft | Unit test |
+| A weak topic is never listed as a strength | Unit test |
+| Forecast under today's delays | `scripts/delayed_test.py`: ridge 1.48, no change 2.14 |

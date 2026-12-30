@@ -1,6 +1,6 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Page } from "@playwright/test";
-import { existsSync, readFileSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 
 const FIXTURES = fileURLToPath(new URL("../../tests/fixtures/data/", import.meta.url));
@@ -130,7 +130,7 @@ async function settled(page: Page) {
 const difference = (page: Page, one: string, two: string) =>
   page.evaluate(async (pictures) => {
     const [a, b] = await Promise.all(pictures.map(async (data) => {
-      const image = await createImageBitmap(await (await fetch(`data:image/png;base64,${data}`)).blob());
+      const image = await createImageBitmap(new Blob([Uint8Array.from(atob(data), (c) => c.charCodeAt(0))]));
       const g = new OffscreenCanvas(image.width, image.height).getContext("2d")!;
       g.drawImage(image, 0, 0);
       return g.getImageData(0, 0, image.width, image.height).data;
@@ -245,17 +245,19 @@ test("a device without 3D graphics gets the flat map and a reason", async ({ pag
   await expect(page.getByRole("img", { name: /Map of Asia shaded/ })).toBeVisible();
 });
 
-test("the public files hold no draft words, and the page says they are under review", async ({ page, request }) => {
-  const drafted = JSON.parse(readFileSync(REAL + "countries/JPN.json", "utf-8"));
-  const served = await (await request.get("/data/countries/JPN.json")).text();
-  expect(drafted.history.status).toBe("draft");
-  expect(served).not.toContain(drafted.history.text.slice(0, 40));
-  expect(served).not.toContain(drafted.analysis.summary.slice(0, 40));
-  await page.goto("/#/country/JPN");
-  await expect(page.getByText("Under review").first()).toBeVisible();
+test("the public files hold no draft words or values", async ({ request }) => {
+  for (const name of readdirSync(REAL + "countries")) {
+    const file = JSON.parse(readFileSync(`${REAL}countries/${name}`, "utf-8"));
+    const served = await (await request.get(`/data/countries/${name}`)).json();
+    if (file.history.status === "draft") expect(served.history.text).toBe("");
+    else expect(served.history.text).toBe(file.history.text);
+    if (file.analysis.status === "draft") expect(served.analysis.summary).toBe("");
+    for (const [key, fact] of Object.entries<{ status: string }>(file.facts)) {
+      if (fact.status === "draft") expect(served.facts[key].value).toBeNull();
+    }
+    expect(served.places.filter((p: { status: string }) => p.status === "draft")).toEqual([]);
+  }
   const changes = await (await request.get("/data/changes.json")).json();
-  const rate = drafted.facts.exchange_rate;
-  expect(rate.status).toBe("draft");
   expect(changes.filter((c: { section: string }) => c.section === "exchange_rate")).toEqual([]);
 });
 
@@ -291,10 +293,22 @@ test("choosing a country shows its picture, landmarks and a short history", asyn
   }
 });
 
-test("the public card says the story is under review and shows no draft picture", async ({ page }) => {
+test("a card without published text says so and shows no picture", async ({ page }) => {
+  const file = JSON.parse(readFileSync(REAL + "countries/JPN.json", "utf-8"));
+  file.history = { ...file.history, status: "draft", text: "", sources: [] };
+  file.places = [];
+  await page.route("**/data/countries/JPN.json", (route) => route.fulfill({ json: file }));
   await page.goto("/#/?map=flat&p=JPN");
   await expect(page.locator(".card")).toContainText("under review");
   await expect(page.locator(".card img")).toHaveCount(0);
+});
+
+test("the public page shows the approved history with its sources and the day it was checked", async ({ page }) => {
+  const file = JSON.parse(readFileSync(REAL + "countries/ISR.json", "utf-8"));
+  await page.goto("/#/country/ISR");
+  await expect(page.getByText(file.history.text)).toBeVisible();
+  await expect(page.getByText(`Last checked on ${file.history.checked}`)).toBeVisible();
+  await expect(page.getByText("Under review")).toHaveCount(0);
 });
 
 test("the compare setting gives exactly 2, 3 or 4 boxes", async ({ page }) => {
@@ -478,7 +492,7 @@ test("all three names show on the globe of Find my three", async ({ page }) => {
 test("a country without a written analysis is explained from its figures", async ({ page }) => {
   await page.goto("/#/country/MNG");
   await expect(page.getByRole("heading", { name: "In short" })).toBeVisible();
-  await expect(page.getByText("No person wrote this part.")).toBeVisible();
+  await expect(page.getByText("without anyone’s opinion")).toBeVisible();
   await expect(page.getByRole("heading", { name: "Weaknesses" })).toBeVisible();
   await page.goto("/#/country/PRK");
   await expect(page.getByText("No score for economy")).toBeVisible();
@@ -529,4 +543,14 @@ test("each screen has its own title, and Explore fits a very narrow phone", asyn
   expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
   await page.goto("/#/country/JPN");
   await expect(page).toHaveTitle("Japan · Asia Livability");
+});
+
+test("the safety topic says when it holds no crime figure, and Forecast starts with an example", async ({ page }) => {
+  await page.goto("/#/?by=safety_infra");
+  await expect(page.locator(".deck").getByText(/countries have no recent crime figure/)).toBeVisible();
+  await page.goto("/#/forecast");
+  await expect(page.getByRole("heading", { name: /^Viet/ })).toBeVisible();
+  await expect(page.getByText(/real errors are probably larger/)).toBeVisible();
+  await page.goto("/#/method");
+  await expect(page.getByRole("link", { name: /on GitHub/ })).toBeVisible();
 });

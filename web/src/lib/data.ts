@@ -2,6 +2,8 @@
 import { useEffect, useState } from "react";
 import { z } from "zod";
 
+z.config({ jitless: true }); // the content policy allows no code made at run time
+
 const day = z.iso.date();
 const url = z.string().regex(/^https?:\/\//);
 const score = z.number().min(0).max(100).nullable();
@@ -56,7 +58,6 @@ const forecasts = z.array(
     past_error: z.number().nullable(),
   }),
 );
-z.config({ jitless: true }); // the content policy allows no code made at run time
 const jump = { iso3: z.string(), indicator: z.string(), year: z.int() };
 const quality = z.strictObject({
   omitted: z.array(z.strictObject({ iso3: z.string(), indicator: z.string(), name: z.string(), last_year: z.int() })),

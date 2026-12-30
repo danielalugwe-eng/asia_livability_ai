@@ -61,6 +61,8 @@ test("missing figures are named", () => {
   const e = shortlist(core, DEFAULT_WEIGHTS, { limit: 20 }).picks[0];
   expect(e.gaps).toContain("No score for safety and infrastructure");
   expect(e.gaps.join()).toContain("Hospital beds (2012)");
+  expect(shortlist(core, DEFAULT_WEIGHTS, {}).picks[0].gaps.join()).toContain("No recent crime figure");
+  expect(e.gaps.join()).not.toContain("No recent crime figure"); // it has no safety score at all
 });
 
 test("the text to copy carries the warning, the reasons and the date", () => {

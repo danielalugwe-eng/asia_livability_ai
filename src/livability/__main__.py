@@ -18,6 +18,8 @@ from livability import places as spots
 ROOT = Path(__file__).resolve().parents[2]
 OUT = ROOT / "web" / "public" / "data"
 CACHE = ROOT / "data" / "cache"
+# The facts a country page shows. Money has its own file with newer figures.
+SHOWN_FACTS = ("capital", "population", "area_km2", "languages", "hdi")
 GOALPOSTS = ROOT / "config" / "goalposts.json"
 
 
@@ -164,6 +166,7 @@ def approve(out: Path, iso3: str) -> None:
         country["analysis"],
         *country["fun_facts"],
         *country["places"],
+        *(fact for key, fact in country["facts"].items() if key in SHOWN_FACTS),
     ]:
         part["status"] = "approved"
     validate("country", country)
