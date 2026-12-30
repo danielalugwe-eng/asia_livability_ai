@@ -591,3 +591,18 @@ test("a decimal comma is understood in the money converter", async ({ page }) =>
   await amount.fill("12,5");
   await expect(page.getByText(/^12\.5\d* US dollars =/)).toBeVisible();
 });
+
+for (const path of ["/compare?c=JPN,IND,SGP", "/forecast?c=JPN"]) {
+  test(`${path}: nothing lies over the exact numbers after scrolling`, async ({ page }) => {
+    await page.setViewportSize({ width: 1600, height: 830 });
+    await page.goto(`/#${path}`);
+    const table = page.getByRole("region", { name: /table$/ }).last();
+    await expect(page.locator(".small-globe canvas")).toBeVisible({ timeout: 20_000 });
+    await table.evaluate((e) => e.scrollIntoView({ block: "center" }));
+    const covered = () => table.locator("td").evaluateAll((cells) => cells.filter((c) => {
+      const b = c.getBoundingClientRect();
+      return !c.contains(document.elementFromPoint(b.x + b.width / 2, b.y + b.height / 2));
+    }).length);
+    expect(await covered()).toBe(0);
+  });
+}
