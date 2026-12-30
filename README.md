@@ -1,6 +1,3 @@
-I want you to edit this and remove anything related to Claude writing this project or AI assisted. Make it look professional and preserve the format
-And make sure it is complete as I sent it to you to the very end
-
 # Asia Livability
 
 Thinking of living in Asia? This site scores 47 countries and territories from 0 to 100 on health, economy,
