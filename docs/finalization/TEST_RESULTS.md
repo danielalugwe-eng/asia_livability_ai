@@ -1,7 +1,7 @@
 # Test results
 
 Run on 2026-12-29 on Windows 11 (Python 3.11.13, Node 24.11.1), in the working folder. A clean install from
-`requirements-dev.txt` is tested only by the checks on GitHub.
+`requirements-dev.txt`, in a fresh download of `main`, passed the same 95 Python tests.
 
 | ID | What was checked | Command | Actual | Result |
 |---|---|---|---|---|

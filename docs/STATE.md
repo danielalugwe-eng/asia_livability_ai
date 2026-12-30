@@ -13,8 +13,8 @@
   inflation for 41, food cost for 40.
 - **Places:** 3,020 cities and 1,098 airports. No flight routes: no free and current source was found.
 - **Reviews:** `finalization/QA_REVIEW.md`. **Tests:** `finalization/TEST_RESULTS.md`.
-- **Publishing:** Vercel (free plan) builds the `web` folder and publishes every push to `main`. It does not wait for
-  the tests on GitHub, so run them first.
+- **Live:** https://asia-livability.vercel.app, on the free Vercel plan. It does not follow a push by itself:
+  push to `main`, then choose Redeploy in Vercel. Details: `finalization/FINAL_REPORT.md`.
 
 ## Keeping it fresh
 
