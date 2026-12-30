@@ -88,6 +88,14 @@ export default function Method({ core }: { core: Core }) {
           <li>A country with few warnings is not proven safe, and most visits to a country with many go well.</li>
         </ul>
       </Panel>
+      <Panel icon="utensils" title="Food, water and staying well">
+        <ul>
+          <li>Short facts for each country, each with its source. Another AI reviewer checked every one against that source, but no doctor or other health professional has read them.</li>
+          <li>We show no doses, no test for what is wrong with you, and no list of food that is safe with an allergy. Signs of danger always stand open on the page.</li>
+          <li>Many facts about dishes come from Wikivoyage and Wikipedia. Rules for medicines change, so ask an embassy before you travel.</li>
+          <li>Where we found no good source, such as an emergency number for North Korea, the page says so.</li>
+        </ul>
+      </Panel>
       <Panel icon="list-checks" title="Check my list, and cities that fit">
         <ul>
           <li>Both use the same limits and the same rules, so the same choices always give the same answer.</li>

@@ -17,6 +17,9 @@
   inflation for 41, food cost for 40. The calculator adds 11 popular currencies from outside Asia.
 - **How people live:** 3 to 6 facts for each of the 47 countries, each with its source, in `web/public/data/life.json`.
   Separate AI reviewers checked them. Visa rules and war news in it age fastest.
+- **Food:** known dishes, a picture, water, allergies, medicines and habits for all 47 countries in `web/public/data/food.json`,
+  and one official illness text in `web/src/lib/ill.ts`. Separate AI reviewers checked the facts; no health professional has read them.
+  Research: `research/milestones/2026-12-30-food-and-allergies/`.
 - **Usual weather:** 12 months for each listed place, estimated from NASA POWER, in `web/public/data/climate/`.
   Islands as wide as Java get none.
 - **Before you decide:** questions for a person who may move, the same for each country, in `web/src/lib/decide.ts`.

@@ -1,0 +1,153 @@
+FIX	LBN	Dishes	Kibbeh is a national dish. It is ground meat with bulgur wheat. Some is served raw, and raw meat can make you ill.	https://en.wikipedia.org/wiki/Kibbeh	source says also served raw; risk added
+OK	LBN	Dishes	Manaeesh is a popular breakfast. It is flat bread with za'atar, a herb mix, or with cheese or minced meat.	https://en.wikivoyage.org/wiki/Lebanon	source passage supports it
+DROP	LBN	Dishes		https://en.wikivoyage.org/wiki/Lebanon	over 9 rows: weaker Dishes row
+FIX	LBN	Water	Do not drink the tap water. Drink bottled water.	https://www.auswaertiges-amt.de/de/service/laender/libanon-node/libanonsicherheit-204048	official source replaces Wikivoyage
+OK	LBN	Eating out	In some bakeries, you can bring your own topping. The baker puts it on the bread for you.	https://en.wikipedia.org/wiki/Lebanese_cuisine	source passage supports it
+OK	LBN	Diet	Vegetarian food is easy to find. Try tabbouleh, a parsley salad, and dips such as hummus and moutabal.	https://en.wikipedia.org/wiki/Lebanese_cuisine	source passage supports it
+OK	LBN	Stomach	Typhoid can occur here. It spreads through unsafe food and water, so take care with both.	https://travelhealthpro.org.uk/countries/lebanon	source passage supports it
+OK	LBN	Allergy	Za'atar contains sesame seeds, and hummus contains sesame paste. Many Lebanese sweets have nuts.	https://en.wikipedia.org/wiki/Manakish	source passage supports it
+OK	LBN	Medicines	Medicines can be hard to find. Bring what you need for your stay (2026).	https://www.gov.uk/foreign-travel-advice/lebanon/health	confirmed on GOV.UK page
+OK	LBN	Emergency	For an ambulance, call 140.	https://www.gov.uk/foreign-travel-advice/lebanon/health	confirmed on GOV.UK page
+OK	LKA	Dishes	Rice and curry is the daily meal. You get a pile of rice with several small curries.	https://en.wikivoyage.org/wiki/Sri_Lanka	source passage supports it
+OK	LKA	Dishes	Kottu is chopped flat bread fried with egg, vegetables and curry. It is a well-known street food.	https://en.wikipedia.org/wiki/Kottu	source passage supports it
+DROP	LKA	Dishes		https://en.wikipedia.org/wiki/Appam	over 9 rows: weaker Dishes row
+DROP	LKA	Dishes		https://en.wikipedia.org/wiki/Sri_Lankan_cuisine	over 9 rows: weaker Dishes row
+FIX	LKA	Water	Many visitors drink bottled or filtered water. Good bottled water has the letters SLS on the label.	https://en.wikivoyage.org/wiki/Sri_Lanka	tap water claim only on Wikivoyage; cautious wording
+OK	LKA	Eating out	Small restaurants are often called "hotels". They sell cheap rice and curry for lunch, and snacks called short eats.	https://en.wikivoyage.org/wiki/Sri_Lanka	source passage supports it
+OK	LKA	Diet	Cooks often add dried Maldives fish to flavour food. Vegetarians should ask, even for vegetable dishes.	https://en.wikipedia.org/wiki/Sri_Lankan_cuisine	source passage supports it
+OK	LKA	Stomach	Typhoid can occur here. It spreads through unsafe food and water, so take care with both.	https://travelhealthpro.org.uk/countries/sri-lanka	source passage supports it
+FIX	LKA	Allergy	Coconut milk is in many dishes. Some sweets, such as thala guli, are made of ground sesame.	https://en.wikipedia.org/wiki/Sri_Lankan_cuisine	'most curries' was too strong
+FIX	LKA	Medicines	You can bring medicine for your stay, up to 90 days. Keep it in its box and bring the prescription. Some controlled medicines are not allowed.	https://www.nmra.gov.lk/announcements/bringing-personal-medicines-into-sri-lanka	source bans Schedule III medicines
+OK	LKA	Emergency	For an ambulance, call 1990.	https://www.gov.uk/foreign-travel-advice/sri-lanka/health	confirmed on GOV.UK page
+OK	MDV	Dishes	Mas huni is the usual breakfast. It is tuna with coconut, onion, lime and chilli, eaten with flat bread.	https://en.wikipedia.org/wiki/Mas_huni	source passage supports it
+DROP	MDV	Dishes		https://en.wikipedia.org/wiki/Garudhiya	over 9 rows: weaker Dishes row
+OK	MDV	Dishes	The country is known for its tuna. Maldives fish is tuna that is dried and smoked so that it keeps.	https://en.wikipedia.org/wiki/Maldives_fish	source passage supports it
+FIX	MDV	Water	Do not drink the tap water, says Germany's 2026 travel advice. Drink bottled, filtered or disinfected water.	https://www.auswaertiges-amt.de/de/service/laender/malediven-node/maledivensicherheit-220382	resort sentence was not in the cited source
+OK	MDV	Eating out	In Malé, small cafés called hotaa sell cheap local food. On a resort island, the resort sells all the meals, and they cost more.	https://en.wikivoyage.org/wiki/Maldives	source passage supports it
+FIX	MDV	Diet	Many local dishes have fish and few vegetables. Vegetarians should ask, because snacks are often filled with fish.	https://en.wikivoyage.org/wiki/Maldives	'most' softened
+OK	MDV	Stomach	Typhoid can occur here. It spreads through unsafe food and water, so take care with both.	https://travelhealthpro.org.uk/countries/maldives	source passage supports it
+FIX	MDV	Allergy	Fish and coconut are in many local dishes. Small fried snacks, called hedhikaa, almost always have fish inside.	https://en.wikivoyage.org/wiki/Maldives	'most' softened
+OK	MDV	Medicines	Medicine is strictly checked. Bring a letter in English from your doctor for prescription medicine (2026).	https://www.auswaertiges-amt.de/de/service/laender/malediven-node/maledivensicherheit-220382	source passage supports it
+OK	MDV	Emergency	For an ambulance, call 102.	https://www.gov.uk/foreign-travel-advice/maldives/health	confirmed on GOV.UK page
+OK	NPL	Dishes	Dal bhat is the everyday meal. It is lentil soup, rice and vegetables, often with pickle.	https://en.wikivoyage.org/wiki/Nepal	source passage supports it
+FIX	NPL	Dishes	Momo are dumplings with buffalo, chicken, goat or vegetables inside. They come with a dipping sauce.	https://en.wikipedia.org/wiki/Nepalese_cuisine	sauce is not always spicy
+DROP	NPL	Dishes		https://en.wikipedia.org/wiki/Gundruk	soup claim not in source; not needed
+FIX	NPL	Water	Do not drink the tap water. Drink bottled, filtered or disinfected water, and use it to brush your teeth if you can.	https://www.auswaertiges-amt.de/de/service/laender/nepal-node/nepalsicherheit-221216	official source replaces Wikivoyage
+OK	NPL	Eating out	Many homes and tea houses serve dal bhat twice a day. The usual times are about 10:00, and 19:00 or 20:00.	https://en.wikivoyage.org/wiki/Nepal	source passage supports it
+OK	NPL	Diet	Beef is rare, because cows are sacred to Hindus. Dal bhat can be a full meal without meat.	https://en.wikivoyage.org/wiki/Nepal	source passage supports it
+OK	NPL	Stomach	US health officials say cholera is spreading in Nepal (2026). It comes from unsafe food and water, but is rare in travellers.	https://wwwnc.cdc.gov/travel/destinations/traveler/none/nepal	source passage supports it
+FIX	NPL	Allergy	Sauces for momo dumplings may contain sesame, peanut or soybean. Ask before you eat.	https://en.wikipedia.org/wiki/Momo_(food)	peanut and soybean were missing; mustard oil not in source
+OK	NPL	Emergency	The ambulance number is 102, but there is no central service. In an emergency, call the nearest hospital (2026).	https://www.gov.uk/foreign-travel-advice/nepal/getting-help	confirmed on GOV.UK page
+DROP	OMN	Dishes		https://en.wikivoyage.org/wiki/Oman	over 9 rows: weaker Dishes row
+DROP	OMN	Dishes		https://en.wikivoyage.org/wiki/Oman	over 9 rows: weaker Dishes row
+OK	OMN	Dishes	Oman is known for dates and for halwa, a soft sweet that you eat with a spoon.	https://en.wikivoyage.org/wiki/Oman	source passage supports it
+FIX	OMN	Water	Do not drink the tap water, says Germany's 2026 travel advice. Drink bottled, filtered or disinfected water.	https://www.auswaertiges-amt.de/de/service/laender/oman-node/omansicherheit-204160	'advice differs' weakened the official advice
+OK	OMN	Eating out	Beach stalls sell mishakeek, small pieces of grilled meat on sticks. Street cafés sell cheap shawarma and falafel.	https://en.wikivoyage.org/wiki/Oman	source passage supports it
+OK	OMN	Diet	Harees looks like plain porridge, but it has wheat, ghee and meat. Falafel is a cheap choice without meat.	https://en.wikivoyage.org/wiki/Oman	source passage supports it
+OK	OMN	Stomach	Typhoid can occur here. It spreads through unsafe food and water, so take care with both.	https://travelhealthpro.org.uk/countries/oman	source passage supports it
+OK	OMN	Allergy	Lamb shawarma often has tahini, a sesame sauce. Ask before you order if you cannot eat sesame.	https://en.wikivoyage.org/wiki/Oman	source passage supports it
+OK	OMN	Allergy	In 2025 the Gulf standards body approved a rule on how food packets must name allergens.	https://www.gso.org.sa/store/standards/GSO:948494/GSO%202810:2025?lang=en	source passage supports it
+OK	OMN	Medicines	Bringing painkillers or medicines for mental health without a letter from your doctor may be a crime. Carry a letter in more than one language (2026).	https://www.auswaertiges-amt.de/de/service/laender/oman-node/omansicherheit-204160	source passage supports it
+OK	OMN	Emergency	For an ambulance, call 9999.	https://www.gov.uk/foreign-travel-advice/oman/health	confirmed on GOV.UK page
+FIX	PAK	Dishes	Nihari is a slow-cooked meat stew. It is often eaten with naan bread, and is a traditional breakfast.	https://en.wikipedia.org/wiki/Nihari	'many people' not in source
+OK	PAK	Dishes	Halwa puri is a favourite weekend breakfast. It is fried bread with a sweet semolina dish.	https://en.wikivoyage.org/wiki/Pakistan	source passage supports it
+DROP	PAK	Dishes		https://en.wikipedia.org/wiki/Pakistani_cuisine	over 9 rows: weaker Dishes row
+OK	PAK	Water	Do not drink the tap water. Fizzy bottled water helps, because you can tell more easily if a bottle was opened before (2026).	https://www.auswaertiges-amt.de/de/service/laender/pakistan-node/pakistansicherheit-204974	source passage supports it
+OK	PAK	Eating out	Lahore has whole streets for food, such as the one at Gawalmandi. Go in the evening for dinner.	https://en.wikivoyage.org/wiki/Lahore	source passage supports it
+OK	PAK	Diet	Lentil and vegetable dishes are easy to find. Some are cooked with ghee, a butter fat, so vegans should ask.	https://en.wikipedia.org/wiki/Pakistani_cuisine	source passage supports it
+OK	PAK	Stomach	Cholera and typhoid can occur here. Both spread through unsafe food and water.	https://wwwnc.cdc.gov/travel/destinations/traveler/none/pakistan	source passage supports it
+OK	PAK	Allergy	Some naan bread has sesame seeds on top. Kulfi, the local ice cream, often contains nuts.	https://en.wikivoyage.org/wiki/Pakistan	source passage supports it
+OK	PAK	Medicines	Medicines often run short. Bring a good supply of what you need, with the prescription (2026).	https://www.gov.uk/foreign-travel-advice/pakistan/health	confirmed on GOV.UK page
+OK	PAK	Emergency	For an ambulance, call 1122.	https://www.gov.uk/foreign-travel-advice/pakistan/health	confirmed on GOV.UK page
+OK	PSE	Dishes	Musakhan is a national dish. It is roast chicken with onions, sumac and pine nuts on flat bread.	https://en.wikipedia.org/wiki/Musakhan	source passage supports it
+OK	PSE	Dishes	The city of Nablus is known for kanafeh. It is a hot sweet of white cheese, thin pastry and syrup.	https://en.wikipedia.org/wiki/Palestinian_cuisine	source passage supports it
+DROP	PSE	Dishes		https://en.wikivoyage.org/wiki/Palestinian_territories	over 9 rows: weaker Dishes row
+FIX	PSE	Water	Many visitors drink bottled water, not tap water. Avoid ice cubes too.	https://en.wikivoyage.org/wiki/Palestinian_territories	only Wikivoyage; no official page found; cautious wording
+OK	PSE	Eating out	Almost every meal comes with bread. People often use it in place of a fork or spoon.	https://en.wikivoyage.org/wiki/Palestinian_territories	source passage supports it
+FIX	PSE	Diet	Rummaniyya is a dish of lentils, aubergine, unripe pomegranate seeds and tahini, a sesame paste.	https://en.wikipedia.org/wiki/Palestinian_cuisine	'from the coast' and 'no meat' not stated in source
+OK	PSE	Stomach	Typhoid can occur here. It spreads through unsafe food and water, so take care with both.	https://travelhealthpro.org.uk/countries/palestine	source passage supports it
+OK	PSE	Allergy	Jerusalem ka'ak bread is covered with sesame. Many sweets are filled with almonds, walnuts or pistachios.	https://en.wikipedia.org/wiki/Palestinian_cuisine	source passage supports it
+FIX	PSE	Local habit	In a West Bank study, healers named sage and other plants for diarrhoea. This is a custom, not a proven treatment.	https://staff.najah.edu/en/publications/13192/	study asked healers, not the public
+OK	PSE	Emergency	For an ambulance, call 101.	https://www.gov.uk/foreign-travel-advice/palestine/health	confirmed on GOV.UK page
+OK	QAT	Dishes	Machboos is the national dish. It is spiced rice with meat, onions and tomatoes.	https://en.wikipedia.org/wiki/Qatari_cuisine	source passage supports it
+DROP	QAT	Dishes		https://en.wikipedia.org/wiki/Qatari_cuisine	over 9 rows: weaker Dishes row
+FIX	QAT	Water	Most people here drink bottled water. A Qatar study in 2015 found tap water as safe as bottled water.	https://thepeninsulaqatar.com/article/12/02/2015/tap-water-as-safe-as-bottled-water-qf-study	cautious part first; study is old
+OK	QAT	Eating out	Restaurants in the souqs, the old markets, are worth a visit. Many close in the afternoon.	https://en.wikivoyage.org/wiki/Qatar	source passage supports it
+FIX	QAT	Diet	Almost all food sold here is halal. Restaurants do not serve pork.	https://en.wikivoyage.org/wiki/Qatar	'common and cheap' was not in source
+OK	QAT	Stomach	Typhoid can occur here. It spreads through unsafe food and water, so take care with both.	https://travelhealthpro.org.uk/countries/qatar	source passage supports it
+FIX	QAT	Allergy	Daqoos, a local red chilli mix, contains crushed sesame and wheat. Ask what is in the food.	https://en.wikipedia.org/wiki/Qatari_cuisine	second sentence was not in source
+OK	QAT	Allergy	In 2025 the Gulf standards body approved a rule on how food packets must name allergens.	https://www.gso.org.sa/store/standards/GSO:948494/GSO%202810:2025?lang=en	source passage supports it
+FIX	QAT	Medicines	Codeine, tramadol and pregabalin are controlled. Get approval first, or declare them on arrival with your prescription and medical report.	https://fli.moph.gov.qa/GuideEn.pdf	names the papers the guide asks for
+OK	QAT	Emergency	For an ambulance, call 999.	https://www.gov.uk/foreign-travel-advice/qatar/health	confirmed on GOV.UK page
+OK	SAU	Dishes	Kabsa is a national dish. It is basmati rice with meat, vegetables and spices.	https://en.wikivoyage.org/wiki/Saudi_Arabia	source passage supports it
+DROP	SAU	Dishes		https://en.wikipedia.org/wiki/Saudi_Arabian_cuisine	over 9 rows: weaker Dishes row
+DROP	SAU	Dishes		https://en.wikivoyage.org/wiki/Saudi_Arabia	over 9 rows: weaker Dishes row
+FIX	SAU	Water	Do not drink the tap water, says Germany's 2026 travel advice. Drink bottled, filtered or disinfected water.	https://www.auswaertiges-amt.de/de/service/laender/saudiarabien-node/saudiarabiensicherheit-202298	Wikivoyage safety claim removed; it also reports dysentery from tanks
+FIX	SAU	Eating out	At prayer time, some restaurants close their doors. Guests inside can usually stay, but new guests may have to wait.	https://en.wikivoyage.org/wiki/Saudi_Arabia	same guide says prayer closing has changed
+OK	SAU	Diet	Many restaurants have a dish without meat, or can leave the meat out. Fava beans and falafel are cheap choices.	https://en.wikivoyage.org/wiki/Saudi_Arabia	source passage supports it
+OK	SAU	Stomach	Do not drink raw camel milk. Camels can carry MERS, a lung illness.	https://travelhealthpro.org.uk/countries/saudi-arabia	source passage supports it
+OK	SAU	Allergy	Some local breads have sesame seeds on top. Many desserts, such as baklava, contain nuts.	https://en.wikipedia.org/wiki/Saudi_Arabian_cuisine	source passage supports it
+OK	SAU	Allergy	In 2025 the Gulf standards body approved a rule on how food packets must name allergens.	https://www.gso.org.sa/store/standards/GSO:948494/GSO%202810:2025?lang=en	source passage supports it
+OK	SAU	Medicines	Since 1 November 2025, travellers need a permit to carry medicines with narcotic or psychotropic drugs.	https://saudigazette.com.sa/article/656204/SAUDI-ARABIA/Travelers-are-required-to-carry-clearance-permit-for-controlled-drugs-starting-from-Saturday	source passage supports it
+OK	SAU	Emergency	For an ambulance, call 911.	https://www.gov.uk/foreign-travel-advice/saudi-arabia/health	confirmed on GOV.UK page
+OK	SYR	Dishes	Muhammara comes from the city of Aleppo. It is a red dip of peppers, walnuts and breadcrumbs.	https://en.wikipedia.org/wiki/Muhammara	source passage supports it
+OK	SYR	Dishes	Damascus is known for its stretchy ice cream. The shop Bakdash has made it for more than 100 years.	https://en.wikivoyage.org/wiki/Syria	source passage supports it
+FIX	SYR	Dishes	Kibbeh is a national dish. It is ground meat with bulgur wheat and spices. Some is served raw, and raw meat can make you ill.	https://en.wikipedia.org/wiki/Kibbeh	source says also served raw; risk added
+FIX	SYR	Water	Do not drink the tap water. Drink bottled, filtered or disinfected water.	https://www.auswaertiges-amt.de/de/service/laender/syrien-node/syriensicherheit-204278	small-town sentence was not in the cited source
+FIX	SYR	Eating out	Street stalls in most towns sell fresh fruit juice. Ask if ice or tap water is added.	https://en.wikivoyage.org/wiki/Syria	no warning although cholera can occur
+FIX	SYR	Diet	Foul, a warm dish of fava beans, has no meat. Falafel and fattoush salad have no meat either.	https://en.wikivoyage.org/wiki/Syria	'So do' reversed the meaning
+OK	SYR	Stomach	Cholera can occur here. It spreads through unsafe food and water, but it is rare in travellers.	https://wwwnc.cdc.gov/travel/destinations/traveler/none/syria	source passage supports it
+OK	SYR	Allergy	Barazek biscuits are covered with sesame. Muhammara dip has walnuts, and baklava has nuts.	https://en.wikipedia.org/wiki/Syrian_cuisine	source passage supports it
+OK	TJK	Dishes	Qurutob is a national dish. It is flaky bread in a sour cheese sauce, with onions and vegetables on top.	https://en.wikivoyage.org/wiki/Tajikistan	source passage supports it
+OK	TJK	Dishes	Osh, or plov, is rice fried with meat and carrots. It is cooked in a big iron pot.	https://en.wikivoyage.org/wiki/Tajikistan	source passage supports it
+DROP	TJK	Dishes		https://en.wikivoyage.org/wiki/Tajikistan	over 9 rows: weaker Dishes row
+OK	TJK	Water	Do not drink the tap water, and avoid ice in drinks. Use bottled water for your teeth too.	https://www.auswaertiges-amt.de/de/service/laender/tadschikistan-node/tadschikistansicherheit-206756	source passage supports it
+OK	TJK	Eating out	People often share one large plate of osh in the middle of the table. You can also ask for your own plate.	https://en.wikivoyage.org/wiki/Tajikistan	source passage supports it
+FIX	TJK	Diet	Qurutob is usually made without meat, but may be cooked in animal fat, so ask. Vegan and gluten-free food is hard to find.	https://en.wikivoyage.org/wiki/Tajikistan	source says animal oils may be used; meat is sometimes added
+OK	TJK	Stomach	Take care with street food. Do not eat fruit or vegetables that are not washed.	https://en.wikivoyage.org/wiki/Tajikistan	source passage supports it
+OK	TJK	Allergy	Qurutob contains milk and wheat, from its dried cheese and bread. Both are common in Tajik food.	https://en.wikipedia.org/wiki/Qurutob	source passage supports it
+OK	TJK	Medicines	Some brand-name medicines may be fake. Bring your own supply and the prescription (2026).	https://www.gov.uk/foreign-travel-advice/tajikistan/health	confirmed on GOV.UK page
+DROP	TJK	Local habit		https://en.wikipedia.org/wiki/Nabat_(candy)	over 9 rows; source is general, not about Tajikistan
+OK	TJK	Emergency	For an ambulance, call 03, or 103 from a mobile phone. Most operators speak only Tajik and Russian.	https://www.gov.uk/foreign-travel-advice/tajikistan/health	confirmed on GOV.UK page
+OK	TKM	Dishes	Plov is a dish for feasts and guests. It is rice with mutton, carrots, onions and garlic.	https://en.wikipedia.org/wiki/Turkmen_cuisine	source passage supports it
+DROP	TKM	Dishes		https://en.wikivoyage.org/wiki/Turkmenistan	over 9 rows: weaker Dishes row
+OK	TKM	Dishes	The country is known for its melons. They even have their own holiday, Melon Day.	https://en.wikipedia.org/wiki/Turkmen_cuisine	source passage supports it
+OK	TKM	Water	Do not drink the tap water, and avoid ice in drinks. Use boiled and filtered water or bottled water (2026).	https://www.gov.uk/foreign-travel-advice/turkmenistan/health	confirmed on GOV.UK page
+OK	TKM	Eating out	Every town has a market, often open from 08:00 to 20:00. You can find plov and other local food there.	https://en.wikivoyage.org/wiki/Turkmenistan	source passage supports it
+FIX	TKM	Diet	Many dishes are made with mutton or lamb. Some manty dumplings are filled with pumpkin, so ask what is inside.	https://en.wikipedia.org/wiki/Turkmen_cuisine	manty may also have meat
+OK	TKM	Stomach	Typhoid and hepatitis A are common here. Both spread through unsafe food and water (2026).	https://www.gov.uk/foreign-travel-advice/turkmenistan/health	confirmed on GOV.UK page
+OK	TKM	Allergy	Wheat bread comes with almost every meal. Some kinds are made with butter, so ask about milk.	https://en.wikipedia.org/wiki/Turkmen_cuisine	source passage supports it
+FIX	TKM	Medicines	Bring a copy of your prescription. Without one, you could be prosecuted for strong painkillers (2026).	https://www.gov.uk/foreign-travel-advice/turkmenistan/health	source gives the legal risk
+OK	TKM	Emergency	For an ambulance, call 03 from a landline or 003 from a mobile phone.	https://www.gov.uk/foreign-travel-advice/turkmenistan/health	confirmed on GOV.UK page
+OK	TUR	Dishes	Iskender kebap is thin meat on bread with tomato sauce, butter and yoghurt. It comes from the city of Bursa.	https://en.wikipedia.org/wiki/%C4%B0skender_kebap	source passage supports it
+OK	TUR	Dishes	The city of Gaziantep is known for baklava. It is thin pastry with pistachios and syrup.	https://en.wikivoyage.org/wiki/Gaziantep	source passage supports it
+DROP	TUR	Dishes		https://en.wikipedia.org/wiki/Turkish_cuisine	over 9 rows: weaker Dishes row
+FIX	TUR	Water	Do not drink the tap water. Drink bottled water, and use it to brush your teeth if you can.	https://www.auswaertiges-amt.de/de/service/laender/tuerkei-node/tuerkeisicherheit-201962	official page contradicts the tooth-brushing claim
+OK	TUR	Eating out	Look for an "esnaf lokantası". It is a simple local restaurant with home-style food, such as stews and beans in tomato sauce.	https://en.wikivoyage.org/wiki/Turkey	source passage supports it
+OK	TUR	Diet	Look for zeytinyağlı, vegetable dishes in olive oil. The Aegean region is easy for vegetarians, but other areas can be harder.	https://en.wikivoyage.org/wiki/Turkey	source passage supports it
+OK	TUR	Stomach	Fake or home-made alcohol can contain methanol, a poison. People have died from it, also in Ankara and Istanbul (2026).	https://www.gov.uk/foreign-travel-advice/turkey/safety-and-security	confirmed on GOV.UK page
+DROP	TUR	Allergy		https://dergipark.org.tr/en/download/article-file/2934524	2023 study; availability in 2026 not confirmed
+OK	TUR	Allergy	Simit, the street bread ring, is covered in sesame. Nuts are in many desserts, and tahini is a common sauce.	https://en.wikipedia.org/wiki/Turkish_cuisine	source passage supports it
+OK	TUR	Medicines	Some common medicines are controlled. Ask the Turkish embassy which papers you need (2026).	https://www.gov.uk/foreign-travel-advice/turkey/health	confirmed on GOV.UK page
+OK	TUR	Emergency	For an ambulance, call 112.	https://www.gov.uk/foreign-travel-advice/turkey/health	confirmed on GOV.UK page
+OK	UZB	Dishes	Plov is the national dish. It is rice with mutton, carrots and onions, and each region cooks it in its own way.	https://en.wikipedia.org/wiki/Uzbek_cuisine	source passage supports it
+OK	UZB	Dishes	Samarkand is known for its round bread, baked in a clay oven. Bread comes with every meal.	https://en.wikivoyage.org/wiki/Uzbekistan	source passage supports it
+DROP	UZB	Dishes		https://en.wikivoyage.org/wiki/Uzbekistan	over 9 rows: weaker Dishes row
+FIX	UZB	Water	Do not drink the tap water. Drink bottled, filtered or disinfected water.	https://www.auswaertiges-amt.de/de/service/laender/usbekistan-node/usbekistansicherheit-206790	official source replaces Wikivoyage
+OK	UZB	Eating out	Tea houses, called chaikhanas, are an important place to meet. People drink green tea all day.	https://en.wikipedia.org/wiki/Uzbek_cuisine	source passage supports it
+OK	UZB	Diet	Most national dishes have meat. Bukhara also has its own Jewish cooking, which follows kosher rules.	https://en.wikipedia.org/wiki/Uzbek_cuisine	source passage supports it
+OK	UZB	Stomach	Typhoid can occur here. It spreads through unsafe food and water, so take care with both.	https://travelhealthpro.org.uk/countries/uzbekistan	source passage supports it
+OK	UZB	Allergy	Round bread may have sesame seeds on top. Nuts and halva often come with tea at the end of a feast.	https://en.wikipedia.org/wiki/Uzbek_cuisine	source passage supports it
+OK	UZB	Medicines	Medicines with codeine can cause problems at the border. Check the official list, and declare all medicines (2026).	https://www.gov.uk/foreign-travel-advice/uzbekistan/entry-requirements	confirmed on GOV.UK page
+DROP	UZB	Local habit		https://en.wikipedia.org/wiki/Nabat_(candy)	over 9 rows; source is general folk belief
+OK	UZB	Emergency	For an ambulance, call 103.	https://www.gov.uk/foreign-travel-advice/uzbekistan/health	confirmed on GOV.UK page
+OK	YEM	Dishes	Saltah is a national dish. It is a hot meat stew with fenugreek, eaten at lunch.	https://en.wikivoyage.org/wiki/Yemen	source passage supports it
+OK	YEM	Dishes	Mandi comes from the Hadhramaut region. The meat hangs over the rice in a clay oven, so the juice drops onto it.	https://en.wikivoyage.org/wiki/Yemen	source passage supports it
+OK	YEM	Dishes	Yemen is known for its honey. Bint al-sahn is a flat bread with a lot of honey on it.	https://en.wikivoyage.org/wiki/Yemen	source passage supports it
+FIX	YEM	Water	Do not drink the tap water. Drink bottled, filtered or disinfected water.	https://www.auswaertiges-amt.de/de/service/laender/jemen-node/jemensicherheit-202260	official source replaces Wikivoyage
+OK	YEM	Eating out	Lunch is the biggest meal of the day, not dinner.	https://en.wikipedia.org/wiki/Yemeni_cuisine	source passage supports it
+FIX	YEM	Diet	Some fava bean dishes are cooked with ghee, a butter fat. Vegans should ask.	https://en.wikipedia.org/wiki/Yemeni_cuisine	'no meat' for all bean dishes not in source
+OK	YEM	Stomach	Cholera spreads through unsafe food and water. Yemen reported more than 90,000 cases in 2025.	https://travelhealthpro.org.uk/countries/yemen	source passage supports it
+OK	YEM	Allergy	Pastries are made with butter fat, called semn. Many dishes also have wheat bread in them.	https://en.wikipedia.org/wiki/Yemeni_cuisine	source passage supports it
+OK	YEM	Emergency	For an ambulance, call 191. The service may not be able to come, because of the war (2026).	https://www.gov.uk/foreign-travel-advice/yemen/health	confirmed on GOV.UK page
+NEW	SYR	Emergency	For medical help, call 110. The service may not respond, because of damage from the war (2026).	https://travel.gc.ca/destinations/syria	Canada lists 110; GOV.UK warns services could be unresponsive

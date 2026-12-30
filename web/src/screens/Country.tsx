@@ -15,6 +15,7 @@ import { SmallGlobe } from "../Stage";
 import { CarePanel } from "../Care";
 import { CulturePanel } from "../Culture";
 import { LifePanel } from "../Life";
+import { FoodPanel } from "../Food";
 import { DecidePanel } from "../Decide";
 import { Cover, Landmarks } from "../Story";
 import { Problem } from "../App";
@@ -162,6 +163,7 @@ export default function CountryScreen({ core }: { core: Core }) {
         <CarePanel iso3={iso3} />
         <CulturePanel iso3={iso3} />
         <LifePanel iso3={iso3} />
+        <FoodPanel core={core} iso3={iso3} />
         <MoneyPanel key={`money-${iso3}`} core={core} iso3={iso3} />
         <DecidePanel key={iso3} iso3={iso3} name={name} places={withThis("/travel")} />
         <Panel icon="layers" title={`Five topics, ${latest}`}>

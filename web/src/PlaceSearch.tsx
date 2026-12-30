@@ -4,7 +4,7 @@ import { Link, useLocation } from "react-router";
 import { CareLevel } from "./Care";
 import { Flag, Panel } from "./components";
 import Icon, { type IconName } from "./Icon";
-import { loadCare, loadClimate, loadCulture, loadLife, loadPlaces, useLoaded, type Core, type Country, type Places } from "./lib/data";
+import { loadCare, loadClimate, loadCulture, loadFood, loadLife, loadPlaces, useLoaded, type Core, type Country, type Places } from "./lib/data";
 import { airportsNear, everywhere, find, inside, mentions, people, placeAt, type Place, type PlaceKind } from "./lib/places";
 import { MONTHS, isDesert, weatherInWords, weatherOf } from "./lib/climate";
 import { nameOf } from "./lib/view";
@@ -88,10 +88,12 @@ function useLines(iso3: string, country: Country | null | undefined): Line[] {
   const care = useLoaded(loadCare, "care").data?.countries[iso3];
   const culture = useLoaded(loadCulture, "culture").data?.countries[iso3];
   const life = useLoaded(loadLife, "life").data?.countries[iso3];
+  const food = useLoaded(loadFood, "food").data?.countries[iso3];
   return [
     ...(care?.cautions ?? []).map((c) => ({ from: "Take care", text: c.text, url: c.source_url })),
     ...(culture?.tips ?? []).map((t) => ({ from: "Good to know", text: t.text, url: t.source_url })),
     ...(life ?? []).map((f) => ({ from: f.topic, text: f.text, url: f.source_url })),
+    ...(food?.facts ?? []).map((f) => ({ from: f.topic === "Dishes" ? "Food" : f.topic, text: f.text, url: f.source_url })),
     ...(country?.places ?? []).filter((p) => p.status === "approved").map((p) => ({ from: "Landmark", text: `${p.name}: ${p.description}`, url: p.source_url })),
     ...(country?.fun_facts ?? []).filter((f) => f.status === "approved").map((f) => ({ from: "Fact", text: f.text, url: f.source_url })),
   ];

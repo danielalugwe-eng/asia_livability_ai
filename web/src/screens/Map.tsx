@@ -16,6 +16,7 @@ import { PlaceNote, PlaceSearch } from "../PlaceSearch";
 import type { Place } from "../lib/places";
 import { TipLines } from "../Culture";
 import { LifeLines } from "../Life";
+import { FoodLines } from "../Food";
 import { canDraw3D, Stage } from "../Stage";
 import type { Move } from "./Globe";
 
@@ -163,7 +164,7 @@ export default function AsiaMap({ core, rows, by, year, flat, onFlat, picked, on
         </div>
         {chosen && (
           <div className="story" tabIndex={0} role="region" aria-label={`About ${chosen.name}`} key={chosen.iso3}>
-            {story.data ? <Story country={story.data} money={<MoneyLines core={core} iso3={chosen.iso3} />} tips={<><CareLines iso3={chosen.iso3} /><LifeLines iso3={chosen.iso3} /><TipLines iso3={chosen.iso3} /></>} /> : <p className="hint">{story.error ?? (story.data === null ? "No story yet." : "Loading…")}</p>}
+            {story.data ? <Story country={story.data} money={<MoneyLines core={core} iso3={chosen.iso3} />} tips={<><CareLines iso3={chosen.iso3} /><LifeLines iso3={chosen.iso3} /><FoodLines iso3={chosen.iso3} /><TipLines iso3={chosen.iso3} /></>} /> : <p className="hint">{story.error ?? (story.data === null ? "No story yet." : "Loading…")}</p>}
             <h3><Icon name="layers" size={18} /> Five topics</h3>
             <ul className="mini">
               {PILLARS.map((p) => (

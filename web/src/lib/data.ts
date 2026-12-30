@@ -111,6 +111,15 @@ const life = z.strictObject({
     topic: z.enum(["Fitness", "Remote workers", "Community", "Daily life", "Known for"]), text: z.string(), source_url: url,
   }))),
 });
+const food = z.strictObject({
+  checked: day,
+  countries: z.record(z.string().length(3), z.strictObject({
+    photo: z.strictObject({ dish: z.string(), author: z.string(), licence: z.string(), source_url: url }).nullable(),
+    facts: z.array(z.strictObject({
+      topic: z.enum(["Dishes", "Eating out", "Diet", "Local habit", "Water", "Stomach", "Allergy", "Medicines", "Emergency"]), text: z.string(), source_url: url,
+    })),
+  })),
+});
 /** One file for each country. The key of a place is "lat,lon", as in places.json. */
 export const climate = z.strictObject({
   checked: day,
@@ -165,6 +174,7 @@ export const FILES = {
   culture: ["culture.json", culture],
   care: ["care.json", care],
   life: ["life.json", life],
+  food: ["food.json", food],
 } as const;
 
 export type Manifest = z.infer<typeof manifest>;
@@ -176,6 +186,7 @@ export type Places = z.infer<typeof places>;
 export type Culture = z.infer<typeof culture>;
 export type Care = z.infer<typeof care>;
 export type Life = z.infer<typeof life>;
+export type Food = z.infer<typeof food>;
 export type Climate = z.infer<typeof climate>;
 export type Quality = z.infer<typeof quality>;
 export type Country = z.infer<typeof country>;
@@ -235,6 +246,7 @@ export const loadPlaces = () => load(FILES.places[0], FILES.places[1]);
 export const loadCulture = () => load(FILES.culture[0], FILES.culture[1]);
 export const loadCare = () => load(FILES.care[0], FILES.care[1]);
 export const loadLife = () => load(FILES.life[0], FILES.life[1]);
+export const loadFood = () => load(FILES.food[0], FILES.food[1]);
 export const loadClimate = (iso3: string) => load(`climate/${iso3}.json`, climate);
 export const loadChanges = () => load("changes.json", changes);
 

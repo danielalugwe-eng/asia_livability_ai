@@ -24,6 +24,7 @@ FILES = {
     "culture.json": "culture",
     "care.json": "care",
     "life.json": "life",
+    "food.json": "food",
     **{f"countries/XA{letter}.json": "country" for letter in "ABCDE"},
 }
 
@@ -96,3 +97,18 @@ def test_every_life_fact_needs_a_source():
 def test_the_published_life_facts_match_the_schema():
     path = ROOT / "web" / "public" / "data" / "life.json"
     validator("life").validate(json.loads(path.read_text(encoding="utf-8")))
+
+
+def test_every_food_fact_needs_a_source_and_a_known_topic():
+    food = load("food.json")
+    fact = food["countries"]["XAA"]["facts"][0]
+    fact["topic"] = "Cure"
+    assert not validator("food").is_valid(food)
+    fact["topic"] = "Water"
+    del fact["source_url"]
+    assert not validator("food").is_valid(food)
+
+
+def test_the_published_food_facts_match_the_schema():
+    path = ROOT / "web" / "public" / "data" / "food.json"
+    validator("food").validate(json.loads(path.read_text(encoding="utf-8")))

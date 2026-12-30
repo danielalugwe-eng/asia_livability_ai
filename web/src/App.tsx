@@ -72,7 +72,7 @@ export default function App() {
   return (
     <>
       <header>
-        <p className="brand"><Icon name="globe" size={24} /> Asia Livability</p>
+        <p className="brand"><img src="./logo.svg" alt="Asia Livability" width="198" height="32" /></p>
         <nav aria-label="Screens">
           {SCREENS.map(([path, text, icon]) => (
             <NavLink key={path} to={to(path)} end={path === "/"}><Icon name={icon} /><span>{text}</span></NavLink>

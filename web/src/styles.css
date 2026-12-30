@@ -27,8 +27,8 @@ small { color: var(--text-2); font-size: .8125rem; font-weight: 400; }
 
 /* Header, and the bar at the bottom of a phone */
 header { position: sticky; top: 0; z-index: 20; display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 8px 24px; background: var(--bg); border-bottom: 1px solid var(--line); }
-.brand { font-weight: 700; display: flex; align-items: center; gap: 8px; }
-.brand .icon { color: var(--accent); }
+.brand { display: flex; flex: none; }
+.brand img { border-radius: 0; }
 nav { display: flex; gap: 4px; }
 nav a { display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 14px; border-radius: 999px; color: var(--text-2); text-decoration: none; transition: background 160ms, color 160ms; }
 nav a:hover { background: var(--raised); color: var(--text); }
@@ -435,3 +435,11 @@ textarea { padding: 10px 12px; resize: vertical; }
 .fit h3:focus:not(:focus-visible) { outline: none; }
 @media print { .paste, .limits, .tabs { display: none !important; } .on-paper { display: grid; } }
 @media (max-width: 359px) { nav:not(.tabs) { padding-inline: 0; } nav:not(.tabs) :is(a, a.active) { font-size: .6563rem; padding: 0; letter-spacing: -.01em; } }
+
+/* Food */
+.food > * + * { margin-top: 14px; }
+.food h3 + .tips, .food details > * + * { margin-top: 10px; }
+.dish { display: grid; gap: 20px; align-items: start; }
+.dish img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+.danger { border: 1px solid var(--accent); border-left-width: 5px; border-radius: 10px; padding: 14px; background: var(--raised); display: grid; gap: 10px; }
+@media (min-width: 900px) { .dish { grid-template-columns: minmax(0, 1fr) minmax(0, 1.8fr); } }

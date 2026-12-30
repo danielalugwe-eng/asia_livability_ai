@@ -1,0 +1,167 @@
+OK	AFG	Dishes	Kabuli pulao is the national dish. It is rice cooked with raisins, carrots, nuts and lamb or beef.	https://en.wikipedia.org/wiki/Afghan_cuisine	source passage supports it
+OK	AFG	Dishes	Aushak are dumplings filled with chives. They come with tomato sauce, yoghurt and dried mint.	https://en.wikipedia.org/wiki/Aushak	source passage supports it
+OK	AFG	Dishes	Chapli kebab is a flat patty of minced beef. It is known in the east of the country.	https://en.wikipedia.org/wiki/Afghan_cuisine	source passage supports it
+OK	AFG	Water	Do not drink the tap water. Germany's 2026 travel advice says to drink only water from a safe source.	https://www.auswaertiges-amt.de/de/service/laender/afghanistan-node/afghanistansicherheit-204692	confirmed: Auswärtiges Amt, page dated 30 Dec 2026
+OK	AFG	Eating out	People buy kebabs in restaurants and from outdoor street stalls.	https://en.wikipedia.org/wiki/Afghan_cuisine	source passage supports it
+OK	AFG	Diet	Mash palao is a rice dish without meat. It has mung beans, apricots and bulgur wheat.	https://en.wikipedia.org/wiki/Afghan_cuisine	source passage supports it
+FIX	AFG	Stomach	Cholera spreads through unsafe water and food. More than 150,000 cases were reported here from January to early November 2025.	https://travelhealthpro.org.uk/countries/afghanistan	shortened; number confirmed (153,849, ECDC)
+FIX	AFG	Allergy	Afghan naan bread may have sesame seeds on top. Some rice dishes have pistachios or almonds.	https://en.wikivoyage.org/wiki/Afghanistan	source names them in some rice dishes only
+OK	AFG	Emergency	The ambulance number in Kabul is 102. Each province has its own number, and there are few public ambulances.	https://www.gov.uk/foreign-travel-advice/afghanistan/health	UK page; Canada also gives 102
+DROP	ARE	Dishes		https://en.wikivoyage.org/wiki/United_Arab_Emirates	over 9 rows for this country; weakest dish
+OK	ARE	Dishes	Balaleet is a popular breakfast. It is thin sweet noodles with cardamom and saffron, with an omelette on top.	https://en.wikipedia.org/wiki/Balaleet	source passage supports it
+OK	ARE	Dishes	The country is known for dates and camel milk. Supermarkets sell camel milk, also with chocolate or strawberry taste.	https://en.wikivoyage.org/wiki/United_Arab_Emirates	source passage supports it
+FIX	ARE	Water	Abu Dhabi's water company said in 2020 that tap water is safe, but building tanks must be clean. Most people drink bottled water.	https://gulfnews.com/uae/tap-water-in-abu-dhabi-homes-safe-to-drink-1.69002492	'safe in the UAE' rests on Wikivoyage alone; now the utility's own statement for Abu Dhabi; bottled water habit is from Wikivoyage
+OK	ARE	Eating out	In Ramadan, many restaurants serve large iftar meals after sunset. Book early, because they are very popular.	https://en.wikivoyage.org/wiki/United_Arab_Emirates	source passage supports it
+OK	ARE	Diet	Almost all food is halal. Vegetarian restaurants are easy to find, and kosher food is becoming more common.	https://en.wikivoyage.org/wiki/United_Arab_Emirates	source passage supports it
+DROP	ARE	Stomach		https://travelhealthpro.org.uk/countries/united-arab-emirates	over 9 rows; repeated typhoid sentence
+OK	ARE	Allergy	Luqaimat are fried sweet dough balls. They can be rolled in sesame seeds.	https://en.wikipedia.org/wiki/Emirati_cuisine	source passage supports it
+DROP	ARE	Allergy		https://www.gso.org.sa/store/standards/GSO:948494/GSO%202810:2025?lang=en	standard approved only; source gives no start date or national effect, so of no use to a reader
+OK	ARE	Medicines	Some common medicines are controlled here. You need approval from the health ministry before you travel (2026).	https://www.gov.uk/foreign-travel-advice/united-arab-emirates/health	source passage supports it
+OK	ARE	Local habit	After a meal, some people drink red tea with mint. They see it as good for digestion.	https://en.wikipedia.org/wiki/Emirati_cuisine	custom only
+OK	ARE	Emergency	For an ambulance, call 998.	https://www.gov.uk/foreign-travel-advice/united-arab-emirates/health	UK and Canada agree
+OK	ARM	Dishes	Harissa is a national dish. It is a thick porridge of wheat with chicken or lamb.	https://en.wikivoyage.org/wiki/Armenia	source passage supports it
+OK	ARM	Dishes	Khorovats is grilled meat, often pork, lamb or beef. People make it for special days.	https://en.wikipedia.org/wiki/Khorovats	source passage supports it
+OK	ARM	Dishes	Armenia is known for its fruit, above all apricots. Peaches, grapes and pomegranates are popular too.	https://en.wikivoyage.org/wiki/Armenia	source passage supports it
+FIX	ARM	Water	A travel guide says tap water is generally safe. To be careful, drink bottled or boiled water, above all outside towns.	https://en.wikivoyage.org/wiki/Armenia	'safe' rests on Wikivoyage alone; no official confirmation; cautious advice added
+OK	ARM	Eating out	In summer, people in Yerevan like to sit in outdoor cafés.	https://en.wikivoyage.org/wiki/Yerevan	source passage supports it
+OK	ARM	Diet	Lavash, the thin flat bread, comes with many meals. It is made from wheat, so it has gluten.	https://en.wikipedia.org/wiki/Armenian_cuisine	source passage supports it
+OK	ARM	Stomach	Hepatitis A can spread through food and water, and US health officials name it for Armenia. Ask your doctor about it before you travel.	https://wwwnc.cdc.gov/travel/destinations/traveler/none/armenia	source passage supports it
+FIX	ARM	Allergy	Nuts and sesame are common in Armenian sweets. Some main dishes also have walnuts or almonds.	https://en.wikipedia.org/wiki/Armenian_cuisine	'some', not all, main dishes
+FIX	ARM	Emergency	For an ambulance, call 103 or 911. On 911 you can ask for someone who speaks English.	https://www.gov.uk/foreign-travel-advice/armenia/health	UK page gives 911; Canada's page gives 103 for medical help and 112 for all services
+OK	AZE	Dishes	Piti is a soup of mutton, potatoes, chickpeas and saffron. Each person gets a small clay pot.	https://en.wikipedia.org/wiki/Piti_(food)	source passage supports it
+DROP	AZE	Dishes		https://en.wikivoyage.org/wiki/Azerbaijan	over 9 rows for this country; weakest dish; repeats the piti row
+DROP	AZE	Dishes		https://en.wikipedia.org/wiki/Azerbaijani_cuisine	over 9 rows for this country; weakest dish
+OK	AZE	Water	Tap water is not safe everywhere. Belgium's travel advice says to drink only from unopened bottles.	https://diplomatie.belgium.be/nl/landen/azerbeidzjan/reizen-naar-azerbeidzjan-reisadvies/gezondheid-en-hygiene-azerbeidzjan	official Belgian page
+OK	AZE	Eating out	Baku has many outdoor tea houses that serve tea and sweets. Some people play backgammon or dominoes there.	https://en.wikivoyage.org/wiki/Baku	source passage supports it
+OK	AZE	Eating out	Most restaurants and cafés stay open in Ramadan. Some change their opening hours.	https://www.gov.uk/foreign-travel-advice/azerbaijan/safety-and-security	source passage supports it
+FIX	AZE	Diet	Many dishes have meat. Dovga is a yoghurt and herb soup, but some cooks add meatballs, so ask first.	https://en.wikipedia.org/wiki/Dovga	source says the soup is sometimes cooked with meatballs; 'without meat' was too sure
+DROP	AZE	Stomach		https://travelhealthpro.org.uk/countries/azerbaijan	over 9 rows; repeated typhoid sentence
+OK	AZE	Allergy	Shekerbura is a sweet pastry for the Novruz holiday. It is filled with ground almonds, hazelnuts or walnuts.	https://en.wikipedia.org/wiki/Shekerbura	source passage supports it
+OK	AZE	Medicines	Customs rules let visitors bring medicine for their own use. Narcotic and psychotropic drugs are restricted.	https://customs.gov.az/uploads/traveler/2/99b03ae5a2d9cb7f209c8f0b73777667.pdf	source passage supports it
+OK	AZE	Local habit	Some people eat dovga, a yoghurt and herb soup, between meat dishes. They believe it helps digestion.	https://en.wikipedia.org/wiki/Dovga	source passage supports it
+OK	AZE	Emergency	For an ambulance, call 103.	https://www.gov.uk/foreign-travel-advice/azerbaijan/health	UK and Canada agree
+OK	BGD	Dishes	Hilsa is the national fish, and people love it. It has sharp bones, so eat slowly.	https://en.wikipedia.org/wiki/Ilish	source passage supports it
+OK	BGD	Dishes	Rice and fish are the daily food. Dal, a thin lentil soup, comes with many meals.	https://en.wikipedia.org/wiki/Bangladeshi_cuisine	source passage supports it
+DROP	BGD	Dishes		https://en.wikipedia.org/wiki/Bangladeshi_cuisine	over 9 rows for this country; weakest dish
+FIX	BGD	Water	Do not drink the tap water. Choose sealed bottled water. Some wells contain arsenic, a poison that simple filters may not remove.	https://en.wikivoyage.org/wiki/Bangladesh	arsenic warning is in the same source passage
+DROP	BGD	Eating out		https://en.wikivoyage.org/wiki/Dhaka	over 9 rows; weakest row left after dishes
+OK	BGD	Diet	Vegetable curries and dal are common. Hindu cooking has the most dishes without meat.	https://en.wikivoyage.org/wiki/Bangladesh	source passage supports it
+FIX	BGD	Stomach	Alcohol from unlicensed sellers can contain methanol, a poison. It has killed people here (2026).	https://www.gov.uk/foreign-travel-advice/bangladesh/safety-and-security	'unlicensed' is the word in the source
+OK	BGD	Allergy	Mustard is common in Bangladeshi food. Hilsa fish is often cooked with mustard seed, and some cooks use mustard oil.	https://en.wikipedia.org/wiki/Bangladeshi_cuisine	source passage supports it
+OK	BGD	Medicines	If you bring special medicine, carry a letter from your doctor in English. It can help at customs (2026).	https://www.auswaertiges-amt.de/de/service/laender/bangladesch-node/bangladeschsicherheit-206292	source passage supports it
+OK	BGD	Local habit	For diarrhoea, many families use oral rehydration salts, called Orsaline here. The aim is to replace lost water.	https://en.wikipedia.org/wiki/Oral_rehydration_therapy	source supports it; general aim only, no dose
+OK	BGD	Emergency	For an ambulance, call 999.	https://www.gov.uk/foreign-travel-advice/bangladesh/health	UK and Canada agree
+OK	BHR	Dishes	Machboos is spiced rice with chicken, mutton or fish. The rice cooks in the broth.	https://en.wikipedia.org/wiki/Bahraini_cuisine	source passage supports it
+OK	BHR	Dishes	Muhammar is sweet rice made with dates or sugar. People eat it with fried fish.	https://en.wikipedia.org/wiki/Bahraini_cuisine	source passage supports it
+DROP	BHR	Dishes		https://en.wikivoyage.org/wiki/Bahrain	over 9 rows for this country; weakest dish; repeats the halwa allergy row
+FIX	BHR	Water	Bottled or boiled water is the careful choice for drinking, a travel guide says.	https://en.wikivoyage.org/wiki/Bahrain	'drinkable' was hearsay in Wikivoyage; no official confirmation
+FIX	BHR	Eating out	In Ramadan, most restaurants close in the daytime. They open for iftar, the meal after sunset.	https://en.wikivoyage.org/wiki/Bahrain	'most': the source is one travel guide, so not every restaurant
+OK	BHR	Diet	Vegetarian food is easy to find, above all in Indian restaurants. Vegan choices are fewer.	https://en.wikivoyage.org/wiki/Bahrain	source passage supports it
+OK	BHR	Stomach	Typhoid can occur here. It spreads through unsafe food and water, so take care with both.	https://travelhealthpro.org.uk/countries/bahrain	source passage supports it
+FIX	BHR	Allergy	Bahraini halwa looks like jelly, but it contains nuts. Ask what is in it before you try it.	https://en.wikipedia.org/wiki/Bahraini_cuisine	clearer
+DROP	BHR	Allergy		https://www.gso.org.sa/store/standards/GSO:948494/GSO%202810:2025?lang=en	standard approved only; no start date or national effect in the source
+OK	BHR	Emergency	For an ambulance, call 999.	https://www.gov.uk/foreign-travel-advice/bahrain/health	UK health page and Canada agree
+OK	BTN	Dishes	Ema datshi is the national dish. It is a very hot stew of chillies and cheese.	https://en.wikipedia.org/wiki/Ema_datshi	source passage supports it
+DROP	BTN	Dishes		https://en.wikivoyage.org/wiki/Bhutan	over 9 rows for this country; weakest dish
+OK	BTN	Dishes	Bhutan is known for its red rice. It tastes a little like nuts.	https://en.wikipedia.org/wiki/Bhutanese_cuisine	source passage supports it
+OK	BTN	Water	Do not drink the tap water. Choose sealed bottled water or boiled water.	https://en.wikivoyage.org/wiki/Bhutan	confirmed by Germany's travel advice
+OK	BTN	Eating out	On main roads, look for canteens run by the Indian military mission. They sell Indian food and tea in the daytime.	https://en.wikivoyage.org/wiki/Bhutan	source passage supports it
+OK	BTN	Diet	Many cheese dishes have no meat, but some do. Vegans may find it hard, because cheese is in many dishes.	https://en.wikivoyage.org/wiki/Bhutan	source passage supports it
+OK	BTN	Stomach	Illness from dirty water is not rare, above all in the summer rains.	https://en.wikivoyage.org/wiki/Bhutan	source passage supports it
+FIX	BTN	Allergy	Cheese is in many dishes, and one local tea has butter in it. Ask first if you have a milk allergy.	https://en.wikivoyage.org/wiki/Bhutan	source shows butter in tea (suja), not in many dishes
+OK	BTN	Medicines	Ask the Bhutanese embassy first if you carry a lot of medicine, or medicine for someone else (2026).	https://www.gov.uk/foreign-travel-advice/bhutan/health	source passage supports it
+OK	BTN	Emergency	For an ambulance, call 112.	https://www.gov.uk/foreign-travel-advice/bhutan/health	UK and Canada agree
+OK	GEO	Dishes	Khinkali are big dumplings. The filling is spiced meat, cheese, potato or mushrooms.	https://en.wikipedia.org/wiki/Khinkali	source passage supports it
+OK	GEO	Dishes	Khachapuri is bread filled with cheese, and sometimes egg. You can buy it in bakeries and restaurants.	https://en.wikipedia.org/wiki/Khachapuri	source passage supports it
+DROP	GEO	Dishes		https://en.wikipedia.org/wiki/Cuisine_of_Georgia_(country)	over 9 rows for this country; weakest dish; walnuts are covered by the allergy row
+FIX	GEO	Water	Water quality is not the same everywhere, so choose bottled water. It is easy to find (2026).	https://www.gov.uk/foreign-travel-advice/georgia/health	Germany's advice says never tap water; cautious advice added
+OK	GEO	Eating out	A supra is a long feast for a wedding or birthday. A leader called the tamada makes the toasts.	https://en.wikivoyage.org/wiki/Georgia_(country)	source passage supports it
+OK	GEO	Diet	Vegetarians find more choice on church fasting days, such as before Christmas on 7 January.	https://en.wikivoyage.org/wiki/Georgia_(country)	source passage supports it
+OK	GEO	Stomach	Vegetables preserved in jars at home have caused botulism, a dangerous food poisoning. Most cases from 1980 to 2002 came from them.	https://wwwnc.cdc.gov/eid/article/10/9/03-0806_article	source passage supports it
+OK	GEO	Allergy	Walnuts are in many sauces and salads. Satsivi, a cold chicken dish, has a walnut sauce.	https://en.wikipedia.org/wiki/Satsivi	source passage supports it
+FIX	GEO	Medicines	Medicines with codeine that are sold without a prescription in other countries are illegal here. Drug laws are very strict (2026).	https://www.gov.uk/foreign-travel-advice/georgia/entry-requirements	source names non-prescription codeine medicines as the example
+OK	GEO	Emergency	For an ambulance, call 112.	https://www.gov.uk/foreign-travel-advice/georgia/health	UK and Canada agree
+OK	IND	Dishes	Food changes from region to region. In the north, people often eat flat bread with curry. In the south, they eat more rice.	https://en.wikivoyage.org/wiki/India	source passage supports it
+OK	IND	Dishes	Hyderabad is known for its biryani. It is basmati rice cooked with meat, mostly goat.	https://en.wikipedia.org/wiki/Hyderabadi_biryani	source passage supports it
+DROP	IND	Dishes		https://en.wikipedia.org/wiki/Indian_cuisine	over 9 rows for this country; weakest dish
+OK	IND	Water	Do not drink the tap water. Buy bottled water and check that the seal is not broken.	https://en.wikivoyage.org/wiki/India	source agrees; cautious side
+DROP	IND	Eating out		https://en.wikivoyage.org/wiki/India	over 9 rows; weakest row left after dishes
+OK	IND	Diet	Vegetarian food is easy to find and usually has no egg. Many dishes have milk or ghee, so vegans must ask.	https://en.wikivoyage.org/wiki/India	source passage supports it
+FIX	IND	Stomach	Cholera and typhoid can occur here. Both spread through unsafe food and water. Cholera is rare in travellers.	https://wwwnc.cdc.gov/travel/destinations/traveler/none/india	CDC passage also says cholera is rare in travellers
+OK	IND	Allergy	Since the 2020 food rules, packets must name allergens such as milk, nuts, wheat, egg and soy.	https://taxguru.in/corporate-law/food-safety-standards-labelling-display-regulations-2020.html	source passage supports it
+OK	IND	Allergy	Hing, a common spice, can be mixed with wheat flour. This matters if you do not eat gluten.	https://en.wikipedia.org/wiki/Asafoetida	source passage supports it
+OK	IND	Medicines	If your medicine is a narcotic or psychotropic drug, ask India's Narcotics Commissioner for permission before you travel.	https://dor.gov.in/international-travellers-requiring-ndps-medical-use	source passage supports it
+DROP	IND	Local habit		https://en.wikipedia.org/wiki/Curd_rice	over 9 rows; digestion belief, low value
+OK	IND	Emergency	For an ambulance, call 112.	https://www.gov.uk/foreign-travel-advice/india/health	UK page; Canada lists 112 (mobile) and 102
+OK	IRN	Dishes	Chelow kabab is a national dish. It is white rice with grilled meat.	https://en.wikipedia.org/wiki/Iranian_cuisine	source passage supports it
+OK	IRN	Dishes	Ghormeh sabzi is a green stew. It has herbs, beans, dried lime and often lamb.	https://en.wikipedia.org/wiki/Ghormeh_sabzi	source passage supports it
+DROP	IRN	Dishes		https://en.wikipedia.org/wiki/Saffron	over 9 rows for this country; weakest dish
+DROP	IRN	Dishes		https://en.wikivoyage.org/wiki/Iran	over 9 rows for this country; weakest dish
+FIX	IRN	Water	Germany's 2026 travel advice says do not drink the tap water. Choose bottled water.	https://www.auswaertiges-amt.de/de/service/laender/iran-node/iransicherheit-202396	a travel guide's 'safe' must not weigh against the official warning
+OK	IRN	Eating out	Lunch is from about 12:00 to 15:00, and dinner is often after 20:00. Many tea houses also sell light meals.	https://en.wikivoyage.org/wiki/Iran	source passage supports it
+OK	IRN	Diet	Vegetarians may find it hard, because many places sell mostly kebabs. Ash reshteh is a thick soup of herbs, chickpeas and noodles.	https://en.wikivoyage.org/wiki/Iran	source passage supports it
+FIX	IRN	Stomach	Alcohol is illegal for almost everyone, and secret alcohol can contain methanol, a poison. It has killed people here (2026).	https://www.gov.uk/foreign-travel-advice/iran/safety-and-security	UK page: exceptions only for some religious minorities
+OK	IRN	Allergy	Fesenjan is a dark, sweet and sour stew. Its sauce is made from ground walnuts.	https://en.wikipedia.org/wiki/Fesenjan	source passage supports it
+FIX	IRN	Medicines	There have been reports that some basic medicines are hard to find in Iran (2026).	https://www.gov.uk/foreign-travel-advice/iran/health	source says 'reported shortages'
+DROP	IRN	Local habit		https://en.wikipedia.org/wiki/Nabat_(candy)	over 9 rows; source is about a folk remedy for stomach trouble, safer left out
+OK	IRN	Emergency	For an ambulance, call 115.	https://www.gov.uk/foreign-travel-advice/iran/health	UK and Canada agree
+OK	IRQ	Dishes	Masgouf is the national dish. It is river fish, cut open and roasted for hours. Places by the Tigris in Baghdad are known for it.	https://en.wikivoyage.org/wiki/Iraq	source passage supports it
+OK	IRQ	Dishes	Kubba is a shell of bulgur wheat filled with spiced meat. The city of Mosul is known for its own kind.	https://en.wikivoyage.org/wiki/Iraq	source passage supports it
+DROP	IRQ	Dishes		https://en.wikipedia.org/wiki/Iraqi_cuisine	over 9 rows for this country; weakest dish
+FIX	IRQ	Water	Do not drink the tap water anywhere in Iraq. Choose bottled water.	https://en.wikivoyage.org/wiki/Iraq	confirmed by Germany's travel advice; the sentence about tea is not needed
+OK	IRQ	Eating out	Street food is cheap and easy to find. Many people buy fresh samoon bread from the bakery near their home.	https://en.wikivoyage.org/wiki/Iraq	source passage supports it
+OK	IRQ	Diet	Lentil soup is common, but it may have meat in it. Vegetarians should ask first.	https://en.wikipedia.org/wiki/Iraqi_cuisine	source passage supports it
+OK	IRQ	Stomach	Cholera can occur here. It spreads through unsafe food and water, but it is rare in travellers.	https://wwwnc.cdc.gov/travel/destinations/traveler/none/iraq	source passage supports it
+FIX	IRQ	Allergy	Tahini, a sesame paste, is used in Iraqi cooking. Ask first if you cannot eat sesame.	https://en.wikipedia.org/wiki/Iraqi_cuisine	source does not say 'common' or 'cannot see it'
+OK	IRQ	Allergy	Quzi, slow-cooked lamb on rice, has almonds on top. It is a dish for weddings and feasts.	https://en.wikivoyage.org/wiki/Iraq	source passage supports it
+FIX	IRQ	Emergency	For an ambulance, call 911, or 112 in the Kurdistan Region. Also keep the number of a hospital near you.	https://www.gov.uk/foreign-travel-advice/iraq/health	UK page gives both numbers; Canada says there is no central number, so a local number is useful
+FIX	ISR	Dishes	Falafel are fried chickpea balls, eaten across the whole region. They come in pita bread with hummus, salad and tahini.	https://en.wikivoyage.org/wiki/Israel	source says the dish does not come from Israel and is eaten throughout the Levant
+OK	ISR	Dishes	Sabich is a street food with roots in Iraq. It is pita bread with egg, fried aubergine, hummus and tahini.	https://en.wikivoyage.org/wiki/Israel	source passage supports it
+DROP	ISR	Dishes		https://en.wikipedia.org/wiki/Israeli_cuisine	over 9 rows for this country; weakest dish
+FIX	ISR	Water	The health ministry tests the drinking water in Israel and puts the results online. To be careful, you can buy bottled water.	https://www.gov.il/en/service/water-quality-monitoring-system	'perfectly safe' rests on Wikivoyage alone; official page confirms the testing
+FIX	ISR	Eating out	Kosher restaurants close on Friday afternoon for Shabbat. They open again after sunset on Saturday.	https://en.wikivoyage.org/wiki/Israel	Saturday time changes with the season
+OK	ISR	Diet	Kosher food is easy to find. Kosher places never mix meat and milk, so check if a place is "meat" or "dairy".	https://en.wikivoyage.org/wiki/Israel	source passage supports it
+OK	ISR	Stomach	Typhoid can occur here. It spreads through unsafe food and water, so take care with both.	https://travelhealthpro.org.uk/countries/israel	source passage supports it
+OK	ISR	Allergy	Hummus and halva contain tahini, which is ground sesame. Sesame is in many everyday foods here.	https://en.wikipedia.org/wiki/Tahini	source passage supports it
+OK	ISR	Medicines	You may bring medicine for up to 90 days. This does not include narcotic or psychotropic drugs, so ask first.	https://new.embassies.gov.il/netherlands/en/node/7253	source passage supports it
+FIX	ISR	Emergency	For an ambulance, call 101. The number 100 is for the police.	https://www.gov.uk/foreign-travel-advice/israel/getting-help	101 confirmed by UK getting-help page and Canada; the UK health page says 100, which both of these give as the police number
+OK	JOR	Dishes	Mansaf is the national dish. It is lamb in a sauce of dried yoghurt, served on rice.	https://en.wikipedia.org/wiki/Mansaf	source passage supports it
+OK	JOR	Dishes	The city of Kerak is known for its mansaf. Most city people eat mansaf on special days, not every day.	https://en.wikivoyage.org/wiki/Jordan	source passage supports it
+OK	JOR	Dishes	Jordan grows many olives. For breakfast, people dip bread in olive oil and then in za'atar, a herb mix.	https://en.wikipedia.org/wiki/Jordanian_cuisine	source passage supports it
+FIX	JOR	Water	Germany's 2026 travel advice says do not drink the tap water. Most people here drink bottled water.	https://www.auswaertiges-amt.de/de/service/laender/jordanien-node/jordaniensicherheit-218008	official source added
+OK	JOR	Eating out	Bakeries everywhere sell khobez, a large flat bread. It costs very little and is best when it is warm.	https://en.wikivoyage.org/wiki/Jordan	source passage supports it
+FIX	JOR	Diet	Falafel and hummus are common foods, also for breakfast. Ask first if a dish has meat in it.	https://en.wikivoyage.org/wiki/Jordan	source does not say they never have meat
+OK	JOR	Stomach	Brucellosis can spread through raw milk and cheese made from it. Choose pasteurised milk products (2026).	https://www.auswaertiges-amt.de/de/service/laender/jordanien-node/jordaniensicherheit-218008	source passage supports it
+OK	JOR	Allergy	Ka'ak bread is covered with sesame seeds. Mansaf has almonds or pine nuts on top.	https://en.wikipedia.org/wiki/Jordanian_cuisine	source passage supports it
+OK	JOR	Emergency	For an ambulance, call 911.	https://www.gov.uk/foreign-travel-advice/jordan/health	UK and Canada agree
+FIX	KAZ	Dishes	Beshbarmak is the national dish. It is horse meat, beef or lamb with flat noodles and onion.	https://en.wikivoyage.org/wiki/Kazakhstan	wording closer to the source
+DROP	KAZ	Dishes		https://en.wikipedia.org/wiki/Kumis	over 9 rows for this country; weakest dish; also a raw-milk alcoholic drink, which conflicts with the raw milk warning
+OK	KAZ	Dishes	The city of Almaty is known for apples. Its old name, Alma-Ata, means "father of the apples".	https://en.wikipedia.org/wiki/Almaty	source passage supports it
+FIX	KAZ	Water	Boil tap water before you drink it, or buy bottled water. Bottled water is cheap and easy to find.	https://en.wikivoyage.org/wiki/Kazakhstan	'it' was unclear
+FIX	KAZ	Eating out	Shopping malls have food courts, and some have food without meat.	https://en.wikivoyage.org/wiki/Kazakhstan	source does not say many kinds of food
+FIX	KAZ	Diet	Vegetarians must ask, because even dishes without meat are often cooked in meat stock.	https://en.wikivoyage.org/wiki/Kazakhstan	small wording fix; source agrees
+OK	KAZ	Stomach	Do not drink raw milk or eat food made from it. It can sometimes carry tick-borne encephalitis, a brain illness.	https://travelhealthpro.org.uk/countries/kazakhstan	source passage supports it
+OK	KAZ	Allergy	Food packets must list allergens such as milk, nuts, sesame, wheat, fish and mustard. Kazakhstan shares this rule with Russia.	https://www.mast.is/static/files/library/Regluger%C3%B0ir/Russland/TR%20CU%20022_2011_labeling.pdf	source passage supports it
+FIX	KAZ	Medicines	Narcotic and psychotropic drugs may not be brought in for your own use (2025). Ask the embassy before you carry strong medicines.	https://www.gov.kz/org/kgd-vko/press/news/details/1094939?lang=en	clearer; official Kazakh customs page
+OK	KAZ	Emergency	For an ambulance, call 103. The person who answers may not speak English.	https://www.gov.uk/foreign-travel-advice/kazakhstan/health	UK and Canada agree
+OK	KGZ	Dishes	Beshbarmak is the national dish. It is boiled sheep or horse meat with noodles and broth.	https://en.wikivoyage.org/wiki/Kyrgyzstan	source passage supports it
+OK	KGZ	Dishes	Laghman is a noodle dish that came from the Uyghur people. You will find it in many places.	https://en.wikivoyage.org/wiki/Kyrgyzstan	source passage supports it
+DROP	KGZ	Dishes		https://en.wikivoyage.org/wiki/Kyrgyzstan	over 9 rows; about a forest, not food
+FIX	KGZ	Water	Water safety changes from place to place. Bottled water is the careful choice, and it is easy to find.	https://en.wikivoyage.org/wiki/Kyrgyzstan	plainer
+OK	KGZ	Eating out	Every city has food markets and small stands. They sell fresh fruit, vegetables and bread.	https://en.wikivoyage.org/wiki/Kyrgyzstan	source passage supports it
+OK	KGZ	Diet	Almost all traditional dishes have meat. Many places will make a vegetarian meal if you ask.	https://en.wikivoyage.org/wiki/Kyrgyzstan	source passage supports it
+OK	KGZ	Stomach	Avoid raw milk and food made from it. It can carry brucellosis, an illness from farm animals (2026).	https://www.auswaertiges-amt.de/de/service/laender/kirgisistan-node/kirgisistansicherheit-206738	source passage supports it
+OK	KGZ	Allergy	The noodles in beshbarmak are often made with egg and wheat. Ask if you cannot eat one of these.	https://en.wikipedia.org/wiki/Beshbarmak	source passage supports it
+FIX	KGZ	Medicines	Bring your prescription and declare your medicines at customs. Some medicines sold without a prescription elsewhere cause problems (2026).	https://www.gov.uk/foreign-travel-advice/kyrgyzstan/entry-requirements	matches the source
+DROP	KGZ	Local habit		https://en.wikipedia.org/wiki/Beshbarmak	over 9 rows; stomach belief about a drink that can be made with kumis (raw milk, alcohol)
+OK	KGZ	Emergency	For an ambulance, call 103.	https://www.gov.uk/foreign-travel-advice/kyrgyzstan/health	UK and Canada agree
+OK	KWT	Dishes	Machboos is a favourite dish. It is spiced basmati rice with chicken or mutton.	https://en.wikipedia.org/wiki/Kuwaiti_cuisine	source passage supports it
+OK	KWT	Dishes	Mutabbaq samak is a national dish. It is fish served on rice.	https://en.wikipedia.org/wiki/Kuwaiti_cuisine	source passage supports it
+FIX	KWT	Water	Germany's 2026 travel advice says do not drink the tap water. Bottled water is easy to find.	https://www.auswaertiges-amt.de/de/service/laender/kuwait-node/kuwaitsicherheit-204130	a travel guide's 'drinkable' must not weigh against the official warning
+OK	KWT	Eating out	Eating out is a common way to meet friends. Almost every restaurant can also bring food to your home.	https://en.wikivoyage.org/wiki/Kuwait	source passage supports it
+FIX	KWT	Diet	Pork is illegal here, so you will not find it. Falafel sandwiches are a cheap meal without meat.	https://en.wikivoyage.org/wiki/Kuwait	order made clearer
+OK	KWT	Stomach	Alcohol is illegal. Home-made alcohol can contain methanol, a poison that can blind or kill (2026).	https://www.gov.uk/foreign-travel-advice/kuwait/safety-and-security	source passage supports it
+FIX	KWT	Allergy	The large flat bread often has sesame seeds on top. One fried biscuit, bayth elgitta, is filled with ground nuts.	https://en.wikipedia.org/wiki/Kuwaiti_cuisine	source names one biscuit
+DROP	KWT	Allergy		https://www.gso.org.sa/store/standards/GSO:948494/GSO%202810:2025?lang=en	standard approved only; no start date or national effect in the source
+OK	KWT	Medicines	Visitors need permission before they arrive with certain prescription medicines. This includes many common ones (2026).	https://www.gov.uk/foreign-travel-advice/kuwait/health	source passage supports it
+OK	KWT	Emergency	For an ambulance, call 112.	https://www.gov.uk/foreign-travel-advice/kuwait/health	UK and Canada agree

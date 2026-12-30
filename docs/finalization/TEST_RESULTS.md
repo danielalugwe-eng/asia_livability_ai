@@ -110,3 +110,9 @@ computer; and one test loaded pictures in a way the new content policy refuses, 
 Full run before release on 2026-12-30: 121 Python tests, 169 site tests and 107 of 107 browser tests passed (Chromium, one at a time, 8.8 minutes). Not checked: a real phone, real Safari, a screen reader.
 
 Run the browser suite with nothing else heavy open. Three tests at a time overloaded this computer: six old screens did not load within five seconds.
+
+## Food and logo (2026-12-30)
+
+124 Python tests and 171 site tests passed. Browser tests: 108 of 109 passed in the full run. One failed because the test looked at the old page during the first 80 milliseconds after a click. The test now waits for the new page, and passed five times in a row. The full run was not repeated, because only that test changed.
+
+Two separate AI reviewers checked 469 food facts against their sources: 101 were corrected and 57 removed. Not checked: the illness text by a health professional.

@@ -865,6 +865,7 @@ test("cities that fit are found, put on the list and checked", async ({ page }) 
   await expect(page.getByText(/more would fit, but we leave them out/)).toBeVisible();
   await page.getByRole("button", { name: "Add to my list: Bandung" }).click();
   await page.getByRole("link", { name: "My list (1)" }).click();
+  await expect(page).toHaveTitle(/^Check my list/); // the old page stays for a moment
   await expect(page.locator(".fit .verdict")).toHaveText("Within your limits");
   await page.goto("/#/find/places?lo=22&hi=18");
   await expect(page.getByText("nothing can fit")).toBeVisible();
@@ -903,4 +904,24 @@ test("a country page opens the calculator with its own money", async ({ page }) 
   await page.goto("/#/country/JPN");
   await page.getByRole("link", { name: "Change euros, pounds or another currency" }).click();
   await expect(page.getByRole("combobox", { name: "To", exact: true })).toHaveValue("JPY");
+});
+
+const FOOD = JSON.parse(readFileSync(`${REAL}food.json`, "utf-8")) as { countries: Record<string, { photo: { dish: string } | null; facts: { topic: string; text: string }[] }> };
+test("food facts stand on the country page, the map card and Compare, with the signs of danger open", async ({ page }) => {
+  await page.goto("/#/country/THA");
+  const panel = page.locator(".food");
+  for (const f of FOOD.countries.THA.facts) await expect(panel).toContainText(f.text);
+  await expect(panel.getByRole("heading", { name: "Get help at once" })).toBeVisible();
+  await expect(panel).toContainText("not medical advice");
+  await panel.getByRole("img", { name: FOOD.countries.THA.photo!.dish }).scrollIntoViewIfNeeded();
+  await expect.poll(() => panel.locator("img").evaluate((i: HTMLImageElement) => i.naturalWidth)).toBeGreaterThan(200);
+  await page.goto("/#/compare?c=THA,JPN");
+  for (const iso3 of ["THA", "JPN"]) await expect(page.getByText(FOOD.countries[iso3].facts.find((f) => f.topic === "Water")!.text)).toBeVisible();
+});
+
+test("the signs of danger still show when the food file does not load", async ({ page }) => {
+  await page.route("**/data/food.json", (route) => route.fulfill({ status: 500 }));
+  await page.goto("/#/country/THA");
+  await expect(page.locator(".food")).toContainText("could not be loaded");
+  await expect(page.locator(".food").getByRole("heading", { name: "Get help at once" })).toBeVisible();
 });
