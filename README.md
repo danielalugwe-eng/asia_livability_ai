@@ -1,6 +1,6 @@
 # Asia Livability
 
-Thinking of living in Asia? This site scores 47 countries and territories from 0 to 100 on health, economy,
+Thinking of living in or visiting Asia? This site scores 47 countries and territories from 0 to 100 on health, economy,
 education, environment, and safety and infrastructure. Say what matters to you and get three to look into,
 with reasons for and against.
 
