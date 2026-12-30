@@ -7,9 +7,12 @@ const row = (prices: number | null, year = 2025, rate: number | null = 10): Mone
 });
 
 describe("money in words", () => {
+  it("reads three places after the point where one unit has 1,000 parts", () => {
+    expect([parseAmount("12.500", "OMR"), parseAmount("12.500", "IDR"), parseAmount("1.234.500", "KWD"), parseAmount("1,234.500", "KWD")]).toEqual([12.5, 12500, 1234500, 1234.5]);
+  });
   it("reads an amount with a point, a decimal comma or thousands", () => {
-    expect(["12.5", "12,5", "1,200", "1,234,567.5", " 0 ", ".5"].map(parseAmount)).toEqual([12.5, 12.5, 1200, 1234567.5, 0, 0.5]);
-    expect(["", "-1", "abc", "1e5", "1,2,3", "."].map(parseAmount)).toEqual([null, null, null, null, null, null]);
+    expect(["12.5", "12,5", "1,200", "1,234,567.5", " 0 ", ".5"].map((t) => parseAmount(t))).toEqual([12.5, 12.5, 1200, 1234567.5, 0, 0.5]);
+    expect(["", "-1", "abc", "1e5", "1,2,3", "."].map((t) => parseAmount(t))).toEqual([null, null, null, null, null, null]);
   });
 
   it("shows large and small rates in a readable way", () => {

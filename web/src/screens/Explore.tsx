@@ -86,7 +86,9 @@ export default function Explore({ core }: { core: Core }) {
           flat={params.get("map") === "flat"}
           onFlat={(on) => set({ map: on ? "flat" : null })}
           picked={picked}
-          onPick={(p) => set({ p })}
+          onPick={(p) => set({ p, at: null })}
+          at={params.get("at")}
+          onPlace={(p) => set({ p: p.iso3, at: p.kind === "country" ? null : p.id })}
           hovered={hovered}
           onHover={setHovered}
           compared={compared}

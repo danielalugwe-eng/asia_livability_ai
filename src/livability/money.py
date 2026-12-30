@@ -24,6 +24,20 @@ FOOD_LIMITS = (0.5, 20)  # US dollars a day
 # Today's rate against the World Bank's average for the last year. A rate with a note may move more.
 MAX_DRIFT, MAX_NOTED_DRIFT = 1.5, 10
 MAX_RATE_AGE = 14  # days
+# Money that people bring from outside Asia. The number is a usual rate, to notice an error in the feed.
+POPULAR = {
+    "EUR": ("Euro", 0.9),
+    "GBP": ("British pound", 0.78),
+    "AUD": ("Australian dollar", 1.5),
+    "CAD": ("Canadian dollar", 1.4),
+    "CHF": ("Swiss franc", 0.86),
+    "NZD": ("New Zealand dollar", 1.8),
+    "SEK": ("Swedish krona", 10.5),
+    "NOK": ("Norwegian krone", 10.5),
+    "ZAR": ("South African rand", 18),
+    "BRL": ("Brazilian real", 5.6),
+    "MXN": ("Mexican peso", 19),
+}
 
 
 def newest(rows: list[tuple], code: str, this_year: int) -> dict[str, dict]:
@@ -54,6 +68,17 @@ def rate_for(iso3: str, currency: dict, rates: dict, averages: dict) -> float | 
     if usual and not 1 / drift < rate / usual < drift:
         raise SourceError(f"{iso3}: 1 dollar is {rate} {code}, but the yearly average is {usual}")
     return float(f"{rate:.6g}")
+
+
+def popular(rates: dict) -> list[dict]:
+    """Rates for the calculator. None of these belongs to a country on the site."""
+    rows = []
+    for code, (name, usual) in POPULAR.items():
+        rate = rates.get(code.lower())
+        if not rate or not 1 / MAX_DRIFT < rate / usual < MAX_DRIFT:
+            raise SourceError(f"{code}: 1 dollar is {rate}, but it is usually about {usual}")
+        rows.append({"code": code, "name": name, "rate": float(f"{rate:.6g}")})
+    return rows
 
 
 def parse_food(payload: dict) -> list[tuple]:
@@ -132,6 +157,7 @@ def collect(cache: Path, old: dict | None) -> dict:
     data = {
         "checked": date.today().isoformat(),
         "rates_date": feed["date"],
+        "popular": popular(feed["usd"]),
         "countries": [
             {
                 "iso3": iso3,

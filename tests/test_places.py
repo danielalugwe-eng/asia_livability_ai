@@ -31,10 +31,10 @@ def airports(*rows) -> str:
     return out.getvalue()
 
 
-def city(name, people, kind="PPL", country="JP") -> str:
+def city(name, people, kind="PPL", country="JP", region="") -> str:
     row = [""] * 19
     row[1], row[2], row[4], row[5] = name, name, "35.68951", "139.69171"
-    row[7], row[8], row[14] = kind, country, str(people)
+    row[7], row[8], row[10], row[14] = kind, country, region, str(people)
     return "\t".join(row)
 
 
@@ -84,7 +84,63 @@ def test_city_districts_and_settlements_are_left_out():
     text = "\n".join(
         [city("Town", 200_000), city("Part", 300_000, "PPLX"), city("S", 300_000, "STLMT")]
     )
-    assert places.parse_cities(text) == {"JPN": [["Town", 35.69, 139.692, 200_000]]}
+    assert places.parse_cities(text)["JPN"] == [["Town", 35.69, 139.692, 200_000, ""]]
+
+
+def test_names_are_written_in_plain_letters():
+    names = ["Kütahya", "Diyarbakır", "Điện Biên", "Gəncə", "Daskǝsǝn", "I‘zāz"]
+    plain = ["Kutahya", "Diyarbakir", "Dien Bien", "Ganca", "Daskasan", "I'zaz"]
+    assert [places.english(name) for name in names] == plain
+
+
+REGIONS = "\n".join(
+    [
+        "ID.02\tBali\tBali\t1",
+        "VN.58\tNghệ An Province\tNghe An Province\t2",
+        "VN.20\tHo Chi Minh City (HCMC)\tHo Chi Minh City (HCMC)\t3",
+        "UZ.13\tTashkent\tTashkent\t4",
+        "UZ.14\tTashkent Region\tTashkent Region\t5",
+        "KR.01\tJeju-do\tJeju-do\t9",
+        "SA.06\tEastern Province\tEastern Province\t6",
+        "IL.00\tJudea and Samaria Area\tJudea and Samaria Area\t7",
+        "FR.11\tÎle-de-France\tIle-de-France\t8",
+    ]
+)
+
+
+def test_regions_lose_the_word_province_unless_the_name_needs_it():
+    found = places.parse_regions(REGIONS)
+    assert found["VNM"] == {"58": "Nghe An", "20": "Ho Chi Minh City"}
+    assert found["UZB"] == {"13": "Tashkent", "14": "Tashkent Region"}
+    assert found["SAU"] == {"06": "Eastern Province"}
+    assert found["KOR"] == {"01": "Jeju"}  # the name people use
+    assert "ISR" not in found  # occupied land under another name
+
+
+def test_a_region_stands_at_its_largest_city_and_a_famous_island_joins_it():
+    centre = places.centres(city("Denpasar", 900_000, "PPLA", "ID", "02"))
+    known = {
+        "IDN": [
+            ["Bali", "island", -8.3, 115.0, "02", ["Isle of Bali"], 1],
+            ["Ubud", "town", -8.51, 115.265, "02", [], 2],
+            ["Java", "island", -7.5, 110.0, None, [], 3],
+        ]
+    }
+    areas, where = places.areas(places.parse_regions(REGIONS), centre, known)
+    assert where == {"IDN": {"02": 0}}
+    assert areas == {
+        "IDN": [
+            ["Bali", "island", 35.69, 139.692, None, ["Isle of Bali"]],
+            ["Java", "island", -7.5, 110.0, None, []],
+            ["Ubud", "town", -8.51, 115.265, 0, []],
+        ]
+    }
+
+
+def test_disputed_regions_are_marked():
+    text = "IN.12\tJammu and Kashmir\tJammu and Kashmir\t1"
+    centre = places.centres(city("Srinagar", 900_000, "PPLA", "IN", "12"))
+    assert places.areas(places.parse_regions(text), centre, {})[0]["IND"][0][1] == "disputed"
 
 
 def test_a_zip_is_unpacked_and_a_broken_one_is_refused():
@@ -123,3 +179,30 @@ def test_the_real_file_covers_every_country():
     codes += [row[0] for row in data["elsewhere"]]
     assert len(codes) == len(set(codes))
     assert {"DXB", "SIN", "HND", "LHR", "JFK", "HKG"} <= set(codes)
+    assert set(data["areas"]) == set(places.ALPHA2)
+    for iso3, rows in data["areas"].items():
+        names = [row[0] for row in rows]
+        assert len(names) == len(set(names)), iso3
+        assert all(row[4] is None or rows[row[4]][4] is None for row in rows), iso3
+        assert all(row[4] is None or row[4] < len(rows) for row in data["cities"][iso3]), iso3
+    bali = next(row for row in data["areas"]["IDN"] if row[0] == "Bali")
+    denpasar = next(row for row in data["cities"]["IDN"] if row[0] == "Denpasar")
+    assert data["areas"]["IDN"][denpasar[4]] is bali
+
+
+def test_every_famous_place_has_a_position_in_its_own_country():
+    known = json.loads((ROOT / "config/known_places.json").read_text(encoding="utf-8"))
+    data = json.loads((ROOT / "web/public/data/places.json").read_text(encoding="utf-8"))
+    assert set(known) <= set(places.ALPHA2)
+    for iso3, rows in known.items():
+        near = [city[1:3] for city in data["cities"][iso3]]
+        near += [airport[3:5] for airport in data["airports"].get(iso3, [])]
+        for name, kind, lat, lon, *_ in rows:
+            assert kind in {"island", "city", "town", "area"}, name
+            assert min(abs(a - lat) + abs(b - lon) for a, b in near) < 6, name
+
+
+def test_the_city_of_banjar_is_not_on_a_mountain():
+    row = ["1650234", "Banjar", "Banjar", "", "-7.1955", "107.4313", "P", "PPL", "ID", "", "30"]
+    row += ["3204", "", "", "209791", "", "1874", "Asia/Jakarta", "2026-01-01"]
+    assert places.towns("\t".join(row))["IDN"][0][4] == [-7.369, 108.533]

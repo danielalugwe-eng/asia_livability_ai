@@ -1,0 +1,31 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "climate",
+  "description": "Usual weather by month, one file for each country. Each place is found by its latitude and longitude as written in places.json. It has twelve mean temperatures in degrees Celsius, and twelve digits for rain: 0 a drier month than usual for the place, 1 a normal month, 2 a wetter month.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["checked", "years", "places"],
+  "properties": {
+    "checked": { "type": "string", "format": "date" },
+    "years": { "type": "string", "pattern": "^[0-9]{4}-[0-9]{4}$" },
+    "places": {
+      "type": "object",
+      "minProperties": 1,
+      "propertyNames": { "pattern": "^-?[0-9.]+,-?[0-9.]+$" },
+      "additionalProperties": {
+        "type": "array",
+        "prefixItems": [
+          {
+            "type": "array",
+            "minItems": 12,
+            "maxItems": 12,
+            "items": { "type": "integer", "minimum": -60, "maximum": 60 }
+          },
+          { "type": "string", "pattern": "^[012]{12}$" }
+        ],
+        "minItems": 2,
+        "items": false
+      }
+    }
+  }
+}

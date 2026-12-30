@@ -17,8 +17,8 @@ const DESK = { viewport: { width: 1600, height: 830 }, deviceScaleFactor: 1.5 };
 const PHONE = { viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true };
 
 const data = async (file) => (await fetch(`${SITE}data/${file}`)).json();
-const [manifest, scores, money, quality, forecasts, indicators, changes, japan, culture, care] = await Promise.all(
-  ["manifest.json", "scores/scores.json", "money.json", "quality.json", "forecasts/forecasts.json", "scores/indicators.json", "changes.json", "countries/JPN.json", "culture.json", "care.json"].map(data));
+const [manifest, scores, money, quality, forecasts, indicators, changes, japan, culture, care, life, climate] = await Promise.all(
+  ["manifest.json", "scores/scores.json", "money.json", "quality.json", "forecasts/forecasts.json", "scores/indicators.json", "changes.json", "countries/JPN.json", "culture.json", "care.json", "life.json", "climate/IDN.json"].map(data));
 const name = (iso3) => manifest.countries[iso3];
 const LATEST = manifest.latest_year;
 const TOPICS = ["health", "economy", "education", "environment", "safety_infra"];
@@ -119,11 +119,11 @@ const SECTIONS = [
       await step("Landmark pictures load", { look: marks, check: () => until(`${japan.places.length} pictures`, async () => `${await marks.locator("img").evaluateAll((all) => all.filter((i) => i.complete && i.naturalWidth > 100).length)} pictures`) });
       const tips = panel(page, "Culture tips").locator(".tips");
       await step("Every culture tip shows its source", { look: tips, check: () => until(culture.countries.JPN.tips.map((t) => t.source_url).join(" "), async () => (await tips.locator("a").evaluateAll((all) => all.map((a) => a.href))).join(" ")).then((r) => ({ expected: `${culture.countries.JPN.tips.length} tips with the right links`, seen: r.ok ? `${culture.countries.JPN.tips.length} tips with the right links` : r.seen, ok: r.ok })) });
-      const warnings = panel(page, "Take care").locator(".tips");
-      await step("Every warning shows its source", { look: warnings, check: () => until(care.countries.JPN.cautions.map((c) => c.source_url).join(" "), async () => (await warnings.locator("a").evaluateAll((all) => all.map((a) => a.href))).join(" ")).then((r) => ({ expected: `${care.countries.JPN.cautions.length} warnings with the right links`, seen: r.ok ? `${care.countries.JPN.cautions.length} warnings with the right links` : r.seen, ok: r.ok })) });
+      const warnings = panel(page, "Take care");
+      await step("Every warning shows its source", { look: warnings, check: () => until(care.countries.JPN.cautions.map((c) => c.source_url).join(" "), async () => (await warnings.locator(".tips a").evaluateAll((all) => all.map((a) => a.href))).join(" ")).then((r) => ({ expected: `${care.countries.JPN.cautions.length} warnings with the right links`, seen: r.ok ? `${care.countries.JPN.cautions.length} warnings with the right links` : r.seen, ok: r.ok })) });
       await step("The flag stands beside the name", { look: page.locator("h1"), check: () => until("Japan's flag, drawn", async () => (await page.locator('h1 img.flag[src$="flags/JPN.svg"]').evaluateAll((all) => all.some((i) => i.complete && i.naturalWidth > 0))) ? "Japan's flag, drawn" : "no flag") });
       const rate = money.countries.find((c) => c.iso3 === "JPN").rate;
-      const box = panel(page, "Money and cost of living").locator(".converter");
+      const box = panel(page, "Money and cost of living").locator(":scope > .converter");
       await step("The converter understands 12,5 dollars", {
         target: box, look: box,
         async action(mouse) { const input = box.getByLabel("Amount"); await mouse.click(input); await input.fill(""); await input.pressSequentially("12,5", { delay: 90 }); },
@@ -207,6 +207,42 @@ const SECTIONS = [
       });
       const note = page.getByText("This does not mean a direct flight exists.");
       await step("It never promises a flight", { look: note, check: () => until("This does not mean a direct flight exists.", () => text(note)) });
+    },
+  },
+  {
+    id: "move", title: "Thinking about a move", use: "Look at one island before you move: what it is, its weather, how people live there, and what to ask.", path: "#/travel",
+    async run(page, step) {
+      const search = page.getByLabel("Search any place in Asia");
+      const card = page.locator(".place-card");
+      await search.waitFor();
+      await step("Typing Bali finds the island, not Balikpapan", {
+        target: search, look: page.locator(".place-search").first(),
+        async action(mouse) { await mouse.click(search); await search.pressSequentially("bali", { delay: 90 }); },
+        check: () => until("Bali Island · Indonesia", async () => (await text(page.locator(".place-search li").first())), has),
+      });
+      await step("It says that Bali has no score of its own", {
+        target: page.locator(".place-search li button").first(), look: card, act: 0.8,
+        action: (mouse) => mouse.click(page.locator(".place-search li button").first()),
+        check: () => until("We have no separate score for Bali.", () => text(card.locator(".notice")), has),
+      });
+      const months = card.locator(".months");
+      const words = ["Drier", "Normal", "Wetter"];
+      const [warm, rain] = climate.places["-8.65,115.217"]; // where places.json puts the island
+      await step("The usual weather of twelve months", { look: months, check: () => until(warm.map((w, m) => `${w}°C ${words[rain[m]]}`).join(" "), async () => (await months.locator("li").evaluateAll((all) => all.map((li) => `${li.querySelector("span").textContent} ${li.querySelector("small").textContent}`))).join(" ")) });
+      await page.goto(`${SITE}#/country/IDN`);
+      const people = panel(page, "How people live");
+      await people.waitFor();
+      await step("How people live, each fact with its source", { look: people, check: () => until(life.countries.IDN.map((f) => f.source_url).join(" "), async () => (await people.locator(".tips a").evaluateAll((all) => all.map((a) => a.href))).join(" ")).then((r) => ({ expected: `${life.countries.IDN.length} facts with the right links`, seen: r.ok ? `${life.countries.IDN.length} facts with the right links` : r.seen, ok: r.ok })) });
+      const ask = panel(page, "Before you decide");
+      const family = ask.getByRole("button", { name: "With children" });
+      await step("Questions for a family include the school", { target: family, look: ask, action: (mouse) => mouse.click(family), check: () => until("Which school has a place", () => text(ask), has).then((r) => ({ ...r, seen: r.ok ? r.expected : r.seen })) });
+      const budget = page.locator(".budget");
+      const rate = money.countries.find((c) => c.iso3 === "IDN").rate;
+      await step("My own budget adds up in rupiah and dollars", {
+        target: budget.locator("summary"), look: budget,
+        async action(mouse) { await mouse.click(budget.locator("summary")); for (const [label, value] of [["Rent", "9000000"], ["Food", "4000000"]]) { const input = budget.getByLabel(label, { exact: true }); await mouse.click(input); await input.pressSequentially(value, { delay: 30 }); } },
+        check: () => until(`13,000,000 IDR, about ${(13_000_000 / rate).toLocaleString("en", { minimumFractionDigits: 2, maximumFractionDigits: 2 })} US dollars`, () => text(budget.getByRole("status")), has),
+      });
     },
   },
   {

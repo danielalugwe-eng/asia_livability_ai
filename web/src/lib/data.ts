@@ -68,6 +68,7 @@ const figure = z.strictObject({ value: z.number(), year: z.int() }).nullable();
 const money = z.strictObject({
   checked: day,
   rates_date: day,
+  popular: z.array(z.strictObject({ code: z.string(), name: z.string(), rate: z.number().positive() })),
   countries: z.array(z.strictObject({
     iso3: z.string(), code: z.string(), currency: z.string(), also: z.array(z.string()), note: z.string().nullable(),
     rate: z.number().positive().nullable(), prices: figure, inflation: figure, food: figure,
@@ -75,9 +76,11 @@ const money = z.strictObject({
 });
 const spot = [z.number().min(-90).max(90), z.number().min(-180).max(180)] as const;
 const airport = [z.string().length(3), z.string(), z.string(), ...spot] as const;
+const inRegion = z.int().min(0).nullable(); // the place of the region in the areas of the same country
 const places = z.strictObject({
   checked: day,
-  cities: z.record(z.string(), z.array(z.tuple([z.string(), ...spot, z.int().min(0)]))),
+  cities: z.record(z.string(), z.array(z.tuple([z.string(), ...spot, z.int().min(0), inRegion]))),
+  areas: z.record(z.string(), z.array(z.tuple([z.string(), z.enum(["region", "disputed", "island", "city", "town", "area"]), ...spot, inRegion, z.array(z.string())]))),
   airports: z.record(z.string(), z.array(z.tuple([...airport]))),
   elsewhere: z.array(z.tuple([...airport, z.string().length(2)])),
 });
@@ -97,10 +100,22 @@ const care = z.strictObject({
     advice_url: url,
     stay_out: z.array(z.strictObject({ advice: z.enum(["all", "essential"]), where: z.string() })),
     cautions: z.array(z.strictObject({
-      topic: z.enum(["Theft", "Robbery", "Scams", "Taxis", "Transport", "Airport", "At night", "Drinks", "Sexual assault", "Violence", "Kidnapping", "Arrest", "Protests", "Conflict", "Landmines", "Outdoors", "Photos", "Places", "Closed areas"]),
+      topic: z.enum(["Theft", "Robbery", "Scams", "Taxis", "Transport", "Airport", "At night", "Drinks", "Sexual assault", "Violence", "Kidnapping", "Arrest", "Protests", "Conflict", "Landmines", "Outdoors", "Photos", "Places", "Closed areas", "Roads", "Nature", "Health"]),
       text: z.string(), source_url: url,
     })),
   })),
+});
+const life = z.strictObject({
+  checked: day,
+  countries: z.record(z.string().length(3), z.array(z.strictObject({
+    topic: z.enum(["Fitness", "Remote workers", "Community", "Daily life", "Known for"]), text: z.string(), source_url: url,
+  }))),
+});
+/** One file for each country. The key of a place is "lat,lon", as in places.json. */
+export const climate = z.strictObject({
+  checked: day,
+  years: z.string(),
+  places: z.record(z.string(), z.tuple([z.array(z.int().min(-60).max(60)).length(12), z.string().regex(/^[012]{12}$/)])),
 });
 const changes = z.array(
   z.strictObject({
@@ -149,6 +164,7 @@ export const FILES = {
   places: ["places.json", places],
   culture: ["culture.json", culture],
   care: ["care.json", care],
+  life: ["life.json", life],
 } as const;
 
 export type Manifest = z.infer<typeof manifest>;
@@ -159,6 +175,8 @@ export type Money = z.infer<typeof money>;
 export type Places = z.infer<typeof places>;
 export type Culture = z.infer<typeof culture>;
 export type Care = z.infer<typeof care>;
+export type Life = z.infer<typeof life>;
+export type Climate = z.infer<typeof climate>;
 export type Quality = z.infer<typeof quality>;
 export type Country = z.infer<typeof country>;
 export type Change = z.infer<typeof changes>[number];
@@ -216,6 +234,8 @@ export const loadPlaces = () => load(FILES.places[0], FILES.places[1]);
 /** Only the screens that show the tips load them. */
 export const loadCulture = () => load(FILES.culture[0], FILES.culture[1]);
 export const loadCare = () => load(FILES.care[0], FILES.care[1]);
+export const loadLife = () => load(FILES.life[0], FILES.life[1]);
+export const loadClimate = (iso3: string) => load(`climate/${iso3}.json`, climate);
 export const loadChanges = () => load("changes.json", changes);
 
 export function useLoaded<T>(get: () => Promise<T>, key: string) {

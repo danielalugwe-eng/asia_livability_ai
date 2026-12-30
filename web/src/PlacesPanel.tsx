@@ -5,7 +5,7 @@ import CountryMap from "./CountryMap";
 import Icon from "./Icon";
 import type { Core, Places } from "./lib/data";
 import { flyingTime, hours, kilometres, LONGEST } from "./lib/distance";
-import { meant, offer, people, placesOf, search, stops, type Stop } from "./lib/places";
+import { meant, offer, people, placesOf, search, stops, type Place, type Stop } from "./lib/places";
 import { factLabel, nameOf, yearAfter } from "./lib/view";
 
 const FIRST = 12;
@@ -30,14 +30,14 @@ export function Finder({ core, data, iso3, set }: { core: Core; data: Places; is
   const airports = spots.filter((s) => s.kind === "airport").length;
   return (
     <Panel icon="map-pin" title={`Cities and airports in ${name}`} className="wide">
-      <p className="hint">{count(spots.length - airports, "city or large town", "cities and large towns")}, {count(airports, "airport", "airports")} with scheduled flights. Small towns are not listed.{airports === 0 && " The source lists no airport with scheduled flights here."}</p>
+      <p className="hint">{count(spots.length - airports, "city or large town", "cities and large towns")}, {count(airports, "airport", "airports")} with scheduled flights. Small towns are not in this list.{airports === 0 && " The source lists no airport with scheduled flights here."}</p>
       <div className="finder">
         <div className="finder-list">
           <label className="field"><span>Search a city, an airport or its code</span><input type="search" value={text} onChange={(e) => { setText(e.target.value); setAll(false); }} /></label>
           <div className="chips" role="group" aria-label="What to list">
             {KINDS.map(([k, title]) => <button key={title} type="button" aria-pressed={kind === k} onClick={() => { setKind(k); setAll(false); }}>{title}</button>)}
           </div>
-          <p role="status" className="hint">{found.length ? `${found.length} found` : "Nothing found. Try another spelling."}</p>
+          <p role="status" className="hint">{found.length ? `${found.length} found` : "Nothing found in this list of larger towns. Try the search at the top of the page."}</p>
           <div className="spots" tabIndex={0} role="region" aria-label="Places found"><ul>
             {shown.map((s) => (
               <li key={s.id}>
@@ -70,7 +70,7 @@ export function Finder({ core, data, iso3, set }: { core: Core; data: Places; is
   );
 }
 
-function AirportBox({ label, all, code, onChange }: { label: string; all: Stop[]; code: string | null; onChange: (code: string | null) => void }) {
+function AirportBox({ label, all, named, data, code, onChange }: { label: string; all: Stop[]; named: Place[]; data: Places; code: string | null; onChange: (code: string | null) => void }) {
   const stop = all.find((s) => s.code === code);
   const id = useId();
   const [text, setText] = useState(stop?.text ?? "");
@@ -82,15 +82,15 @@ function AirportBox({ label, all, code, onChange }: { label: string; all: Stop[]
     <div className="field">
       <label htmlFor={id}>{label}</label>
       <input id={id} aria-describedby={`${id}hint`} type="text" list={`${id}list`} value={text} placeholder="Type a town or a code" autoComplete="off"
-        onChange={(e) => { setText(e.target.value); onChange(all.find((s) => s.text === e.target.value)?.code ?? null); }}
+        onChange={(e) => { setText(e.target.value); onChange(/\([A-Z0-9]{3}\)$/.test(e.target.value) ? meant(all, e.target.value)?.code ?? null : null); }}
         onKeyDown={(e) => { if (e.key === "Enter") finish(); }} onBlur={finish} />
-      <datalist id={`${id}list`}>{offer(all, text).map((s) => <option key={s.code} value={s.text} />)}</datalist>
+      <datalist id={`${id}list`}>{offer(all, text, 40, named, data).map((s) => <option key={s.text} value={s.text} />)}</datalist>
       <small id={`${id}hint`}>{lost && "Choose an airport from the list, or type its code."}</small>
     </div>
   );
 }
 
-export function Distance({ core, data, from, to, set }: { core: Core; data: Places; from: string | null; to: string | null; set: Set }) {
+export function Distance({ core, data, named, from, to, set }: { core: Core; data: Places; named: Place[]; from: string | null; to: string | null; set: Set }) {
   const all = useMemo(() => stops(data, (iso3) => nameOf(core, iso3)), [core, data]);
   const [a, b] = [from, to].map((code) => all.find((s) => s.code === code));
   const km = a && b && a !== b ? kilometres(a.at, b.at) : null;
@@ -99,8 +99,8 @@ export function Distance({ core, data, from, to, set }: { core: Core; data: Plac
     <Panel icon="plane" title="How far is it?" className="wide">
       <p className="hint">Choose your home airport and one in Asia. Large airports all over the world are in the list.</p>
       <div className="choose">
-        <AirportBox label="From" all={all} code={from} onChange={(code) => set({ from: code })} />
-        <AirportBox label="To" all={all} code={to} onChange={(code) => set({ to: code })} />
+        <AirportBox label="From" all={all} named={named} data={data} code={from} onChange={(code) => set({ from: code })} />
+        <AirportBox label="To" all={all} named={named} data={data} code={to} onChange={(code) => set({ to: code })} />
       </div>
       <div role="status">
         {km === null ? <p className="hint">{a && a === b ? "Choose two different airports." : "Choose two airports to see the distance."}</p> : (

@@ -5,7 +5,7 @@ import { fileURLToPath } from "node:url";
 
 const FIXTURES = fileURLToPath(new URL("../../tests/fixtures/data/", import.meta.url));
 const REAL = fileURLToPath(new URL("../public/data/", import.meta.url));
-const SCREENS = ["/", "/find", "/?map=flat&p=IND", "/?p=SGP&by=health&y=2005", "/country/JPN", "/compare?c=JPN,IND", "/forecast?c=JPN", "/travel", "/travel?c=JPN&from=DXB&to=HND", "/changes", "/method"];
+const SCREENS = ["/", "/find", "/?map=flat&p=IND", "/?p=SGP&by=health&y=2005", "/country/JPN", "/compare?c=JPN,IND", "/forecast?c=JPN", "/travel", "/travel?c=JPN&from=DXB&to=HND", "/travel?p=IDN&at=island:Bali", "/?p=IDN&at=island:Bali", "/changes", "/method", "/money", "/find/places?lo=18", "/find/check?l=VNM~town:Da%20Lat|PHL~city:Davao|AFG~city:Kabul"];
 
 async function useSample(page: Page, broken?: string) {
   await page.route("**/data/**", (route) => {
@@ -447,23 +447,69 @@ test("a city and an airport can be found, seen on the map, and measured from", a
   await search.fill("HND");
   await page.locator(".spots").getByRole("button", { name: /HND/ }).click();
   await page.getByRole("button", { name: "Measure to here" }).click();
-  await expect(page.getByLabel("To", { exact: true })).toHaveValue(/\(HND\)$/);
+  await expect(page.getByRole("combobox", { name: "To", exact: true })).toHaveValue(/\(HND\)$/);
   await search.fill("zzzz");
   await expect(page.getByText("Nothing found")).toBeVisible();
   await page.goto("/#/travel?c=PSE");
   await expect(page.getByText("lists no airport with scheduled flights here")).toBeVisible();
 });
 
+test("typing Bali on the first page finds the island, and says the score is for all of Indonesia", async ({ page }) => {
+  await page.goto("/#/");
+  await page.getByLabel("Or type any place").fill("bali");
+  const found = page.locator(".place-search li button");
+  await expect(found.first()).toContainText("Bali");
+  await expect(found.first()).toContainText("Island · Indonesia");
+  await found.first().click();
+  await expect(page.locator(".card-title")).toHaveText("Indonesia");
+  await expect(page.locator(".place-note")).toContainText("Bali is an island in Indonesia. The score is for the whole country.");
+  await page.getByRole("link", { name: "More about Bali" }).click();
+  const card = page.locator(".place-card");
+  await expect(card).toContainText("We have no separate score for Bali.");
+  await expect(card).toContainText("(DPS)");
+  await expect(card.locator(".tips li").first()).toContainText("Bali");
+  await card.getByRole("button", { name: "Ubud", exact: true }).click();
+  await expect(card).toContainText("Ubud is a town in Bali, Indonesia.");
+  await card.getByRole("button", { name: /^Measure to here: Denpasar/ }).click();
+  await expect(page.getByRole("combobox", { name: "To", exact: true })).toHaveValue(/\(DPS\)$/);
+});
+
+test("the country chosen on the map stays chosen on Places, and a place nobody lists is explained", async ({ page }) => {
+  await page.goto("/#/?p=THA&c=JPN,IND");
+  await page.getByRole("link", { name: "Places", exact: true }).click();
+  await expect(page.getByRole("combobox", { name: "Country" })).toHaveValue("THA");
+  await page.getByRole("combobox", { name: "Country" }).selectOption("VNM");
+  await expect(page).toHaveURL(/c=JPN%2CIND/); // the countries waiting in Compare are kept
+  const search = page.getByLabel("Search any place in Asia");
+  await search.fill("Koh Samui");
+  await page.locator(".place-search li button").first().click();
+  await expect(page.locator(".place-card")).toContainText("Ko Samui is an island in Surat Thani, Thailand.");
+  await search.fill("qwerty");
+  await expect(page.getByText("Try the island or region it is in.")).toBeVisible();
+  await page.goto("/#/country/JPN?p=THA");
+  await page.getByRole("link", { name: "Places", exact: true }).last().click();
+  await expect(page.getByRole("combobox", { name: "Country" })).toHaveValue("JPN");
+});
+
+test("a country page says at the top that the score is for the whole country, and what each topic leaves out", async ({ page }) => {
+  await page.goto("/#/country/IDN");
+  await expect(page.locator(".hero .scope")).toContainText("One score for the whole country.");
+  await expect(page.locator(".bars li").last()).toContainText("Not roads, theft, internet speed or natural disasters.");
+  await expect(page.getByText("Averages for the whole country, for the people who live there.")).toBeVisible();
+  await page.getByRole("link", { name: "Find a city or island" }).click();
+  await expect(page.getByRole("combobox", { name: "Country" })).toHaveValue("IDN");
+});
+
 test("the distance is shown with a warning, and typing Dubai never means Dublin", async ({ page }) => {
   await page.goto("/#/travel");
-  const from = page.getByLabel("From", { exact: true });
+  const from = page.getByRole("combobox", { name: "From", exact: true });
   await from.pressSequentially("dubai");
   await expect(page).not.toHaveURL(/from=/);
   await from.fill("dxb");
   await from.press("Enter");
   await expect(from).toHaveValue(/^Dubai International Airport, United Arab Emirates/);
-  await page.getByLabel("To", { exact: true }).fill("sin");
-  await page.getByLabel("To", { exact: true }).press("Tab");
+  await page.getByRole("combobox", { name: "To", exact: true }).fill("sin");
+  await page.getByRole("combobox", { name: "To", exact: true }).press("Tab");
   await expect(page.getByText(/5,8\d\d km/)).toBeVisible();
   await expect(page.getByText("This does not mean a direct flight exists.")).toBeVisible();
   await from.fill("nowhere");
@@ -690,4 +736,171 @@ test("the homepage does not show the number 2025, except as the year of the sour
   await expect(page.locator(".play output")).toHaveText("Newest");
   const text = await page.locator("main").innerText();
   expect(text.split("\n").filter((line) => line.includes("2025"))).toEqual([expect.stringMatching(/^Source: /)]);
+});
+
+const LIFE = JSON.parse(readFileSync(`${REAL}life.json`, "utf-8")) as { countries: Record<string, { topic: string; text: string; source_url: string }[]> };
+
+test("the country page shows how people live, each fact with its source, and Compare puts sport side by side", async ({ page }) => {
+  await page.goto("/#/country/IDN");
+  const panel = page.locator(".panel", { has: page.getByRole("heading", { name: "How people live" }) });
+  await expect(panel.locator(".tips li")).toHaveCount(LIFE.countries.IDN.length);
+  for (const [i, fact] of LIFE.countries.IDN.entries()) {
+    await expect(panel.locator(".tips li").nth(i)).toContainText(fact.text);
+    await expect(panel.locator(".tips li a").nth(i)).toHaveAttribute("href", fact.source_url);
+  }
+  await page.goto("/#/compare?c=IDN,JPN");
+  for (const iso3 of ["IDN", "JPN"]) await expect(page.getByText(LIFE.countries[iso3].find((f) => f.topic === "Fitness")!.text)).toBeVisible();
+});
+
+test("a broken file about life hides that panel and nothing else", async ({ page }) => {
+  await page.route("**/data/life.json", (route) => route.fulfill({ contentType: "application/json", body: '[{"wrong":1}]' }));
+  await page.goto("/#/country/JPN");
+  await expect(page.getByRole("heading", { name: "Culture tips" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "How people live" })).toHaveCount(0);
+});
+
+test("an island shows its usual weather by month, and an island as wide as Java shows none", async ({ page }) => {
+  await page.goto("/#/travel?p=IDN&at=island:Bali");
+  await expect(page.getByRole("heading", { name: "Usual weather" })).toBeVisible();
+  await expect(page.locator(".months li")).toHaveCount(12);
+  await expect(page.getByText(/Wetter months: Dec to Mar/)).toBeVisible();
+  await page.goto("/#/travel?p=IDN&at=island:Java");
+  await expect(page.getByRole("heading", { name: "Java", exact: true })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Nearest airports" })).toBeVisible();
+  await expect(page.locator(".months")).toHaveCount(0);
+});
+
+test("the questions before a move change with the reader, and ticks stay after a reload", async ({ page }) => {
+  await page.goto("/#/country/THA");
+  const panel = page.locator(".panel", { has: page.getByRole("heading", { name: "Before you decide" }) });
+  await expect(panel.getByText(/Which school has a place/)).toHaveCount(0);
+  await panel.getByRole("button", { name: "With children" }).click();
+  await expect(panel.getByText(/Which school has a place/)).toBeVisible();
+  await panel.getByRole("checkbox", { name: /Which permit lets me stay/ }).check();
+  await expect(panel.getByRole("status")).toHaveText(/^1 of \d+ answered$/);
+  await expect(panel.getByRole("link", { name: /^Entry rules for Thailand/ })).toHaveAttribute("href", "https://www.gov.uk/foreign-travel-advice/thailand/entry-requirements");
+  await page.reload();
+  await expect(panel.getByRole("checkbox", { name: /Which permit lets me stay/ })).toBeChecked();
+});
+
+test("a reader can add up their own month in local money and dollars", async ({ page }) => {
+  await page.goto("/#/country/THA");
+  await page.getByText("My own budget for one month").click();
+  const budget = page.locator(".budget");
+  await budget.getByLabel("Rent").fill("12000");
+  await budget.getByLabel("Food").fill("8000");
+  await expect(budget.getByRole("status")).toHaveText(/One month: 20,000 THB, about [\d,.]+ US dollars/);
+  await budget.getByLabel("Food").fill("much");
+  await expect(budget.getByRole("status")).toHaveText("Type a number, zero or more, for: Food.");
+});
+
+test("a place card always shows the official advice for the country, however the place is spelled", async ({ page }) => {
+  for (const [iso3, at, words] of [["AFG", "city:Kabul", "The whole country"], ["IRQ", "city:Mosul", CARE.countries.IRQ.stay_out[0].where], ["PHL", "city:Davao", CARE.countries.PHL.stay_out[0].where]]) {
+    await page.goto(`/#/travel?p=${iso3}&at=${at}`);
+    const card = page.locator(".place-card");
+    await expect(card.locator(".care-level")).toContainText(/do not go|only if you must/);
+    await expect(card.locator(".stay-out")).toContainText(words);
+    await expect(card.getByRole("link", { name: "Read the official travel advice" })).toHaveAttribute("href", CARE.countries[iso3].advice_url);
+  }
+});
+
+test("a place card says so when the warnings do not load", async ({ page }) => {
+  await page.route("**/data/care.json", (route) => route.fulfill({ status: 500 }));
+  await page.goto("/#/travel?p=AFG&at=city:Kabul");
+  await expect(page.locator(".place-card .care-level")).toContainText("not loaded, so read the official page");
+  await expect(page.locator(".place-card").getByRole("link", { name: "Read the official travel advice" })).toBeVisible();
+});
+
+test("choosing a place moves the keyboard to its card", async ({ page }) => {
+  await page.goto("/#/travel");
+  await page.getByLabel("Search any place in Asia").fill("Bali, Indonesia");
+  await page.locator(".place-search li button").first().press("Enter");
+  await expect(page.getByRole("group", { name: "Bali", exact: true })).toBeFocused();
+});
+
+test("a pasted list is checked against the reader's limits, and the link keeps it", async ({ page }) => {
+  await page.goto("/#/find/check");
+  await page.getByRole("textbox").fill("1. **Da Lat, Vietnam** - cool hills\n2. Ubud\n3. Marawi\n4. Kabul\n5. Sur\n6. Thailand\n7. Hyderabad (Pakistan)");
+  await page.getByRole("button", { name: "Check these places" }).click();
+  await expect(page.getByRole("heading", { level: 2, name: "5 places checked" })).toBeFocused();
+  const card = (name: string) => page.locator(".fit", { has: page.getByRole("heading", { name, exact: true }) });
+  await expect(card("Da Lat").locator(".verdict")).toHaveText("Within your limits");
+  await expect(card("Ubud").locator(".verdict")).toHaveText("Outside your limits");
+  await expect(card("Ubud")).toContainText("too warm");
+  await expect(card("Kabul").locator(".verdict")).toHaveText("Official advice: do not go");
+  await expect(card("Marawi City").locator(".verdict")).toContainText("The travel advice warns about this place");
+  await expect(card("Marawi City").getByText("Western and central Mindanao")).toBeVisible();
+  await expect(card("Hyderabad")).toContainText("Pakistan");
+  await expect(page.getByText("“Marawi” as Marawi City")).toBeVisible();
+  await expect(page.getByText("Thailand: this is a whole country")).toBeVisible();
+  await expect(page.getByText("We do not know “Sur”")).toBeVisible();
+  await page.locator(".ask button").first().click();
+  await expect(page.locator(".fit")).toHaveCount(6);
+  await expect(page.getByText("We do not know “Sur”")).toHaveCount(0);
+  await page.getByLabel("Never warmer than").selectOption("30");
+  await expect(card("Ubud").locator(".verdict")).toHaveText("Within your limits");
+  await page.reload();
+  await expect(card("Ubud").locator(".verdict")).toHaveText("Within your limits");
+  await page.getByRole("button", { name: "Remove Ubud" }).click();
+  await expect(page.locator(".fit")).toHaveCount(5);
+  await card("Hyderabad").getByRole("button", { name: /Use Hyderabad, Telangana/ }).click();
+  await expect(card("Hyderabad")).toContainText("Telangana");
+  await expect(page.getByRole("heading", { level: 2, name: "5 places checked" })).toBeFocused();
+});
+
+test("weather that does not load, and old travel advice, are said out loud", async ({ page }) => {
+  await page.route("**/data/climate/VNM.json", (route) => route.fulfill({ status: 500 }));
+  await page.route("**/data/care.json", (route) => route.fulfill({ json: { ...CARE, checked: "2026-06-01" } }));
+  await page.goto("/#/find/places");
+  await expect(page.getByText("The weather of Viet Nam did not load")).toBeVisible({ timeout: 20_000 });
+  await expect(page.getByText("Our last check of the travel advice is more than 30 days old")).toBeVisible();
+});
+
+test("cities that fit are found, put on the list and checked", async ({ page }) => {
+  await page.goto("/#/find");
+  await page.getByRole("link", { name: "Cities that fit" }).click();
+  await expect(page.getByRole("heading", { name: "Bandung", exact: true })).toBeVisible({ timeout: 20_000 });
+  await expect(page.locator(".fit.stop")).toHaveCount(0);
+  await expect(page.getByRole("heading", { name: "Marawi City" })).toHaveCount(0);
+  await expect(page.getByText(/more would fit, but we leave them out/)).toBeVisible();
+  await page.getByRole("button", { name: "Add to my list: Bandung" }).click();
+  await page.getByRole("link", { name: "My list (1)" }).click();
+  await expect(page.locator(".fit .verdict")).toHaveText("Within your limits");
+  await page.goto("/#/find/places?lo=22&hi=18");
+  await expect(page.getByText("nothing can fit")).toBeVisible();
+  await expect(page.getByText("Nothing fits. Widen one limit")).toBeVisible();
+});
+
+test("a place is never called good when the warnings do not load", async ({ page }) => {
+  await page.route("**/data/care.json", (route) => route.fulfill({ status: 500 }));
+  await page.goto("/#/find/check?l=IDN~city:Bandung");
+  await expect(page.locator(".fit .verdict")).toHaveText("Within your limits, but read the travel advice first");
+  await expect(page.locator(".fit")).toContainText("The travel advice did not load");
+});
+
+test("the calculator changes popular money into Asian money and back", async ({ page }) => {
+  const money = JSON.parse(readFileSync(REAL + "money.json", "utf-8"));
+  const [eur, thb] = [money.popular.find((c: { code: string }) => c.code === "EUR").rate, money.countries.find((c: { code: string }) => c.code === "THB").rate];
+  const plain = async () => Number((await page.locator(".result b").innerText()).replace(/[^\d.]/g, ""));
+  await page.goto("/#/money");
+  await page.getByLabel("Amount").fill("250");
+  await page.getByRole("combobox", { name: "From", exact: true }).selectOption("EUR");
+  await page.getByRole("combobox", { name: "To", exact: true }).selectOption("THB");
+  await expect(page.locator(".result")).toContainText("THB");
+  expect(await plain()).toBeCloseTo((250 / eur) * thb, 1);
+  await page.getByRole("button", { name: "Swap" }).click();
+  await expect(page.locator(".result")).toContainText("EUR");
+  expect(await plain()).toBeCloseTo((250 / thb) * eur, 1);
+  await page.reload();
+  await expect(page.getByLabel("Amount")).toHaveValue("250");
+  await page.getByRole("combobox", { name: "To", exact: true }).selectOption("KPW");
+  await expect(page.locator(".result")).toContainText("no reliable public rate for the North Korean won");
+  await page.getByLabel("Amount").fill("abc");
+  await expect(page.locator(".rules")).toHaveCount(0);
+});
+
+test("a country page opens the calculator with its own money", async ({ page }) => {
+  await page.goto("/#/country/JPN");
+  await page.getByRole("link", { name: "Change euros, pounds or another currency" }).click();
+  await expect(page.getByRole("combobox", { name: "To", exact: true })).toHaveValue("JPY");
 });

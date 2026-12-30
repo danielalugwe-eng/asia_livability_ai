@@ -24,9 +24,11 @@ site says so where it matters.
 |---|---|
 | Explore | A globe with Asia raised from it. Play the years from 2000 to 2025, colour it by any topic, and move five sliders to say what matters to you |
 | Find | Three countries that fit your weights and price limit, with reasons for and against, to copy or print |
-| Country | Picture, landmarks and short history; culture tips, such as where nobody tips; warnings about theft, scams and places to stay out of; currency, exchange rate, cost of living and a money converter; score, topics, trend, and the year of every figure |
+| Cities that fit, and Check my list | Your limits for temperature, months, airport and prices, against every place on the site or against up to ten names you paste. Each answer shows its figure, and official travel warnings come first |
+| Country | Picture, landmarks and short history; culture tips, such as where nobody tips; how people live, such as sport, remote work and community; warnings about crime, roads, nature, health and places to stay out of; currency, exchange rate, cost of living, a money converter and a sheet for your own budget; questions to answer before a move; score, topics, trend, and the year of every figure |
 | Compare | A setting for 2, 3 or 4 countries, or one country then and now |
-| Places | Cities, airports and landmarks in each country, a map, and the distance between two airports |
+| Money | A currency calculator between popular currencies and the Asian ones, with the date of the rates |
+| Places | Search for any island, region, city or well-known small town. Each has its usual weather by month, nearest airports, and every warning or tip that names it. Also landmarks, a map, and the distance between two airports |
 | Forecast | Five years ahead, with a range and how often that range was right |
 | Method | The rules, sources, licences, gaps and downloads |
 
@@ -105,7 +107,8 @@ py -3.11 -m venv .venv
 $env:PYTHONPATH = "src"
 .venv\Scripts\python.exe -m livability refresh
 .venv\Scripts\python.exe -m livability money         # only exchange rates and prices
-.venv\Scripts\python.exe -m livability places        # cities and airports, a few times a year
+.venv\Scripts\python.exe -m livability places        # places and airports, a few times a year
+.venv\Scripts\python.exe -m livability climate       # usual weather, after each run of places
 .venv\Scripts\python.exe -m livability approve SYR   # publish the text of one country
 ```
 
@@ -136,9 +139,10 @@ after they pass. Results: [docs/finalization/TEST_RESULTS.md](docs/finalization/
 | [UNDP Human Development Report 2026](https://hdr.undp.org/copyright-and-terms-use) | Schooling, income, HDI | CC BY 3.0 IGO |
 | [currency-api](https://github.com/fawazahmed0/exchange-api) | Exchange rates | CC0 |
 | [OurAirports](https://ourairports.com/data/) | Airports | Public domain |
-| [GeoNames](https://www.geonames.org/) | Cities, shortened | CC BY 4.0 |
+| [GeoNames](https://www.geonames.org/) | Cities, regions and place names, shortened | CC BY 4.0 |
+| [NASA POWER](https://power.larc.nasa.gov/) | Usual weather by month, 2001 to 2025 | Free to use, with credit |
 | Wikidata | Capitals, languages, currencies | CC0 |
-| Wikipedia, news and research pages | Facts for the short histories and landmarks, in our own words | Linked on each page |
+| Wikipedia, Wikivoyage, news and research pages | Facts for the histories, landmarks, culture tips and how people live, in our own words | Linked on each page |
 | Wikimedia Commons | Photos, made smaller | Shown with each photo |
 | Natural Earth | Map shapes | Public domain |
 | [Lucide](https://lucide.dev) | Icons | ISC, notice in `web/public/licences/` |

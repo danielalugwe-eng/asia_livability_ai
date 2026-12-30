@@ -6,10 +6,16 @@ export type MoneyRow = Money["countries"][number];
 
 export const moneyOf = (core: Core, iso3: string): MoneyRow | undefined => core.money?.countries.find((r) => r.iso3 === iso3);
 
-/** "12.5", "12,5" and "1,200" are all understood. Null when it is not a number, zero or more. */
-export function parseAmount(text: string): number | null {
-  const typed = text.trim();
-  const plain = /^\d{1,3}(,\d{3})+(\.\d*)?$/.test(typed) ? typed.replaceAll(",", "") : typed.replace(",", ".");
+/** One unit has 1,000 parts, so "12.500" is twelve and a half. */
+const THREE = new Set(["KWD", "BHD", "OMR", "JOD"]);
+
+/** "12.5", "12,5", "1,200", "500.000" and "5 000 000" are all understood. A mark before exactly three digits parts
+    thousands, as people write prices in Indonesia or Viet Nam. Null when it is not a number, zero or more. */
+export function parseAmount(text: string, code = ""): number | null {
+  const typed = text.trim().replace(/(?<=\d)\s(?=\d{3}(\D|$))/g, "");
+  if (THREE.has(code) && /^\d+\.\d{3}$/.test(typed)) return Number(typed);
+  const plain = /^[1-9]\d{0,2}(,\d{3})+(\.\d*)?$/.test(typed) ? typed.replaceAll(",", "")
+    : /^[1-9]\d{0,2}(\.\d{3})+(,\d*)?$/.test(typed) ? typed.replaceAll(".", "").replace(",", ".") : typed.replace(",", ".");
   return /^(\d+\.?\d*|\.\d+)$/.test(plain) ? Number(plain) : null;
 }
 

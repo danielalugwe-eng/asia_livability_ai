@@ -7,6 +7,7 @@ import type { Core } from "../lib/data";
 import { asText, choices, shortlist, WARNING, type Suggestion } from "../lib/shortlist";
 import { SCORE_SOURCE, nameOf, scoreLabel, useChoices } from "../lib/view";
 import { SmallGlobe } from "../Stage";
+import { FindTabs } from "../Tabs";
 import { WeightSliders } from "../Weights";
 
 const LIMITS = [30, 40, 50, 60, 80];
@@ -57,6 +58,7 @@ export default function Find({ core }: { core: Core }) {
 
   return (
     <>
+      <FindTabs />
       <h1>Find my three</h1>
       <p className="lead">Thinking of living in Asia? Say what matters to you, and get three countries to look into, with reasons for and against.</p>
       <p className="notice">{WARNING}</p>

@@ -11,12 +11,12 @@ it("the warnings file has the shape the site expects", () => {
   expect(FILES.care[1].safeParse(care()).error).toBeUndefined();
 });
 
-it("every country has two to six short warnings, and none twice", () => {
+it("every country has two to ten short warnings, and none twice", () => {
   const faults: string[] = [];
   const { countries } = care();
   expect(Object.keys(countries).sort()).toEqual([...codes].sort());
   for (const [iso3, { cautions, stay_out }] of Object.entries(countries)) {
-    if (cautions.length < 2 || cautions.length > 6) faults.push(`${iso3}: ${cautions.length} warnings`);
+    if (cautions.length < 2 || cautions.length > 10) faults.push(`${iso3}: ${cautions.length} warnings`);
     if (new Set(cautions.map((c) => c.text)).size !== cautions.length) faults.push(`${iso3}: the same warning twice`);
     for (const { text } of cautions) if (text.length > 200 || !/[.?!]$/.test(text)) faults.push(`${iso3}: ${text}`);
     for (const { where } of stay_out) if (where.length > 250) faults.push(`${iso3}: ${where}`);

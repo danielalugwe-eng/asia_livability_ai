@@ -1,4 +1,4 @@
-"""python -m livability refresh [--country SYR] | money | places | approve SYR   (with PYTHONPATH=src)"""
+"""python -m livability refresh [--country SYR] | money | places | climate | approve SYR   (with PYTHONPATH=src)"""
 
 from __future__ import annotations
 
@@ -13,6 +13,7 @@ import yaml
 from jsonschema import Draft202012Validator, FormatChecker
 
 from livability import build, forecast, sources
+from livability import climate as weather
 from livability import money as prices
 from livability import places as spots
 
@@ -164,6 +165,19 @@ def places(out: Path, cache: Path) -> None:
     print(f"and {len(data['elsewhere'])} large airports elsewhere")
 
 
+def climate(out: Path, cache: Path) -> None:
+    """Usual weather by month. Run it after places, because it follows that list."""
+    listed = last_good(out / "places.json")
+    if not listed:
+        raise sources.SourceError("Run places first")
+    files = weather.collect(cache, listed)
+    for data in files.values():
+        validate("climate", data)
+    for iso3, data in files.items():
+        write_json(out / "climate" / f"{iso3}.json", data)
+    print(f"{sum(len(data['places']) for data in files.values())} places in {len(files)} countries")
+
+
 def approve(out: Path, iso3: str) -> None:
     path = out / "countries" / f"{iso3}.json"
     if not path.exists():
@@ -189,9 +203,10 @@ def main(argv: list[str] | None = None) -> int:
     run.add_argument("--country")
     cost = commands.add_parser("money")
     where = commands.add_parser("places")
+    sky = commands.add_parser("climate")
     ok = commands.add_parser("approve")
     ok.add_argument("country")
-    for command in (run, cost, where, ok):
+    for command in (run, cost, where, sky, ok):
         command.add_argument("--out", type=Path, default=OUT)
         command.add_argument("--cache", type=Path, default=CACHE)
     args = parser.parse_args(argv)
@@ -202,6 +217,8 @@ def main(argv: list[str] | None = None) -> int:
             money(args.out, args.cache)
         elif args.command == "places":
             places(args.out, args.cache)
+        elif args.command == "climate":
+            climate(args.out, args.cache)
         else:
             approve(args.out, args.country)
     except (sources.SourceError, ValueError) as exc:

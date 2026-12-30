@@ -16,6 +16,8 @@ Settled on 2026-12-25. Change one only with the owner's agreement.
 | Price level | Shown: World Bank household prices, `PA.NUS.PRVT.PLI` (United States = 100), since 2026-12-29. `PA.NUS.GDP.PLI` stays in the data file. `PA.NUS.PPPC.RF` is no longer served. |
 | Money facts | Beside the score, never in it. Rates from the CC0 currency feed, checked against the World Bank yearly average. A rate more than 1.5 times away stops the run unless `config/currencies.json` has a note. No rate is shown for North Korea and Yemen. |
 | Cities and airports | GeoNames (CC BY 4.0) and OurAirports (public domain), since 2026-12-29. Cities of 100,000 people or more, the capital, and at least the ten largest. Airports marked open with scheduled flights. No routes. |
+| Names of places | GeoNames regions and towns, plus a list of well-known islands, areas and old names in `config/known_places.json`, since 2026-12-30. A place never gets its own score. |
+| Usual weather | NASA POWER monthly means 2001 to 2025, moved to the height of the town at 6.5 °C per 1,000 m. Rain only as wetter or drier than the mean month of that place. Always marked as estimated. |
 | Landmarks and short histories | All 47 countries. Written from Wikipedia in our own words, photos from Wikimedia Commons. This relaxes the pilot rule that places come only from UNESCO or official pages (2026-12-29) |
 | Health coverage | World Bank `SH_UHC_SCI`. It replaces `SH.UHC.SRVS.CV.XD`, which the API no longer serves. |
 | UNDP edition | HDR 2026 time series |

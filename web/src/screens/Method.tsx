@@ -55,7 +55,9 @@ export default function Method({ core }: { core: Core }) {
       </Panel>
       <Panel icon="map-pin" title="Places and distances" className="wide">
         <ul>
-          <li>Cities have 100,000 people or more, or are the capital. Countries with few of these also show smaller towns of 15,000 people or more, up to ten places in all. Settlements in occupied land, as the source marks them, are not listed.</li>
+          <li>Cities have 100,000 people or more, or are the capital. Countries with few of these also show their smaller towns, up to ten places in all. Settlements in occupied land, as the source marks them, are not listed.</li>
+          <li>The search also knows regions, and islands, areas and small towns that many people ask about, with some older names such as Bombay. We chose those by hand, so some are missing. None of them has its own score, because most of our figures exist only for whole countries.</li>
+          <li>The usual weather is an estimate from <a href="https://power.larc.nasa.gov/">NASA POWER</a>, a grid with points about 55 to 70 km apart, for 2001 to 2025. We correct the temperature for the height of the town. We checked 20 places against a second source, Open-Meteo: the average difference was 0.4 to 1.6 °C, and in a single month up to 3.6 °C. Rain is less exact, so we only say which months are wetter or drier. A very wide island has no single weather and shows none.</li>
           <li>Airports are the ones the source marks as open with scheduled flights. An airport can lose its flights before the source notices.</li>
           <li>The distance is a straight line over the globe. The flying time is an estimate from that line at 750 to 900 km an hour, plus time to climb and land.</li>
           <li>We show no flight routes, because we found no free and current source for all of Asia. The best-known open list stopped in 2014.</li>
@@ -69,13 +71,29 @@ export default function Method({ core }: { core: Core }) {
           <li>They are not legal advice, and laws change. Read the official advice before you travel.</li>
         </ul>
       </Panel>
+      <Panel icon="users" title="How people live" className="wide">
+        <ul>
+          <li>These are examples of sport, remote work, community and daily life. They never change the score.</li>
+          <li>Each fact links to its source and was checked by a second AI reviewer, not by a person who lives there. Some come from <a href="https://en.wikipedia.org/">Wikipedia</a> and <a href="https://en.wikivoyage.org/">Wikivoyage</a> (<a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>, and so are the facts we took from them).</li>
+          <li>We do not say that a people is kind, lazy or polite. No fair source measures that, and people differ.</li>
+          <li>We found no open figures about gyms or remote workers for all countries, so these facts cannot be used to rank countries.</li>
+        </ul>
+      </Panel>
       <Panel icon="triangle-alert" title="Take care" className="wide">
         <ul>
-          <li>These are warnings about theft, scams and places to stay out of. They never change the score.</li>
+          <li>These are warnings about crime, roads, nature, health and places to stay out of. They never change the score.</li>
           <li>All of them come from one source, the <a href="https://www.gov.uk/foreign-travel-advice">UK government’s travel advice</a> (Open Government Licence v3.0), in our own shorter words. It is written for British travellers, so check what your own government says too.</li>
           <li>“Do not go” is where it advises against all travel. “Only go if you must” is where it advises against all but essential travel. We shorten long lists of places, so read the official page for the exact borders.</li>
           <li>Safety can change in a day and we check by hand. When the last check is more than 30 days old, the page says so.</li>
           <li>A country with few warnings is not proven safe, and most visits to a country with many go well.</li>
+        </ul>
+      </Panel>
+      <Panel icon="list-checks" title="Check my list, and cities that fit">
+        <ul>
+          <li>Both use the same limits and the same rules, so the same choices always give the same answer.</li>
+          <li>“Close” means at most 2 °C, or at most a quarter in distance or price, outside a limit. Missing data is never a “fits”.</li>
+          <li>Where the United Kingdom advises against going to any part of a country, the page asks you to read that advice first. “Cities that fit” leaves out whole countries with such advice, and places whose status is disputed.</li>
+          <li>Towns within 60 km of a larger one stand together. Prices are averages for the whole country, not for the city.</li>
         </ul>
       </Panel>
       <Panel icon="search" title="Find my three">

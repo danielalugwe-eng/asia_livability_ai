@@ -24,6 +24,15 @@ export const INDICATORS: Record<string, { pillar: Pillar | null; name: string }>
   "PA.NUS.GDP.PLI": { pillar: null, name: "Price level" },
 };
 
+/** What a topic counts and what a reader could wrongly expect in it. */
+export const COVERS: Record<Pillar, { counts: string; not: string }> = {
+  health: { counts: "how long people live, infant deaths, hospital beds, health spending and cover", not: "private clinics, insurance, or what care costs a newcomer" },
+  economy: { counts: "income and unemployment", not: "pay or jobs for a newcomer" },
+  education: { counts: "years in school and public spending", not: "international schools or their fees" },
+  environment: { counts: "air pollution and CO2", not: "water, waste, heat, floods or earthquakes" },
+  safety_infra: { counts: "electricity, internet users and homicides", not: "roads, theft, internet speed or natural disasters" },
+};
+
 const CRIME = "VC.IHR.PSRC.P5";
 
 /** Countries whose safety and infrastructure score holds no crime figure, only electricity and internet. */

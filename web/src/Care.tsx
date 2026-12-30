@@ -34,6 +34,8 @@ export function CarePanel({ iso3 }: { iso3: string }) {
   const here = data?.countries[iso3];
   if (error) return <Panel icon="triangle-alert" title="Take care" className="wide"><p>The warnings could not be loaded. Read the <a href={ALL_ADVICE}>official travel advice</a> before you go.</p></Panel>;
   if (!here) return null;
+  const other = ["Roads", "Nature", "Health"];
+  const groups = [["Crime and safety", here.cautions.filter((c) => !other.includes(c.topic))], ["Roads, nature and health", here.cautions.filter((c) => other.includes(c.topic))]] as const;
   const places = (advice: "all" | "essential") => here.stay_out.filter((s) => s.advice === advice);
   return (
     <Panel icon="triangle-alert" title="Take care" className="wide">
@@ -44,9 +46,14 @@ export function CarePanel({ iso3 }: { iso3: string }) {
           <ul className="stay-out">{places(advice).map((s) => <li key={s.where}>{s.where}</li>)}</ul>
         </div>
       ))}
-      <ul className="tips">
-        {here.cautions.map((c) => <li key={c.text}><b>{c.topic}</b><p>{c.text}</p><a href={c.source_url} aria-label={`Source: ${c.topic}, ${c.text}`}>Source</a></li>)}
-      </ul>
+      {groups.map(([title, list]) => list.length > 0 && (
+        <div key={title}>
+          <h3>{title}</h3>
+          <ul className="tips">
+            {list.map((c) => <li key={c.text}><b>{c.topic}</b><p>{c.text}</p><a href={c.source_url} aria-label={`Source: ${c.topic}, ${c.text}`}>Source</a></li>)}
+          </ul>
+        </div>
+      ))}
       <p className="source">
         Last checked on {data.checked}. {isOld(data.checked) && <strong>This check is more than 30 days old, so it may be out of date. </strong>}
         Safety changes fast, and this is our short version of advice for British travellers: read the <a href={here.advice_url}>official travel advice</a> and your own government’s before you go.

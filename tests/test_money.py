@@ -132,3 +132,17 @@ def test_an_old_or_strange_rate_file_stops_the_run(text):
 def test_a_recent_rate_file_is_read():
     feed = money.parse_rates('{"date": "2026-12-28", "usd": {"jpy": 150}}', date(2026, 12, 29))
     assert feed["usd"]["jpy"] == 150
+
+
+def test_popular_currencies_carry_a_name_and_a_rate():
+    rates = {code.lower(): usual for code, (_, usual) in money.POPULAR.items()}
+    rows = money.popular(rates)
+    assert {"code": "EUR", "name": "Euro", "rate": 0.9} in rows
+    assert [row["code"] for row in rows] == list(money.POPULAR)
+
+
+@pytest.mark.parametrize("wrong", [None, 0, 0.09])
+def test_a_missing_or_strange_popular_rate_stops_the_run(wrong):
+    rates = {code.lower(): usual for code, (_, usual) in money.POPULAR.items()}
+    with pytest.raises(SourceError, match="EUR"):
+        money.popular({**rates, "eur": wrong})

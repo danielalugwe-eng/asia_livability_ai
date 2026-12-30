@@ -5,7 +5,7 @@ import { Bar, Dial, Flag, Panel, PillarIcon, Source } from "../components";
 import Icon from "../Icon";
 import { AXIS, GRID, LINE, TIP } from "../lib/chart";
 import { loadCountry, useLoaded, type Core, type Country } from "../lib/data";
-import { newestFigures } from "../lib/indicators";
+import { COVERS, newestFigures, withoutCrime } from "../lib/indicators";
 import { moneyOf } from "../lib/money";
 import { PILLARS, PILLAR_LABELS, rankRows, type Weights } from "../lib/score";
 import { reasons } from "../lib/shortlist";
@@ -14,6 +14,8 @@ import { MoneyPanel } from "../MoneyPanel";
 import { SmallGlobe } from "../Stage";
 import { CarePanel } from "../Care";
 import { CulturePanel } from "../Culture";
+import { LifePanel } from "../Life";
+import { DecidePanel } from "../Decide";
 import { Cover, Landmarks } from "../Story";
 import { Problem } from "../App";
 import Draft from "../Draft";
@@ -126,6 +128,8 @@ export default function CountryScreen({ core }: { core: Core }) {
   const withThis = (path: string) => {
     const next = new URLSearchParams(search);
     next.set("c", iso3);
+    if (next.get("p") !== iso3) next.delete("at");
+    next.set("p", iso3); // the map and Places open on this country too
     return { pathname: path, search: `?${next}` };
   };
 
@@ -142,6 +146,7 @@ export default function CountryScreen({ core }: { core: Core }) {
               <Source source={SCORE_SOURCE} year={latest} label={label} />
             </div>
           </div>
+          <p className="scope"><strong>One score for the whole country.</strong> It does not show war, visas, your chance of a job or how safe the roads are, and one city or island can differ a lot from another. <Link to={withThis("/travel")}>Find a city or island</Link></p>
           <div className="actions">
             <Link className="button" to={withThis("/compare")}><Icon name="scale" /> Compare</Link>
             <Link className="button" to={withThis("/forecast")}><Icon name="trending-up" /> Forecast</Link>
@@ -156,11 +161,14 @@ export default function CountryScreen({ core }: { core: Core }) {
         {written.data && <Portrait country={written.data} />}
         <CarePanel iso3={iso3} />
         <CulturePanel iso3={iso3} />
-        <MoneyPanel core={core} iso3={iso3} />
+        <LifePanel iso3={iso3} />
+        <MoneyPanel key={`money-${iso3}`} core={core} iso3={iso3} />
+        <DecidePanel key={iso3} iso3={iso3} name={name} places={withThis("/travel")} />
         <Panel icon="layers" title={`Five topics, ${latest}`}>
           <ul className="bars">
             {PILLARS.map((p) => (
-              <li key={p}><PillarIcon pillar={p} /><span>{PILLAR_LABELS[p]}</span><Bar score={row.pillars[p]} /><b>{show(row.pillars[p])}</b></li>
+              <li key={p}><PillarIcon pillar={p} /><span>{PILLAR_LABELS[p]}</span><Bar score={row.pillars[p]} /><b>{show(row.pillars[p])}</b>
+                <small>Counts {p === "safety_infra" && withoutCrime(core).includes(iso3) ? "electricity and internet users. There is no recent homicide figure" : COVERS[p].counts}. Not {COVERS[p].not}.</small></li>
             ))}
           </ul>
           <Source source={SCORE_SOURCE} year={latest} label={label} />

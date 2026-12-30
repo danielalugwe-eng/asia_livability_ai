@@ -1,6 +1,7 @@
 {
   "checked": "2026-12-25",
   "rates_date": "2026-12-25",
+  "popular": [{ "code": "XXP", "name": "Sample coin P", "rate": 2.0 }],
   "countries": [
     {
       "iso3": "XAA",

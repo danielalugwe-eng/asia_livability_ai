@@ -1,0 +1,56 @@
+[
+  {
+    "id": "S1",
+    "title": "Remote worker permit E33G, Directorate General of Immigration",
+    "url": "https://www.imigrasi.go.id/wna/daftar-visa-indonesia/E33G?lang=en-US",
+    "kind": "official",
+    "phrase": "Visa Rumah Kedua Pekerja Jarak Jauh",
+    "supports": "A remote worker permit asks for at least US$60,000 a year",
+    "accessed": "2026-12-30"
+  },
+  {
+    "id": "S2",
+    "title": "Safety and security, Indonesia, UK government",
+    "url": "https://www.gov.uk/foreign-travel-advice/indonesia/safety-and-security",
+    "kind": "official",
+    "phrase": "large increase in moped and motorbike accidents",
+    "supports": "More road accidents in Bali, some fatal",
+    "accessed": "2026-12-30"
+  },
+  {
+    "id": "S3",
+    "title": "Tuition fees 2026-27, Bali Island School",
+    "url": "https://baliinternationalschool.com/wp-content/uploads/2026/04/Tuition-fees-SY-26-27-updated-16-april.pdf",
+    "kind": "practitioner",
+    "phrase": "This fee guarantees a commitment from each party",
+    "supports": "Fees of one large international school",
+    "accessed": "2026-12-30"
+  },
+  {
+    "id": "S4",
+    "title": "Indonesia, individual residence, PwC",
+    "url": "https://taxsummaries.pwc.com/indonesia/individual/residence",
+    "kind": "practitioner",
+    "phrase": "for more than 183 days in any 12-month period",
+    "supports": "Tax residence after 183 days",
+    "accessed": "2026-12-30"
+  },
+  {
+    "id": "S5",
+    "title": "Indonesia, Travelers' Health, US CDC",
+    "url": "https://wwwnc.cdc.gov/travel/destinations/traveler/none/indonesia",
+    "kind": "official",
+    "phrase": "Trauma care centers are uncommon outside urban areas",
+    "supports": "Trauma centres are uncommon outside cities",
+    "accessed": "2026-12-30"
+  },
+  {
+    "id": "S6",
+    "title": "NASA POWER",
+    "url": "https://power.larc.nasa.gov/",
+    "kind": "official",
+    "phrase": "solar and meteorological data from satellite observations",
+    "supports": "Free weather data for any point",
+    "accessed": "2026-12-30"
+  }
+]

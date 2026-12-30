@@ -12,7 +12,10 @@ import { MoneyLines } from "../MoneyPanel";
 import { arrange, Names, type MapName } from "../Names";
 import { Story } from "../Story";
 import { CareLines } from "../Care";
+import { PlaceNote, PlaceSearch } from "../PlaceSearch";
+import type { Place } from "../lib/places";
 import { TipLines } from "../Culture";
+import { LifeLines } from "../Life";
 import { canDraw3D, Stage } from "../Stage";
 import type { Move } from "./Globe";
 
@@ -77,9 +80,9 @@ const MOVES: [Move, string, IconName][] = [
   ["right", "Turn right", "rotate-cw"], ["reset", "Reset view", "locate-fixed"],
 ];
 
-export default function AsiaMap({ core, rows, by, year, flat, onFlat, picked, onPick, hovered, onHover, compared, onCompare }: {
+export default function AsiaMap({ core, rows, by, year, flat, onFlat, picked, onPick, at, onPlace, hovered, onHover, compared, onCompare }: {
   core: Core; rows: MapRow[]; by: Pillar | null; year: number; flat: boolean; onFlat: (on: boolean) => void;
-  picked: string | null; onPick: (iso3: string | null) => void; hovered: string | null; onHover: (iso3: string | null) => void;
+  picked: string | null; onPick: (iso3: string | null) => void; at: string | null; onPlace: (place: Place) => void; hovered: string | null; onHover: (iso3: string | null) => void;
   compared: string[]; onCompare: (codes: string[]) => void;
 }) {
   const { search } = useLocation();
@@ -148,17 +151,19 @@ export default function AsiaMap({ core, rows, by, year, flat, onFlat, picked, on
           <CountrySelect core={core} value={picked ?? ""} label="Find a country" onChange={(v) => onPick(v || null)} />
           {chosen && <button type="button" className="round" aria-label="Close" title="Close" onClick={() => { onPick(null); box.current!.querySelector("select")!.focus(); }}><Icon name="x" /></button>}
         </div>
+        {!chosen && <PlaceSearch core={core} label="Or type any place" onPick={(p) => { onPlace(p); box.current!.querySelector("select")!.focus(); }} />}
         <div role="status">
           {chosen ? (
             <>
               <h2 className="card-title"><i style={{ background: colourOf(chosen.overall) }} /><Flag iso3={chosen.iso3} />{chosen.name}</h2>
               <p>{chosen.overall === null ? "Not enough data" : <><b>{show(chosen.overall)}</b> out of 100, rank {chosen.rank}</>}</p>
+              <PlaceNote core={core} iso3={chosen.iso3} at={at} />
             </>
-          ) : <><p className="hint">Tap any raised country, or choose one here.</p><Link className="button main" to={{ pathname: "/find", search }}><Icon name="search" /> Find my three</Link></>}
+          ) : <><p className="hint">Tap any raised country, or choose one here.</p><Link className="button main" to={{ pathname: "/find", search }}><Icon name="search" /> Find my three</Link><Link className="button" to={{ pathname: "/find/check", search }}><Icon name="list-checks" /> Check my list of cities</Link></>}
         </div>
         {chosen && (
           <div className="story" tabIndex={0} role="region" aria-label={`About ${chosen.name}`} key={chosen.iso3}>
-            {story.data ? <Story country={story.data} money={<MoneyLines core={core} iso3={chosen.iso3} />} tips={<><CareLines iso3={chosen.iso3} /><TipLines iso3={chosen.iso3} /></>} /> : <p className="hint">{story.error ?? (story.data === null ? "No story yet." : "Loading…")}</p>}
+            {story.data ? <Story country={story.data} money={<MoneyLines core={core} iso3={chosen.iso3} />} tips={<><CareLines iso3={chosen.iso3} /><LifeLines iso3={chosen.iso3} /><TipLines iso3={chosen.iso3} /></>} /> : <p className="hint">{story.error ?? (story.data === null ? "No story yet." : "Loading…")}</p>}
             <h3><Icon name="layers" size={18} /> Five topics</h3>
             <ul className="mini">
               {PILLARS.map((p) => (

@@ -41,7 +41,7 @@ main.full > .notice { margin: 12px 24px 0; }
 @keyframes arrive { from { transform: translateY(12px); } }
 
 /* Controls */
-button, select, input { font: inherit; color: inherit; max-width: 100%; }
+button, select, input, textarea { font: inherit; color: inherit; max-width: 100%; }
 button, .button { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 0 16px; border: 1px solid var(--control); border-radius: 10px; background: var(--surface); color: var(--text); text-decoration: none; cursor: pointer; transition: background 160ms, border-color 160ms, transform 120ms var(--ease); }
 button:hover:not(:disabled), .button:hover { background: var(--raised); border-color: var(--text-2); }
 button:active:not(:disabled), .button:active { transform: scale(.97); }
@@ -195,6 +195,8 @@ h2 .icon, summary .icon { color: var(--accent); }
 .bars { list-style: none; padding: 0; display: grid; gap: 10px; font-variant-numeric: tabular-nums; }
 .bars li { display: grid; grid-template-columns: 26px minmax(0, 9rem) 1fr 3.2rem; gap: 10px; align-items: center; line-height: 1.2; }
 .bars b { text-align: right; }
+.bars small { grid-column: 2 / -1; color: var(--text-2); line-height: 1.35; margin-top: -4px; }
+.scope { max-width: 60ch; font-size: .9375rem; }
 .versus { display: grid; gap: 6px; }
 .versus .bars { gap: 6px; }
 .versus .bars li { grid-template-columns: minmax(0, 9rem) 1fr 3.2rem; font-size: .9375rem; }
@@ -253,7 +255,7 @@ select:disabled { color: var(--muted); border-color: var(--line); }
 .steps { display: grid; gap: 8px; max-width: 72ch; }
 .steps ::marker { color: var(--link); font-weight: 650; }
 
-input:is([type="text"], [type="search"]) { min-height: 44px; width: 100%; padding: 0 12px; border: 1px solid var(--control); border-radius: 10px; background: var(--bg); color: var(--text); font-size: 1rem; }
+input:is([type="text"], [type="search"]), textarea { min-height: 44px; width: 100%; padding: 0 12px; border: 1px solid var(--control); border-radius: 10px; background: var(--bg); color: var(--text); font-size: 1rem; }
 
 /* Find my three */
 .wishes { display: grid; gap: 10px; align-content: start; }
@@ -282,6 +284,16 @@ input:is([type="text"], [type="search"]) { min-height: 44px; width: 100%; paddin
 .spots button { width: 100%; justify-content: flex-start; text-align: left; padding: 6px 12px; }
 .spots small { display: block; }
 .spots [aria-pressed="true"] small { color: inherit; }
+.place-search { display: grid; gap: 6px; flex: 1 1 16rem; min-width: 0; }
+.place-search .field { max-width: none; }
+.place-search .hint:empty { display: none; }
+.place-search ul { list-style: none; padding: 0; display: grid; gap: 6px; max-height: 330px; overflow-y: auto; }
+.place-search li button { width: 100%; justify-content: flex-start; text-align: left; padding: 6px 12px; }
+.place-search small, .near small { display: block; color: var(--text-2); }
+.place-note { padding-left: 10px; border-left: 3px solid var(--accent); font-size: .9375rem; }
+.near { list-style: none; padding: 0; display: grid; gap: 8px; }
+.near li { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.near li > span { flex: 1 1 12rem; }
 .country-map { display: block; width: 100%; height: auto; border-radius: 12px; background: #0c3240; }
 .country-map .others { fill: #234552; stroke: #0f2e3a; }
 .country-map .own { fill: #3f7f86; stroke: #cfe9ec; stroke-width: 1; }
@@ -370,3 +382,56 @@ input:is([type="text"], [type="search"]) { min-height: 44px; width: 100%; paddin
 .flag { display: inline-block; width: 1.3333em; height: 1em; object-fit: contain; border-radius: 2px; vertical-align: -.12em; }
 .names .flag { height: .85em; width: 1.1333em; margin-right: .35em; vertical-align: -.04em; filter: drop-shadow(0 1px 2px rgb(0 0 0 / .7)); }
 h1 .flag { height: .8em; width: 1.0667em; vertical-align: -.05em; }
+
+/* Usual weather. The words say wetter and drier too, never the colour alone. */
+.months { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; grid-template-columns: repeat(auto-fill, minmax(4.75rem, 1fr)); }
+.months li { display: grid; justify-items: center; padding: 8px 4px; border-radius: 10px; border: 1px solid var(--line); border-bottom-width: 4px; font-variant-numeric: tabular-nums; }
+.months b { font-size: .8125rem; color: var(--text-2); }
+.months small { color: var(--text-2); }
+.months .wet { border-bottom-color: #4aa8e0; }
+.months .dry { border-bottom-color: #e0b04a; }
+
+/* Before you decide */
+.decide { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
+.decide li { display: flex; flex-wrap: wrap; gap: 4px 16px; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--line); padding: 4px 0; }
+.decide label { display: flex; gap: 12px; align-items: center; flex: 1 1 18rem; min-height: 44px; cursor: pointer; }
+.decide input { flex: none; width: 20px; height: 20px; }
+.chips button[aria-pressed="true"] { border-color: var(--accent); font-weight: 700; }
+.budget > * + * { margin-top: 12px; }
+.panel h3 + .tips { margin-top: 10px; }
+.tips-beside > div { display: grid; gap: 8px; align-content: start; }
+.budget .field { flex: 1 1 8.5rem; }
+
+/* Check my list, and cities that fit */
+nav.tabs { position: static; justify-content: start; flex-wrap: wrap; gap: 4px 8px; padding: 0; background: none; border: 0; }
+nav.tabs a, nav.tabs a.active { flex: 0 1 auto; flex-direction: row; min-height: 44px; padding: 0 14px; font-size: .9375rem; border: 1px solid var(--line); border-radius: 999px; }
+textarea { padding: 10px 12px; resize: vertical; }
+.paste { display: grid; gap: 10px; }
+.paste .field { max-width: none; }
+.limits { display: grid; gap: 12px; }
+.limit-fields { display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 8.6rem), 1fr)); align-items: end; }
+.fit { display: flex; flex-direction: column; gap: 10px; border-left-width: 5px; }
+.fit.yes { border-left-color: #86c49a; }
+.fit:is(.stop, .read) { border-left-color: #f2c14e; }
+.fit h3 { font-size: 1.3rem; }
+.fit .actions { margin-top: auto; align-items: end; }
+.verdict { display: flex; gap: 8px; align-items: center; font-weight: 650; }
+.verdict .icon, .parts .icon { flex: none; }
+.fit.yes .verdict .icon, .parts .yes .icon { color: #86c49a; }
+.fit:is(.stop, .read) .verdict .icon { color: #f2c14e; }
+.parts { list-style: none; padding: 0; display: grid; gap: 8px; font-size: .9375rem; }
+.parts li { display: flex; gap: 8px; }
+.parts .no .icon { color: var(--accent); }
+
+/* Currency calculator */
+.exchange { display: grid; gap: 12px; }
+.exchange .field { flex: 1 1 12rem; }
+.result { font-size: 1.125rem; overflow-wrap: anywhere; }
+.result b { display: block; font-size: clamp(1.6rem, 1.2rem + 2vw, 2.4rem); line-height: 1.2; font-variant-numeric: tabular-nums; }
+.rules { display: grid; gap: 16px 32px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); }
+.rules :is(th, td):last-child { text-align: right; }
+.on-paper { display: none; }
+.ask { display: grid; gap: 8px; }
+.fit h3:focus:not(:focus-visible) { outline: none; }
+@media print { .paste, .limits, .tabs { display: none !important; } .on-paper { display: grid; } }
+@media (max-width: 359px) { nav:not(.tabs) { padding-inline: 0; } nav:not(.tabs) :is(a, a.active) { font-size: .6563rem; padding: 0; letter-spacing: -.01em; } }

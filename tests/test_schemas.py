@@ -23,6 +23,7 @@ FILES = {
     "places.json": "places",
     "culture.json": "culture",
     "care.json": "care",
+    "life.json": "life",
     **{f"countries/XA{letter}.json": "country" for letter in "ABCDE"},
 }
 
@@ -84,3 +85,14 @@ def test_every_warning_needs_a_source():
 def test_the_published_warnings_match_the_schema():
     path = ROOT / "web" / "public" / "data" / "care.json"
     validator("care").validate(json.loads(path.read_text(encoding="utf-8")))
+
+
+def test_every_life_fact_needs_a_source():
+    life = load("life.json")
+    del life["countries"]["XAA"][0]["source_url"]
+    assert not validator("life").is_valid(life)
+
+
+def test_the_published_life_facts_match_the_schema():
+    path = ROOT / "web" / "public" / "data" / "life.json"
+    validator("life").validate(json.loads(path.read_text(encoding="utf-8")))

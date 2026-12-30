@@ -1,7 +1,8 @@
 import { readFileSync } from "node:fs";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, test } from "vitest";
 import type { Core } from "./data";
-import { INDICATORS, carriedShare, newestFigures, withoutCrime } from "./indicators";
+import { COVERS, INDICATORS, carriedShare, newestFigures, withoutCrime } from "./indicators";
+import { PILLARS } from "./score";
 
 const read = (name: string) => JSON.parse(readFileSync(new URL(`../../public/data/${name}`, import.meta.url), "utf-8"));
 
@@ -36,4 +37,11 @@ describe("honest labels", () => {
   } as unknown as Core;
   it("name the countries with a safety score but no crime figure", () => expect(withoutCrime(core)).toEqual(["BBB"]));
   it("count only the figures that are scored", () => expect(carriedShare(core)).toBe(50));
+});
+
+test("every topic says what it counts and what it leaves out", () => {
+  for (const p of PILLARS) {
+    expect(COVERS[p].counts.length).toBeGreaterThan(10);
+    expect(COVERS[p].not.length).toBeGreaterThan(10);
+  }
 });

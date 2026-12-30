@@ -19,7 +19,7 @@ const core = {
   ],
   indicators: [],
   quality: { omitted: [{ iso3: "EEE", indicator: "X", name: "Hospital beds", last_year: 2012 }], rejected: [], jumps: [] },
-  money: { checked: "2026-12-29", rates_date: "2026-12-28", countries: [price("AAA", 90), price("BBB", 50, 34.9), price("CCC", 30), price("DDD", null), price("EEE", 20), price("FFF", 10)] },
+  money: { checked: "2026-12-29", rates_date: "2026-12-28", popular: [], countries: [price("AAA", 90), price("BBB", 50, 34.9), price("CCC", 30), price("DDD", null), price("EEE", 20), price("FFF", 10)] },
 } as unknown as Core;
 const codes = (options = {}) => shortlist(core, DEFAULT_WEIGHTS, options).picks.map((p) => p.iso3);
 

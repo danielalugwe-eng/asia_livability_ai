@@ -1,26 +1,37 @@
+import { useRef } from "react";
 import { CountrySelect } from "../components";
 import Icon from "../Icon";
-import { loadCountry, loadPlaces, useLoaded, type Core } from "../lib/data";
+import { loadCountry, useLoaded, type Core } from "../lib/data";
 import { factLabel, nameOf, showDrafts, useChoices, yearAfter } from "../lib/view";
 import { Problem } from "../App";
 import Draft from "../Draft";
 import { Distance, Finder } from "../PlacesPanel";
+import { PlaceCard, PlaceSearch, useAllPlaces } from "../PlaceSearch";
+import { placeAt } from "../lib/places";
 
 export default function Travel({ core }: { core: Core }) {
-  const { params, set, chosen } = useChoices(core);
-  const iso3 = chosen[0] ?? "";
+  const { params, set: change, chosen } = useChoices(core);
+  const picked = useRef(false); // the reader chose a place here, and did not come with a link
+  const set: typeof change = (next) => { if (next.at) picked.current = true; change(next); };
+  const onMap = params.get("p"); // the country chosen on the map
+  const iso3 = core.scores.some((r) => r.iso3 === onMap) ? onMap! : chosen[0] ?? "";
   const { data, error } = useLoaded(async () => (iso3 ? loadCountry(iso3) : null), iso3);
-  const spots = useLoaded(loadPlaces, "places");
+  const spots = useAllPlaces(core, true);
+  const place = placeAt(spots.all, iso3, params.get("at"));
   return (
     <>
       <h1>Places</h1>
-      <p className="lead">Cities, airports and landmarks in each country, and how far away they are.</p>
+      <p className="lead">Regions, islands, cities, airports and landmarks in each country, and how far away they are.</p>
       <p className="notice">Check your government’s travel advice before you plan a trip.</p>
-      <CountrySelect core={core} value={iso3} label="Country" onChange={(v) => set({ c: v || null })} />
+      <div className="choose">
+        <PlaceSearch core={core} label="Search any place in Asia" onPick={(p) => set({ p: p.iso3, at: p.kind === "country" ? null : p.id })} />
+        <CountrySelect core={core} value={iso3} label="Country" onChange={(v) => set(v ? { p: v, at: null } : { p: null, c: null, at: null })} />
+      </div>
       {spots.error ? <Problem message={spots.error} /> : spots.data === undefined ? <p>Loading places…</p> : spots.data === null ? <p>The list of cities and airports is not available.</p> : (
         <>
+          {place && <PlaceCard key={place.id} core={core} data={spots.data} all={spots.all} place={place} written={data} focus={picked.current} set={set} />}
           {iso3 && <Finder key={iso3} core={core} data={spots.data} iso3={iso3} set={set} />}
-          <Distance core={core} data={spots.data} from={params.get("from")} to={params.get("to")} set={set} />
+          <Distance core={core} data={spots.data} named={spots.all} from={params.get("from")} to={params.get("to")} set={set} />
         </>
       )}
       {iso3 && <h2><Icon name="landmark" /> Landmarks</h2>}

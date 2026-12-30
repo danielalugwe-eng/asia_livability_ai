@@ -4,6 +4,7 @@ import Icon, { type IconName } from "./Icon";
 import { loadCore, useLoaded } from "./lib/data";
 import Changes from "./screens/Changes";
 import Compare from "./screens/Compare";
+import Exchange from "./screens/Exchange";
 import Explore from "./screens/Explore";
 import Find from "./screens/Find";
 import Method from "./screens/Method";
@@ -13,10 +14,12 @@ import { nameOf } from "./lib/view";
 const CountryScreen = lazy(() => import("./screens/Country"));
 const Travel = lazy(() => import("./screens/Travel"));
 const Forecast = lazy(() => import("./screens/Forecast"));
+const Check = lazy(() => import("./screens/Fit").then((m) => ({ default: m.Check })));
+const Fitting = lazy(() => import("./screens/Fit").then((m) => ({ default: m.Places })));
 
 const SCREENS: [string, string, IconName][] = [
   ["/", "Explore", "compass"], ["/find", "Find", "search"], ["/compare", "Compare", "scale"], ["/travel", "Places", "map-pin"],
-  ["/forecast", "Forecast", "trending-up"], ["/method", "Method", "book-open"],
+  ["/money", "Money", "coins"], ["/forecast", "Forecast", "trending-up"], ["/method", "Method", "book-open"],
 ];
 
 export function Problem({ message }: { message: string }) {
@@ -56,8 +59,15 @@ export default function App() {
   const { data: core, error } = useLoaded(loadCore, "core");
   const { pathname, search } = useLocation();
   // Weights and year travel with the reader from screen to screen.
-  const to = (path: string) => ({ pathname: path, search });
-  const screen = SCREENS.find(([path]) => path === pathname)?.[1] ?? (pathname === "/changes" ? "Changes" : core && pathname.startsWith("/country/") ? nameOf(core, pathname.slice(9)) : null);
+  const to = (path: string) => {
+    const here = /^\/country\/([A-Z]{3})$/.exec(pathname)?.[1];
+    if (!here || (path !== "/" && path !== "/travel")) return { pathname: path, search };
+    const next = new URLSearchParams(search); // from a country page, the map and Places stay with that country
+    if (next.get("p") !== here) next.delete("at");
+    next.set("p", here);
+    return { pathname: path, search: `?${next}` };
+  };
+  const screen = SCREENS.find(([path]) => path === pathname)?.[1] ?? { "/find/places": "Cities that fit", "/find/check": "Check my list" }[pathname] ?? (pathname === "/changes" ? "Changes" : core && pathname.startsWith("/country/") ? nameOf(core, pathname.slice(9)) : null);
   useEffect(() => { document.title = `${screen ? `${screen} · ` : ""}Asia Livability`; }, [screen]);
   return (
     <>
@@ -82,6 +92,9 @@ export default function App() {
               <Route path="/" element={<Explore core={core} />} />
               <Route path="/country/:iso3" element={<CountryScreen core={core} />} />
               <Route path="/find" element={<Find core={core} />} />
+              <Route path="/find/places" element={<Fitting core={core} />} />
+              <Route path="/find/check" element={<Check core={core} />} />
+              <Route path="/money" element={<Exchange core={core} />} />
               <Route path="/compare" element={<Compare core={core} />} />
               <Route path="/forecast" element={<Forecast core={core} />} />
               <Route path="/travel" element={<Travel core={core} />} />

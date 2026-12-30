@@ -94,3 +94,19 @@ computer; and one test loaded pictures in a way the new content policy refuses, 
 | Every real country text would be hidden if it were a draft | Unit test |
 | A weak topic is never listed as a strength | Unit test |
 | Forecast under today's delays | `scripts/delayed_test.py`: ridge 1.48, no change 2.14 |
+
+## Places, weather, life, limits and money (2026-12-30)
+
+| Requirement | Evidence |
+|---|---|
+| A place card shows the official advice for the country, however the place is spelled | Browser test with Kabul, Mosul and Davao |
+| Weather agrees with a second source | `scripts/check_climate.py`: 20 places, average difference 0.4 to 1.6 °C |
+| A pasted list is read as people write it, and an unclear name is asked back | Unit tests with 17 lists, 7 places outside the site and 10 unclear names |
+| A place that a warning may cover is never called a match | Unit tests with 14 places, and a browser test |
+| Missing weather, prices or warnings are said, never counted as a match | Unit and browser tests |
+| The calculator goes from any currency to any other, and gives no result without a reliable rate | Unit and browser tests |
+| All new screens at 390 and 1280 pixels: no errors, no overflow, no serious accessibility fault | Browser tests with axe |
+
+Full run before release on 2026-12-30: 121 Python tests, 169 site tests and 107 of 107 browser tests passed (Chromium, one at a time, 8.8 minutes). Not checked: a real phone, real Safari, a screen reader.
+
+Run the browser suite with nothing else heavy open. Three tests at a time overloaded this computer: six old screens did not load within five seconds.

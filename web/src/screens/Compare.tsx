@@ -5,6 +5,7 @@ import { PILLARS, PILLAR_LABELS, overallScore, type Pillar } from "../lib/score"
 import { basket, dearest, moneyOf, oneDollar, rateLabel } from "../lib/money";
 import { CareCompare } from "../Care";
 import { CultureCompare } from "../Culture";
+import { LifeCompare } from "../Life";
 import { SmallGlobe } from "../Stage";
 import { SCORE_SOURCE, nameOf, scoreLabel, show, useChoices } from "../lib/view";
 
@@ -96,6 +97,7 @@ export default function Compare({ core }: { core: Core }) {
           <SmallGlobe core={core} year={selected} weights={weights} codes={rows.map((r) => r.iso3)} label={`Globe showing ${[...new Set(rows.map((r) => nameOf(core, r.iso3)))].join(", ")}`} />
           {!then && core.money && <Costs core={core} codes={rows.map((r) => r.iso3)} />}
           {!then && <CareCompare core={core} codes={rows.map((r) => r.iso3)} />}
+          {!then && <LifeCompare core={core} codes={rows.map((r) => r.iso3)} />}
           {!then && <CultureCompare core={core} codes={rows.map((r) => r.iso3)} />}
           <Panel icon="layers" title="Exact numbers" className="wide">
           <div className="scroll" tabIndex={0} role="region" aria-label="Comparison table">
