@@ -4,7 +4,7 @@ Thinking of living in or visiting Asia? This site scores 47 countries and territ
 education, environment, and safety and infrastructure. Say what matters to you and get three to look into,
 with reasons for and against.
 
-**[Open the site](https://asia-livability.vercel.app)** · [One-minute demo and review](platform-review/) · [How it works](#how-it-works) · [Limits](#limits)
+**[Open the site](https://asia-livability.vercel.app)** · [Watch the ad](docs/campaign/ad/ad.mp4) · [One-minute demo and review](platform-review/) · [How it works](#how-it-works) · [Limits](#limits)
 
 ![A globe with the countries of Asia raised and coloured by score, beside sliders and a ranked list](docs/images/home.png)
 

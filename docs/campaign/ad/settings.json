@@ -1,0 +1,20 @@
+{
+  "site": "https://asia-livability.vercel.app/",
+  "tools": {
+    "python": "E:/kokoro_voice/venv/Scripts/python.exe",
+    "model": "E:/kokoro_voice/model",
+    "temporary": "E:/kokoro_voice/tmp/ad"
+  },
+  "voice": { "name": "af_heart", "language": "en-us", "speed": 0.95, "sentencePause": 0.42 },
+  "beat": { "tempo": null, "firstBeat": 0, "maxShift": 0.25 },
+  "music": {
+    "path": "../music",
+    "startAt": 0,
+    "volume": 0,
+    "alone": -24,
+    "underVoice": -33,
+    "fadeIn": 1.2,
+    "fadeOut": 2.5,
+    "stems": {}
+  }
+}

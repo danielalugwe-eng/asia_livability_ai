@@ -1,0 +1,180 @@
+{
+  "seconds": 58.567,
+  "framesPerSecond": 30,
+  "beat": {
+    "tempo": null,
+    "firstBeat": 0,
+    "maxShift": 0.25
+  },
+  "lines": [
+    {
+      "number": 1,
+      "words": "Are you looking to tour Asia, or move there?",
+      "moment": "opening question",
+      "voice": {
+        "start": 1,
+        "end": 3.389
+      },
+      "shot": {
+        "start": 0,
+        "end": 4
+      }
+    },
+    {
+      "number": 2,
+      "words": "Here are forty-seven countries and territories. So where do you start?",
+      "moment": "opening question",
+      "voice": {
+        "start": 4.35,
+        "end": 8.304
+      },
+      "shot": {
+        "start": 4,
+        "end": 8.967
+      }
+    },
+    {
+      "number": 3,
+      "words": "Got names from a friend, or a video? Paste up to ten.",
+      "moment": "feature change",
+      "voice": {
+        "start": 9.317,
+        "end": 12.598
+      },
+      "shot": {
+        "start": 8.967,
+        "end": 13.1
+      }
+    },
+    {
+      "number": 4,
+      "words": "Each one is checked against your limits, and you see why.",
+      "moment": "same feature, result",
+      "voice": {
+        "start": 13.45,
+        "end": 16.394
+      },
+      "shot": {
+        "start": 13.1,
+        "end": 17.2
+      }
+    },
+    {
+      "number": 5,
+      "words": "Too many choices? Get three countries, with reasons for, and against.",
+      "moment": "feature change",
+      "voice": {
+        "start": 17.55,
+        "end": 21.454
+      },
+      "shot": {
+        "start": 17.2,
+        "end": 22.1
+      }
+    },
+    {
+      "number": 6,
+      "words": "Worried about local manners? Read the culture tips before you pack.",
+      "moment": "feature change",
+      "voice": {
+        "start": 22.45,
+        "end": 26.287
+      },
+      "shot": {
+        "start": 22.1,
+        "end": 26.8
+      }
+    },
+    {
+      "number": 7,
+      "words": "Curious about one city, or one island?",
+      "moment": "feature change",
+      "voice": {
+        "start": 27.15,
+        "end": 29.646
+      },
+      "shot": {
+        "start": 26.8,
+        "end": 30.133
+      }
+    },
+    {
+      "number": 8,
+      "words": "See its usual weather by month, nearby airports, and travel advice.",
+      "moment": "same feature, result",
+      "voice": {
+        "start": 30.483,
+        "end": 34.494
+      },
+      "shot": {
+        "start": 30.133,
+        "end": 35.2
+      }
+    },
+    {
+      "number": 9,
+      "words": "Wondering what your dollars are worth?",
+      "moment": "feature change",
+      "voice": {
+        "start": 35.55,
+        "end": 37.577
+      },
+      "shot": {
+        "start": 35.2,
+        "end": 38.067
+      }
+    },
+    {
+      "number": 10,
+      "words": "Type an amount. See it in local money, with the date of the rate.",
+      "moment": "same feature, result",
+      "voice": {
+        "start": 38.417,
+        "end": 42.251
+      },
+      "shot": {
+        "start": 38.067,
+        "end": 42.9
+      }
+    },
+    {
+      "number": 11,
+      "words": "No account. Nothing to pay. And every score shows its year.",
+      "moment": "lift",
+      "voice": {
+        "start": 43.25,
+        "end": 47.367
+      },
+      "shot": {
+        "start": 42.9,
+        "end": 47.867
+      }
+    },
+    {
+      "number": 12,
+      "words": "Asia Livability. Know before you go.",
+      "moment": "lift",
+      "voice": {
+        "start": 48.467,
+        "end": 51.115
+      },
+      "shot": {
+        "start": 47.867,
+        "end": 51.7
+      }
+    },
+    {
+      "number": 13,
+      "words": "Start at asia-livability.vercel.app.",
+      "moment": "end card",
+      "voice": {
+        "start": 52.9,
+        "end": 55.865
+      },
+      "shot": {
+        "start": 51.7,
+        "end": 58.567
+      }
+    }
+  ]
+}
